@@ -4,8 +4,10 @@ An environmental health mechanisms repository built from AI-curated literature s
 recording how exposures to chemicals and other hazards relate to adverse outcomes
 represented as phenotypes and diseases, ranging from associations with no known mechanism
 to mature Adverse Outcome Pathways.
-It follows the approach of the
-[Disorder Mechanisms Knowledge Base (dismech)](https://github.com/monarch-initiative/dismech).
+
+[Browse EnviroMech records](https://monarch-initiative.github.io/enviromech/records/)
+
+EnviroMech has been built to align with [DisMech, the disordered mechanisms knowledge base](https://github.com/monarch-initiative/dismech).
 
 What EnviroMech holds, and how it differs from dismech, is described on the
 documentation site's [home page](docs/index.md).
