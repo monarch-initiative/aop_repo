@@ -7,7 +7,7 @@ to mature Adverse Outcome Pathways.
 
 [Browse EnviroMech records](https://monarch-initiative.github.io/enviromech/records/)
 
-EnviroMech has been built to align with [DisMech, the disordered mechanisms knowledge base](https://github.com/monarch-initiative/dismech).
+EnviroMech has been built to align with [DisMech, the Disorder Mechanisms Knowledge Base](https://github.com/monarch-initiative/dismech).
 
 What EnviroMech holds, and how it differs from dismech, is described on the
 documentation site's [home page](docs/index.md).
