@@ -1,0 +1,23 @@
+history_version: 1
+target:
+  kind: record
+  slug: KER-nrf2-srxn1
+  path: data/key_event_relationships/KER-nrf2-srxn1.yaml
+session:
+  id: 2026-11-30T032801Z-claude-code-dc900f
+  timestamp: '2026-11-30T03:28:01Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - response_relationship
+  summary: Response relationship cites enviromech:cit-0001
+  details: 'Added citations: [1] to the sulforaphane single-exposure response relationship. Until now
+    its only link was source_model_uri, the Zenodo deposit; the paper was reachable only through the evidence
+    record, which is parked on the branch parked-evidence-record. just validate-key-event-relationships
+    and just check-ids pass.'

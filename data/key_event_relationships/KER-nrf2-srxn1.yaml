@@ -14,6 +14,8 @@ response_relationship:
     causal_agent: sulforaphane
     regimen: SINGLE
     system: HepG2
+  citations:
+  - 1  # enviromech:cit-0001, Sharma et al. 2026
   source_model_uri: https://doi.org/10.5281/zenodo.17181465
   simulation_run: data/model_runs/nrf2_srxn1_sulforaphane_continuous
   parameters:

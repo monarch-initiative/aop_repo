@@ -1,0 +1,24 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: render
+  path: src/enviromech/render.py
+session:
+  id: 2026-11-30T032801Z-claude-code-4db7dd
+  timestamp: '2026-11-30T03:28:01Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - citations
+  summary: 'Record browser: Citation pages, and the publication on the response relationship card'
+  details: 'Citation is a record kind in the browser: a list view (title, journal, year, how many records
+    cite it) and a page per publication with authors, journal, year, DOI and PubMed links and a derived
+    ''Cited by'' list. Citation ids on Observation pages and in a KER''s response relationship card are
+    shown as the publication''s short name and title, linked to its page, with the PubMed link beside
+    it. The card labels the two links ''Publication'' and ''Deposited model''.'

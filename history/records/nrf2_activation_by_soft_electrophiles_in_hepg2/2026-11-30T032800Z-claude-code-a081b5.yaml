@@ -1,0 +1,23 @@
+history_version: 1
+target:
+  kind: record
+  slug: nrf2_activation_by_soft_electrophiles_in_hepg2
+  path: data/observations/nrf2_activation_by_soft_electrophiles_in_hepg2.yaml
+session:
+  id: 2026-11-30T032800Z-claude-code-a081b5
+  timestamp: '2026-11-30T03:28:00Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - observation
+  summary: Points to citation record enviromech:cit-0001
+  details: 'Added observation.citations: [1], EMOD''s own slot, naming the new citation record for PMID:40972999.
+    The quoted evidence item, with its PMID and title, is unchanged, so the publication is named twice
+    on this record. Appended a curation_history EDIT event. just validate passes. Not addressed: this
+    record and its pair disagree on exposure_regimen (SINGLE vs REPEATED).'

@@ -29,6 +29,7 @@ KERS_DIR = REPO_ROOT / "data/key_event_relationships"
 # Evidence records: an upstream and a downstream observation paired onto a KER.
 EVIDENCE_DIR = REPO_ROOT / "data/evidence"
 ASSAYS_DIR = REPO_ROOT / "data/assays"
+CITATIONS_DIR = REPO_ROOT / "data/citations"
 TEST_GUIDELINES_DIR = REPO_ROOT / "data/test_guidelines"
 HISTORY_DIR = REPO_ROOT / "history"
 REFERENCES_DIR = REPO_ROOT / "references_cache"

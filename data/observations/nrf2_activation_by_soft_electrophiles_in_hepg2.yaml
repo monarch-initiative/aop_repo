@@ -16,6 +16,8 @@ observation:
     title: "NRF2-GFP reporter, HepG2, time-lapse imaging"
   events:
   - 990000001
+  citations:
+  - 1  # enviromech:cit-0001, Sharma et al. 2026
 exposure_concentration: "wide concentration range (see source)"
 exposure_time: "time course"
 exposure_regimen: SINGLE
@@ -37,3 +39,10 @@ curation_history:
   action: CREATE
   description: >-
     Created the NRF2-activation observation in HepG2, bound to the local NRF2-activation Key Event, with a verified quote from PMID 40972999.
+- timestamp: "2026-11-30T03:25:22Z"
+  curator: claude-code
+  llm_assisted: true
+  model: claude-fable-5-2
+  action: EDIT
+  description: >-
+    Pointed observation.citations at the new citation record enviromech:cit-0001 for PMID 40972999. The quoted evidence item is unchanged.

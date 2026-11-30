@@ -159,3 +159,57 @@ def test_unknown_guideline_fails(tmp_path):
 def test_assay_id_already_an_observations_assay_fails(tmp_path):
     found = assay_setup(tmp_path, observation_assay=5)
     assert any("already the Assay of obs.yaml" in p for p in found)
+
+
+# Citations: one record per publication, pointed to by Observations (EMOD's
+# observation.citations) and by a KER's response relationships.
+
+
+def citation_setup(tmp_path: Path, *, record_id="enviromech:cit-0001", number=1, observation_cites=(1,),
+                   relationship_cites=(1,), second=None) -> list[str]:
+    for name in ("citations", "observations", "kers"):
+        (tmp_path / name).mkdir(parents=True, exist_ok=True)
+    write(tmp_path / "citations", "CIT-0001.yaml",
+          {"id": record_id, "pmid": "PMID:40972999",
+           "citation": {"id": number, "doi": "10.1016/j.tox.2025.154284", "title": "A paper"}})
+    if second:
+        write(tmp_path / "citations", "CIT-0002.yaml",
+              {"id": "enviromech:cit-0002", **second.get("record", {}),
+               "citation": {"id": 2, "title": "Another", **second.get("citation", {})}})
+    write(tmp_path / "observations", "obs.yaml",
+          {"observation": {"id": 1, "citations": list(observation_cites)}})
+    write(tmp_path / "kers", "KER-x.yaml",
+          {"response_relationship": [{"response_variable": "x", "citations": list(relationship_cites)}]})
+    return check_ids.check_citations(tmp_path / "citations", tmp_path / "observations", tmp_path / "kers")
+
+
+def test_matching_citations_pass(tmp_path):
+    assert citation_setup(tmp_path) == []
+    assert citation_setup(tmp_path / "two", second={"record": {"pmid": "PMID:1"}}) == []
+
+
+def test_the_real_citations_pass():
+    root = REPO_ROOT / "data"
+    assert check_ids.check_citations(
+        root / "citations", root / "observations", root / "key_event_relationships") == []
+
+
+def test_citation_id_not_the_record_number_fails(tmp_path):
+    found = citation_setup(tmp_path, number=2, observation_cites=(), relationship_cites=())
+    assert any("citation.id is 2 but the record id" in p for p in found)
+    found = citation_setup(tmp_path / "b", record_id="enviromech:citation-1")
+    assert any("is not enviromech:cit-<number>" in p for p in found)
+
+
+def test_pointing_to_a_citation_with_no_record_fails(tmp_path):
+    found = citation_setup(tmp_path, observation_cites=(1, 7))
+    assert any("observation.citations names citation id 7" in p for p in found)
+    found = citation_setup(tmp_path / "b", relationship_cites=(9,))
+    assert any("a response relationship names citation id 9" in p for p in found)
+
+
+def test_one_publication_twice_fails(tmp_path):
+    found = citation_setup(tmp_path, second={"record": {"pmid": "PMID:40972999"}})
+    assert any("PMID PMID:40972999 is already the citation in CIT-0001.yaml" in p for p in found)
+    found = citation_setup(tmp_path / "b", second={"citation": {"doi": "10.1016/J.TOX.2025.154284"}})
+    assert any("DOI" in p and "already the citation" in p for p in found)

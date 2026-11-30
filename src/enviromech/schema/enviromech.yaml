@@ -361,6 +361,51 @@ classes:
         required: true
       notes:
 
+  CitationRecord:
+    description: >-
+      One publication, in one file under data/citations/, as an EMOD Citation:
+      its DOI, title, authors, journal and year. This class gives it an
+      EnviroMech identifier, so that every record that draws on the publication
+      points to the one record: an Observation in EMOD's own
+      observation.citations, and a response relationship in its citations, both
+      by Citation id.
+
+      A Citation is the publication itself. It is not an EvidenceItem, which is
+      one verbatim quote from a publication, held with the claim it supports and
+      naming its source by PMID or DOI in `reference`. A record that quotes a
+      publication and also points to its Citation names it twice; the two are
+      not yet tied together.
+
+      EMOD requires an integer id on every Citation. EnviroMech assigns it, as
+      for Assays: the id is the number in the record identifier
+      (enviromech:cit-0001 has citation.id 1). scripts/check_ids.py checks the
+      ids and that every Citation id a record points to has a record.
+    attributes:
+      id:
+        identifier: true
+        range: uriorcurie
+        description: The citation's EnviroMech identifier, for example enviromech:cit-0001.
+        pattern: "^enviromech:cit-\\d+$"
+        required: true
+      citation:
+        description: >-
+          The publication, as an EMOD Citation. Its id is the number in the
+          record identifier. Its fields are copied from the publication's
+          bibliographic record, never written from memory.
+        range: Citation
+        inlined: true
+        required: true
+      pmid:
+        description: >-
+          The publication's PubMed identifier, as a CURIE, for example
+          PMID:40972999. EMOD's Citation has a field for a DOI but none for
+          this. It is how the quote checker and an EvidenceItem's `reference`
+          name the same publication. Omitted for a publication PubMed does not
+          index.
+        range: uriorcurie
+        pattern: "^PMID:\\d+$"
+      notes:
+
   KeyEventRelationshipRecord:
     description: >-
       One Key Event Relationship (KER), in one file under data/key_event_relationships/.
@@ -911,8 +956,17 @@ classes:
       scenario:
         range: ResponseScenario
         inlined: true
+      citations:
+        description: >-
+          The publications the relationship and its parameter values are taken
+          from, each by the id of its CitationRecord (enviromech:cit-0001 is 1).
+          Write the record id and a short name beside each as a comment.
+        range: Citation
+        multivalued: true
       source_model_uri:
-        description: A runnable/deposited model, e.g. a BioModels id or repo path.
+        description: >-
+          A runnable/deposited model, e.g. a BioModels id or repo path. This is
+          the model's code and data, not the publication, which is in citations.
         range: uriorcurie
       simulation_run:
         description: >-
@@ -954,9 +1008,9 @@ classes:
     description: >-
       One piece of Evidence for a Key Event Relationship: an observation of the
       upstream Event and an observation of the downstream Event, measured
-      together, supporting the KER. Wraps the EMOD Evidence class. Note the
-      mapping: EnviroMech's EvidenceItem (a citation with a verified quote) is
-      EMOD's Citation; this record is EMOD's Evidence.
+      together, supporting the KER. Wraps the EMOD Evidence class. An
+      EvidenceItem here is a verified quote from a source; the source itself, as
+      an EMOD Citation, is a CitationRecord.
     attributes:
       id:
         identifier: true
@@ -988,7 +1042,7 @@ classes:
         inlined: true
         inlined_as_list: true
       citations:
-        description: Sources, each with an exact verified quote (an EvidenceItem == EMOD Citation).
+        description: Sources, each with an exact verified quote.
         range: EvidenceItem
         multivalued: true
         required: true

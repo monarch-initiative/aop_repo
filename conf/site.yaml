@@ -47,7 +47,8 @@ index_columns:
 # or one of the values render.py derives: aop_wiki_id, key_events,
 # ke_relationships, dismech_nodes, dismech_models, level, level_screening and,
 # for a Key Event, aops (the AOPs it appears in, with its role in each) and,
-# for a KER, relationship_id and aops, and for a Method, test_guidelines.
+# for a KER, relationship_id and aops, and for a Method, test_guidelines, and
+# for a Citation, cited_by (how many records point to it).
 kind_columns:
   AOP:
     - name
@@ -89,6 +90,11 @@ kind_columns:
     - asserted_relation
     - key_events
     - status
+  Citation:
+    - name
+    - citation.journal
+    - citation.year
+    - cited_by
 
 # Record sections left off the browser's record pages. They stay in the data.
 hidden_sections:

@@ -51,6 +51,7 @@ from .links import kind_slug, record_href
 from .paths import (
     AOPS_DIR,
     ASSAYS_DIR,
+    CITATIONS_DIR,
     EVIDENCE_DIR,
     KERS_DIR,
     KEY_EVENTS_DIR,
@@ -86,8 +87,9 @@ MAX_CELL_TEXT = 90
 # Observations are the kind the rest of the tooling is built around. Assays,
 # test guidelines and event components have no pages of their own, so they have
 # no view either; a Key Event's page names its assays, and an event component is
-# reached from the Key Event that uses it.
-KINDS = ("AOP", "Key Event", "KER", "Evidence", "Method", "Observation")
+# reached from the Key Event that uses it. A Citation is a publication, which
+# the Observations and response relationships that draw on it point to.
+KINDS = ("AOP", "Key Event", "KER", "Evidence", "Method", "Observation", "Citation")
 
 
 def curie_url(curie: str) -> str:
@@ -786,9 +788,14 @@ def response_relationships(items: list) -> Markup:
             rows.append(Markup("<tr><th>{}</th><td>{}</td></tr>").format(str(p.get("name") or ""), cell))
         if rows:
             parts.append(Markup('<table class="kv">{}</table>').format(Markup("").join(rows)))
+        # The publication first, then the deposited model: they are different
+        # things, and a bare DOI for the model reads as the paper's.
+        for cited in rr.get("citations") or []:
+            shown = cited if isinstance(cited, Markup) else f"citation {cited}"
+            parts.append(Markup('<p class="response-source">Publication: {}</p>').format(shown))
         if rr.get("source_model_uri"):
             src = value(rr["source_model_uri"], "source_model_uri")
-            parts.append(Markup('<p class="response-source">{}</p>').format(src))
+            parts.append(Markup('<p class="response-source">Deposited model: {}</p>').format(src))
         if rr.get("notes"):
             parts.append(Markup('<p class="card-desc">{}</p>').format(scalar(rr["notes"])))
         cards.append(Markup('<div class="card response-card">{}</div>').format(Markup("").join(parts)))
@@ -868,6 +875,22 @@ def ker_body(data: dict, hidden: list[str]) -> dict:
         body["sections"] = [quantitative] + [x for x in body["sections"] if x not in fitted]
     return {**body, "overview": [], "detail": opening,
             "footer": body["overview"] + closing["overview"]}
+
+
+def citation_body(data: dict, hidden: list[str]) -> dict:
+    """The parts of a Citation's page: the publication, then what cites it."""
+    citation = data.get("citation") or {}
+    rows = [(name, citation[key]) for key, name in
+            (("authors", "Authors"), ("journal", "Journal"), ("year", "Year"), ("publisher", "Publisher"))
+            if citation.get(key)]
+    if citation.get("doi"):
+        rows.append(("DOI", link(curie_url(f"DOI:{citation['doi']}"), citation["doi"])))
+    if data.get("pmid"):
+        rows.append(("PubMed", link(curie_url(data["pmid"]), data["pmid"])))
+    opening = Markup('<div class="card"><table class="kv">{}</table></div>').format(Markup("").join(
+        Markup("<tr><th>{}</th><td>{}</td></tr>").format(name, shown) for name, shown in rows))
+    body = record_body({k: data[k] for k in ("cited_by", "notes") if data.get(k)}, hidden)
+    return {**body, "overview": [], "detail": opening if rows else None, "footer": body["overview"]}
 
 
 def cell(v) -> str:
@@ -1016,6 +1039,8 @@ def list_cells(records: list[dict]) -> None:
             cells["observations"] = (f"{up} \u2192 {down}" if up and down else up or down)
         elif data["kind"] == "Observation":
             cells["key_events"] = str(len((data.get("observation") or {}).get("events") or []))
+        elif data["kind"] == "Citation":
+            cells["cited_by"] = str(sum(1 for other in records if cites(other["data"], data)))
         r["cells"] = cells
 
 
@@ -1241,6 +1266,74 @@ def cross_link_evidence(records: list[dict]) -> None:
             r["data"] = {**r["data"], "evidence_pairings": pairing[r["stem"]]}
 
 
+def citation_ids(data: dict) -> list:
+    """The Citation ids a record points to: an Observation's, or those of a KER's
+    response relationships."""
+    if data["kind"] == "Observation":
+        return list((data.get("observation") or {}).get("citations") or [])
+    if data["kind"] == "KER":
+        return [number for relationship in data.get("response_relationship") or []
+                if isinstance(relationship, dict) for number in relationship.get("citations") or []]
+    return []
+
+
+def cites(data: dict, citation: dict) -> bool:
+    return (citation.get("citation") or {}).get("id") in citation_ids(data)
+
+
+def short_citation(citation: dict) -> str:
+    """A publication in a few words: "Sharma RP et al. 2026"."""
+    authors = [a.strip() for a in str(citation.get("authors") or "").split(",") if a.strip()]
+    who = (authors[0] + (" et al." if len(authors) > 1 else "")) if authors else ""
+    return " ".join(part for part in (who, str(citation.get("year") or "")) if part)
+
+
+def cross_link_citations(records: list[dict]) -> None:
+    """Show each Citation id as the publication it names, and link back.
+
+    An Observation names its publications in observation.citations, EMOD's own
+    slot, and a KER's response relationship in its citations, both by Citation
+    id. Each id becomes the publication's short name and title, linked to its
+    record's page, with its PubMed link beside it. The Citation's page gains
+    the records that cite it, which no file records.
+    """
+    by_id = {(r["data"].get("citation") or {}).get("id"): r
+             for r in records if r["data"]["kind"] == "Citation"}
+
+    def shown(number):
+        target = by_id.get(number)
+        if target is None:
+            return number
+        citation = target["data"].get("citation") or {}
+        named = (short_citation(citation), str(citation.get("title") or ""))
+        text = ". ".join(part for part in named if part)
+        out = link(page_of(target), text.rstrip(".") or target["stem"])
+        pmid = target["data"].get("pmid")
+        return Markup("{} ({})").format(out, link(curie_url(pmid), pmid)) if pmid else out
+
+    cited_by: dict[str, list[Markup]] = {}
+    for r in records:
+        data = r["data"]
+        numbers = citation_ids(data)
+        if not numbers:
+            continue
+        back = link(page_of(r), str(data.get("name", r["stem"])))
+        for number in dict.fromkeys(numbers):
+            if number in by_id:
+                cited_by.setdefault(by_id[number]["stem"], []).append(back)
+        if data["kind"] == "Observation":
+            observation = {**data["observation"], "citations": [shown(n) for n in numbers]}
+            r["data"] = {**data, "observation": observation}
+        else:
+            r["data"] = {**data, "response_relationship": [
+                {**relationship, "citations": [shown(n) for n in relationship["citations"]]}
+                if isinstance(relationship, dict) and relationship.get("citations") else relationship
+                for relationship in data["response_relationship"]]}
+    for r in records:
+        if r["data"]["kind"] == "Citation" and r["stem"] in cited_by:
+            r["data"] = {**r["data"], "cited_by": cited_by[r["stem"]]}
+
+
 def name_assays(records: list[dict]) -> None:
     """Show each Key Event's assays and test guidelines by name, not by id.
 
@@ -1384,6 +1477,15 @@ def build() -> dict[Path, str]:
         chain = ker_name.get(rel)
         name = f"Evidence for {chain}" if chain else (f"Evidence ({rel})" if rel else path.stem)
         records.append({"stem": path.stem, "data": {"kind": "Evidence", "name": name, **data}})
+    # A Citation is titled by its publication. Like a Method it shows no id: an
+    # enviromech: CURIE resolves nowhere, and the page gives the DOI and PMID.
+    for path in iter_records(CITATIONS_DIR):
+        data = load(path) or {}
+        if not isinstance(data, dict):
+            continue
+        title = (data.get("citation") or {}).get("title") or path.stem
+        records.append({"stem": path.stem, "data": {
+            "kind": "Citation", "name": title, **{k: v for k, v in data.items() if k != "id"}}})
     # The pathway graph is built from the records as loaded, before cross-linking
     # turns AOP-Wiki ids into links.
     aop_graphs = graphs(
@@ -1401,6 +1503,7 @@ def build() -> dict[Path, str]:
     cross_link(records)
     cross_link_aops(records)
     cross_link_evidence(records)
+    cross_link_citations(records)
     name_assays(records)
     records.sort(key=lambda r: str(r["data"].get("name", r["stem"])).lower())
     all_views = views(records, settings)
@@ -1413,7 +1516,7 @@ def build() -> dict[Path, str]:
     tmpl = env.get_template("record.html")
     for r in records:
         # A KER's page is laid out after the cross-linking, which adds its AOPs.
-        layout = ker_body if r["data"]["kind"] == "KER" else record_body
+        layout = {"KER": ker_body, "Citation": citation_body}.get(r["data"]["kind"], record_body)
         body = r.get("body") or layout(r["data"], settings["hidden_sections"])
         if r["stem"] == "index":
             raise SystemExit(f"a {r['data']['kind']} record is named 'index', which is its list view's page")

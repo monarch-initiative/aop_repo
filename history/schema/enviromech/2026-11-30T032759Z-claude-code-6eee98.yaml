@@ -1,0 +1,25 @@
+history_version: 1
+target:
+  kind: schema
+  slug: enviromech
+  path: src/enviromech/schema/enviromech.yaml
+session:
+  id: 2026-11-30T032759Z-claude-code-6eee98
+  timestamp: '2026-11-30T03:27:59Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  summary: Citation records, and a citations field on a response relationship
+  details: 'Added CitationRecord (data/citations/): an EMOD Citation with an EnviroMech id (enviromech:cit-<n>,
+    citation.id the number) and an optional pmid. Added ResponseRelationship.citations, Citation ids,
+    and said in source_model_uri that it is the model and not the publication. Observations use EMOD''s
+    existing observation.citations; no schema change was needed for them. Corrected the EvidenceRecord
+    description, which called an EvidenceItem EMOD''s Citation. No existing record became invalid, so
+    there is no migration. check_ids.py gains check_citations; just validate-citations is a new qc gate.
+    Decision 9 in docs/explanation/design-decisions.md. Deferred: tying an EvidenceItem''s reference to
+    the Citation record; Citations for Key Events, AOPs and Assays.'

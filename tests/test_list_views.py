@@ -6,7 +6,15 @@ from functools import cache
 import pytest
 
 from enviromech import render, site
-from enviromech.paths import AOPS_DIR, ASSAYS_DIR, EVIDENCE_DIR, KERS_DIR, KEY_EVENTS_DIR, PAGES_DIR
+from enviromech.paths import (
+    AOPS_DIR,
+    ASSAYS_DIR,
+    CITATIONS_DIR,
+    EVIDENCE_DIR,
+    KERS_DIR,
+    KEY_EVENTS_DIR,
+    PAGES_DIR,
+)
 from enviromech.validate import iter_records
 
 SETTINGS = site.load()
@@ -24,6 +32,7 @@ HELD = {
     "Evidence": len(iter_records(EVIDENCE_DIR)),
     "Method": len(iter_records(ASSAYS_DIR)),
     "Observation": len(iter_records()),
+    "Citation": len(iter_records(CITATIONS_DIR)),
 }
 # A kind with no records has no view (and no link to one), so the tests below
 # that walk the views walk only these.

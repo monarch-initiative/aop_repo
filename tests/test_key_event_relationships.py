@@ -66,3 +66,27 @@ def test_a_ker_page_opens_with_its_two_key_events_and_no_overview_box():
     mirrored = pages[PAGES_DIR / "kers" / "KER-2270.html"]
     assert mirrored.index("Upstream Key Event") < mirrored.index('id="aops"')
     assert mirrored.index('id="aops"') < mirrored.index("https://aopwiki.org/relationships/2270")
+
+
+def test_a_response_relationship_names_its_publication_apart_from_its_model():
+    from enviromech import render
+    from enviromech.paths import PAGES_DIR
+
+    pages = render.build()
+    ker = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
+    # The paper, by short name and title, linked to its citation record and to
+    # PubMed; then the Zenodo deposit, said to be the model and not the paper.
+    assert 'Publication: <a href="../citations/CIT-0001.html">Sharma RP et al. 2026. Deciphering' in ker
+    assert 'href="https://pubmed.ncbi.nlm.nih.gov/40972999"' in ker
+    assert ker.index("Publication: ") < ker.index("Deposited model: ")
+    # The one citation record is what the observations point to as well, and
+    # its page lists all three.
+    citation = pages[PAGES_DIR / "citations" / "CIT-0001.html"]
+    assert "<h1>Deciphering the quantitative relationship between NRF2 and SRXN1" in citation
+    assert 'href="https://doi.org/10.1016/j.tox.2025.154284"' in citation
+    for stem in ("nrf2_activation_by_soft_electrophiles_in_hepg2",
+                 "srxn1_induction_by_soft_electrophiles_in_hepg2"):
+        assert 'href="../citations/CIT-0001.html"' in pages[PAGES_DIR / "observations" / f"{stem}.html"]
+        assert f'href="../observations/{stem}.html"' in citation
+    assert 'href="../kers/KER-nrf2-srxn1.html"' in citation
+    assert "enviromech:cit-0001" not in citation  # an id that resolves nowhere is not shown

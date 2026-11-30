@@ -1,7 +1,8 @@
-"""Check the ids EnviroMech assigns to Observations, Assays and event components.
+"""Check the ids EnviroMech assigns to Observations, Assays, Citations and event components.
 
     python scripts/check_ids.py [DIRECTORY [EVENT_COMPONENT_DIRECTORY [KEY_EVENT_DIRECTORY
-                                [ASSAY_DIRECTORY [TEST_GUIDELINE_DIRECTORY]]]]]
+                                [ASSAY_DIRECTORY [TEST_GUIDELINE_DIRECTORY
+                                [CITATION_DIRECTORY [KER_DIRECTORY]]]]]]]
 
 EnviroMech assigns these ids itself, for two different reasons:
 
@@ -49,6 +50,16 @@ data/test_guidelines) is checked, with the Key Event and Observation records:
   when that Key Event lists the assay in event.assays;
 - a Key Event's event.test_guidelines are exactly the guidelines of its assays.
 
+Citations. Every citation record under CITATION_DIRECTORY (default
+data/citations) is checked, with the Observation records and the Key Event
+Relationship records under KER_DIRECTORY (default data/key_event_relationships):
+
+- a citation's id is the number in its record id (enviromech:cit-0001 has
+  citation.id 1), so no two share one;
+- one publication has one record: no two give the same PMID or the same DOI;
+- every id in an Observation's observation.citations, and in the citations of a
+  Key Event Relationship's response relationships, has a record.
+
 Exits 1 and lists every problem if any check fails.
 """
 
@@ -62,6 +73,7 @@ RECORD_ID = re.compile(r"^enviromech:obs-(\d+)$")
 COMPONENT_ID = re.compile(r"^enviromech:ec-(\d+)$")
 ASSAY_ID = re.compile(r"^enviromech:assay-(\d+)$")
 GUIDELINE_ID = re.compile(r"^enviromech:tg-(\d+)$")
+CITATION_ID = re.compile(r"^enviromech:cit-(\d+)$")
 
 
 def check(directory: Path) -> list[str]:
@@ -251,23 +263,61 @@ def check_assays(assays: Path, guidelines: Path, key_events: Path, observations:
     return problems
 
 
+def check_citations(citations: Path, observations: Path, kers: Path) -> list[str]:
+    citation_records, problems = _numbered(citations, "citation", CITATION_ID, "enviromech:cit-<number>")
+
+    # One publication, one record: the same PMID or DOI twice is the same paper twice.
+    seen: dict[tuple[str, str], str] = {}
+    for path in sorted(citations.glob("*.yaml")):
+        record = yaml.safe_load(path.read_text()) or {}
+        identifiers = (("PMID", record.get("pmid")), ("DOI", (record.get("citation") or {}).get("doi")))
+        for kind, identifier in identifiers:
+            if not identifier:
+                continue
+            key = (kind, str(identifier).lower())
+            if key in seen:
+                problems.append(f"{path.name}: {kind} {identifier} is already the citation in {seen[key]}")
+            else:
+                seen[key] = path.name
+
+    def missing(name: str, where: str, numbers) -> None:
+        for number in numbers or []:
+            if number not in citation_records:
+                problems.append(f"{name}: {where} names citation id {number}, which has no record "
+                                f"under {citations}")
+
+    for path in sorted(observations.glob("*.yaml")):
+        record = yaml.safe_load(path.read_text()) or {}
+        missing(path.name, "observation.citations", (record.get("observation") or {}).get("citations"))
+    for path in sorted(kers.glob("*.yaml")):
+        record = yaml.safe_load(path.read_text()) or {}
+        for relationship in record.get("response_relationship") or []:
+            missing(path.name, "a response relationship", relationship.get("citations"))
+    return problems
+
+
 def main() -> int:
     directory = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/observations")
     components = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("data/event_components")
     key_events = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("data/key_events")
     assays = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("data/assays")
     guidelines = Path(sys.argv[5]) if len(sys.argv) > 5 else Path("data/test_guidelines")
+    citations = Path(sys.argv[6]) if len(sys.argv) > 6 else Path("data/citations")
+    kers = Path(sys.argv[7]) if len(sys.argv) > 7 else Path("data/key_event_relationships")
     problems = (check(directory) + check_event_components(components, key_events)
-                + check_assays(assays, guidelines, key_events, directory))
+                + check_assays(assays, guidelines, key_events, directory)
+                + check_citations(citations, directory, kers))
     for problem in problems:
         print(f"ERROR {problem}")
     count = len(list(directory.glob("*.yaml")))
     component_count = len(list(components.glob("*.yaml")))
     assay_count = len(list(assays.glob("*.yaml")))
     guideline_count = len(list(guidelines.glob("*.yaml")))
+    citation_count = len(list(citations.glob("*.yaml")))
     print(
         f"{count} Observation record(s), {component_count} event component record(s), "
-        f"{assay_count} assay record(s) and {guideline_count} test guideline record(s) checked, "
+        f"{assay_count} assay record(s), {guideline_count} test guideline record(s) and "
+        f"{citation_count} citation record(s) checked, "
         f"{len(problems)} id problem(s)."
     )
     return 1 if problems else 0

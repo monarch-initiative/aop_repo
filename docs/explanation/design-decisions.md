@@ -217,6 +217,37 @@ on a node that a Key Event aggregates are shown.
 
 **Status:** adopted 2026-11-01 ([#45](https://github.com/monarch-initiative/enviromech/issues/45)).
 
+## 9. A publication has one citation record, which other records point to
+
+**Decision:** a publication is recorded once, as an EMOD `Citation` in its own file
+under `data/citations/` (`CitationRecord`), with an EnviroMech id and its PMID. Records
+that draw on the publication point to that record by id: an Observation in EMOD's own
+`observation.citations`, and a Key Event Relationship's response relationship in
+`ResponseRelationship.citations`. `scripts/check_ids.py` checks that every id has a
+record and that no publication has two.
+
+**Rationale:** a response relationship had no field for its source, so the NRF2 to
+SRXN1 relationship's only link was to the deposited model, and the paper was reachable
+only through an evidence record. The same paper was also written out, by PMID and
+title, on each record that quoted it. EMOD already has `Citation` and already lets an
+Observation name its Citations, so EnviroMech uses both rather than adding its own
+(entry 5), and keeps the Citation objects one per file, as it does Assays (entry 8).
+
+**A Citation is not a quote.** An `EvidenceItem` is one verbatim quote, checked against
+the cached source, and stays with the claim it supports, naming its source by PMID in
+`reference`. A record that quotes a publication and points to its Citation therefore
+names it twice. Tying a quote to the Citation record, in place of its own PMID and
+title, is deferred: it changes what the quote checker reads.
+
+**Consequence:** the record browser gives each Citation a page listing the records
+that cite it, and a response relationship's card names the publication apart from its
+deposited model. Key Events, AOPs and Assays do not point to Citations yet; an Assay's
+`mapping_reference` is still a PMID. EMOD's `KeRelationship` has no field that names a
+Citation, only free-text `references`, so the pointer from a KER is on EnviroMech's
+`ResponseRelationship`.
+
+**Status:** adopted 2026-11-29.
+
 ## Open and deferred decisions
 
 - Which dismech design principles EnviroMech inherits (see entry 2).
