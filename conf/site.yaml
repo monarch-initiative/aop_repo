@@ -52,29 +52,24 @@ index_columns:
 kind_columns:
   AOP:
     - name
-    - provenance
     - aop_wiki_id
     - key_events
     - ke_relationships
     - dismech_nodes
     - dismech_models
-    - status
+    - provenance
   Key Event:
     - name
-    - provenance
     - aop_wiki_id
     - level
-    - aops
-    - level_screening
     - dismech_nodes
-    - status
+    - provenance
   KER:
     - name
-    - provenance
     - quantitative
     - relationship_id
     - aops
-    - status
+    - provenance
   Evidence:
     - name
     - observations

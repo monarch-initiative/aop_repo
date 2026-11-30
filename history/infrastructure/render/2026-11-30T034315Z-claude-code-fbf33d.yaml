@@ -1,0 +1,26 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: render
+  path: src/enviromech/render.py
+session:
+  id: 2026-11-30T034315Z-claude-code-fbf33d
+  timestamp: '2026-11-30T03:43:15Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - response_relationships
+  - kind_columns
+  summary: 'Record browser: sources lead the response relationship card; list columns trimmed'
+  details: 'The ''Publication'' and ''Deposited model'' lines of a response relationship card moved from
+    the foot of the card to straight under its title, ahead of the scenario, figures and parameters, so
+    a reader sees first that the content is taken from a source. In conf/site.yaml kind_columns: the Key
+    Events list drops aops and level_screening; the AOP, Key Event and KER lists drop status; provenance
+    is the last column of each of those three. Observations keep their status column. A record''s own
+    page still shows its status badge and, for a Key Event, its AOPs.'

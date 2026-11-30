@@ -79,6 +79,11 @@ def test_a_response_relationship_names_its_publication_apart_from_its_model():
     assert 'Publication: <a href="../citations/CIT-0001.html">Sharma RP et al. 2026. Deciphering' in ker
     assert 'href="https://pubmed.ncbi.nlm.nih.gov/40972999"' in ker
     assert ker.index("Publication: ") < ker.index("Deposited model: ")
+    # Both come straight under the card's title, before the scenario, the
+    # figures and the parameters, so the source is read first.
+    title = ker.index('<h3 class="card-title">SRXN1 protein')
+    assert title < ker.index("Publication: ") < ker.index("Deposited model: ")
+    assert ker.index("Deposited model: ") < ker.index('class="response-scenario') < ker.index("resp-fig")
     # The one citation record is what the observations point to as well, and
     # its page lists all three.
     citation = pages[PAGES_DIR / "citations" / "CIT-0001.html"]

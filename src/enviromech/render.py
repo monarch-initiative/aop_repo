@@ -751,6 +751,16 @@ def response_relationships(items: list) -> Markup:
         ] if p)
         if head:
             parts.append(Markup('<h3 class="card-title">{}</h3>').format(head))
+        # Where the relationship comes from is said straight under its title,
+        # before anything drawn or tabulated from it: none of it is EnviroMech's
+        # own. The publication first, then the deposited model: they are
+        # different things, and a bare DOI for the model reads as the paper's.
+        for cited in rr.get("citations") or []:
+            shown = cited if isinstance(cited, Markup) else f"citation {cited}"
+            parts.append(Markup('<p class="response-source">Publication: {}</p>').format(shown))
+        if rr.get("source_model_uri"):
+            src = value(rr["source_model_uri"], "source_model_uri")
+            parts.append(Markup('<p class="response-source">Deposited model: {}</p>').format(src))
         scenario = rr.get("scenario") or {}
         if isinstance(scenario, dict):
             bits = [enum_text(scenario[k]) if k == "regimen" else str(scenario[k])
@@ -788,14 +798,6 @@ def response_relationships(items: list) -> Markup:
             rows.append(Markup("<tr><th>{}</th><td>{}</td></tr>").format(str(p.get("name") or ""), cell))
         if rows:
             parts.append(Markup('<table class="kv">{}</table>').format(Markup("").join(rows)))
-        # The publication first, then the deposited model: they are different
-        # things, and a bare DOI for the model reads as the paper's.
-        for cited in rr.get("citations") or []:
-            shown = cited if isinstance(cited, Markup) else f"citation {cited}"
-            parts.append(Markup('<p class="response-source">Publication: {}</p>').format(shown))
-        if rr.get("source_model_uri"):
-            src = value(rr["source_model_uri"], "source_model_uri")
-            parts.append(Markup('<p class="response-source">Deposited model: {}</p>').format(src))
         if rr.get("notes"):
             parts.append(Markup('<p class="card-desc">{}</p>').format(scalar(rr["notes"])))
         cards.append(Markup('<div class="card response-card">{}</div>').format(Markup("").join(parts)))
