@@ -30,3 +30,39 @@ def test_every_ker_an_aop_names_has_a_record():
     for path in iter_records(AOPS_DIR):
         for rel in (load(path).get("aop") or {}).get("ke_relationships") or []:
             assert rel["relationship_id"] in held, (path, rel["relationship_id"])
+
+
+def test_a_ker_page_opens_with_its_two_key_events_and_no_overview_box():
+    from enviromech import render
+    from enviromech.paths import PAGES_DIR
+
+    pages = render.build()
+    local = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
+    main = local[local.index("<main>"):]
+    # The two Key Events, by title and linked, come first and under no heading.
+    opening = main[:main.index("<section")]
+    assert "Upstream Key Event" in opening and "Downstream Key Event" in opening
+    assert 'href="../key-events/KE-nrf2-activation.html"' in opening
+    assert 'href="../key-events/KE-srxn1-induction.html"' in opening
+    assert "<h2>" not in opening
+    # Nothing repeats them: no overview box of kind, provenance and CURIEs, and
+    # no "Ke relationship" section lower down.
+    assert "<th>Kind</th>" not in main
+    assert "enviromech:ke-nrf2-activation" not in main
+    assert 'id="ke_relationship"' not in main
+    # The response relationship is the "Response-response relationship" part of
+    # "Quantitative understanding", as the AOP Developers' Handbook has it.
+    assert 'id="response_relationship"' not in main
+    section = main[main.index('id="quantitative_understanding"'):]
+    assert "<h2>Quantitative understanding</h2>" in section
+    assert section.index("Response-response relationship") < section.index("response-card")
+    # The relationship's own prose is on the page: how it works leads, under the
+    # title, and its quantitative understanding opens that section.
+    assert '<p class="lead">Activated NRF2 binds antioxidant response elements' in main
+    assert main.index('class="lead"') < main.index("Upstream Key Event")
+    assert section.index("the relationship is not a fixed stoichiometry") < section.index(
+        "Response-response relationship")
+    # A KER read from AOP-Wiki still says where from, at the foot, and its AOPs.
+    mirrored = pages[PAGES_DIR / "kers" / "KER-2270.html"]
+    assert mirrored.index("Upstream Key Event") < mirrored.index('id="aops"')
+    assert mirrored.index('id="aops"') < mirrored.index("https://aopwiki.org/relationships/2270")

@@ -42,6 +42,7 @@ code { font-family: ui-monospace, monospace; font-size: .85em; color: var(--mute
 .lead-quotes { margin: 0 0 .9rem; }
 h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; padding-bottom: .3rem; border-bottom: 2px solid var(--line); }
 h3.card-title { font-size: 1.05rem; margin: 0 0 .35rem; }
+h3.subsection { font-size: 1.1rem; margin: 1rem 0 .5rem; }
 h4 { font-size: .95rem; margin: .8rem 0 .3rem; color: var(--muted); }
 .count { display: inline-block; min-width: 1.4em; padding: 0 .4em; border-radius: 999px; background: var(--tint, var(--plain-bg));
   color: var(--muted); font-size: .75rem; font-weight: 600; text-align: center; vertical-align: middle; }

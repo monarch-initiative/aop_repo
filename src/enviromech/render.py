@@ -824,6 +824,52 @@ def record_body(data: dict, hidden: list[str]) -> dict:
             "description_evidence": lead, "description_quotes": len(ev)}
 
 
+# What a KER page shows of itself in its opening card, and what it leaves out
+# altogether: its kind is in the navigation, its provenance is a badge beside
+# the title, and the two CURIEs name the same Key Events the card links to.
+KER_OPENING = ("ke_relationship",)
+KER_OMITTED = ("kind", "provenance", "upstream_event", "downstream_event")
+KER_CLOSING = ("source_uri", "aop_wiki_snapshot")
+
+
+def ker_body(data: dict, hidden: list[str]) -> dict:
+    """The parts of a Key Event Relationship's page.
+
+    It opens with the relationship itself, the upstream and the downstream Key
+    Event, each linked to its page, under no heading: the title has just said
+    "Upstream leads to Downstream". The sections follow, and where the record
+    was read from AOP-Wiki closes the page.
+
+    "Quantitative understanding" is a section when the relationship has the
+    text of that name or a response relationship. The response relationships
+    are shown where the AOP Developers' Handbook puts them, as that section's
+    "Response-response relationship" part, after the text.
+    """
+    relationship = data.get("ke_relationship") or {}
+    rows = [Markup("<tr><th>{}</th><td>{}</td></tr>").format(name, relationship[key])
+            for key, name in (("upstream_event_id", "Upstream Key Event"),
+                              ("downstream_event_id", "Downstream Key Event"))
+            if relationship.get(key)]
+    opening = Markup('<div class="card"><table class="kv">{}</table></div>').format(
+        Markup("").join(rows)) if rows else None
+    body = record_body({k: v for k, v in data.items()
+                        if k not in KER_OPENING + KER_OMITTED + KER_CLOSING}, hidden)
+    closing = record_body({k: data[k] for k in KER_CLOSING if data.get(k)}, [])
+    fitted = [x for x in body["sections"] if x["key"] == "response_relationship"]
+    parts = []
+    if relationship.get("quantitative_understanding"):
+        parts.append(Markup("<p>{}</p>").format(scalar(relationship["quantitative_understanding"])))
+    if fitted:
+        parts.append(Markup('<h3 class="subsection">Response-response relationship</h3>{}').format(
+            fitted[0]["html"]))
+    if parts:
+        quantitative = {"key": "quantitative_understanding", "label": "Quantitative understanding",
+                        "help": None, "count": None, "html": Markup("").join(parts)}
+        body["sections"] = [quantitative] + [x for x in body["sections"] if x not in fitted]
+    return {**body, "overview": [], "detail": opening,
+            "footer": body["overview"] + closing["overview"]}
+
+
 def cell(v) -> str:
     """How a record field shows in the front-page table, as plain text."""
     if isinstance(v, dict):
@@ -1258,10 +1304,14 @@ def ker_and_method_records(records: list[dict]) -> list[dict]:
         shown = dict(data)
         shown["ke_relationship"] = {
             "upstream_event_id": event_link(up, by_event_id),
-            "downstream_event_id": event_link(down, by_event_id)}
+            "downstream_event_id": event_link(down, by_event_id),
+            "quantitative_understanding": relationship.get("quantitative_understanding")}
         ker = {"id": relationship.get("id"), "upstream": up, "downstream": down}
+        # How the relationship works is what the page says of it first, under
+        # the title, as a record's description is.
         out.append({"stem": path.stem, "ker": ker, "data": {
-            "kind": "KER", "name": f"{title(up)} leads to {title(down)}", **shown}})
+            "kind": "KER", "name": f"{title(up)} leads to {title(down)}",
+            "description": relationship.get("how_it_works"), **shown}})
     for path in iter_records(ASSAYS_DIR):
         data = load(path) or {}
         if not isinstance(data, dict):
@@ -1362,7 +1412,9 @@ def build() -> dict[Path, str]:
         out[PAGES_DIR / view["path"]] = listing.render(view=view, **ctx)
     tmpl = env.get_template("record.html")
     for r in records:
-        body = r.get("body") or record_body(r["data"], settings["hidden_sections"])
+        # A KER's page is laid out after the cross-linking, which adds its AOPs.
+        layout = ker_body if r["data"]["kind"] == "KER" else record_body
+        body = r.get("body") or layout(r["data"], settings["hidden_sections"])
         if r["stem"] == "index":
             raise SystemExit(f"a {r['data']['kind']} record is named 'index', which is its list view's page")
         page = PAGES_DIR / kind_slug(r["data"]["kind"]) / (r["stem"] + ".html")

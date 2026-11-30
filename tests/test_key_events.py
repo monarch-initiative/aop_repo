@@ -54,3 +54,12 @@ def test_observations_and_key_events_link_to_each_other():
             assert f'href="../observations/{path.stem}.html"' in key_event
             linked += 1
     assert linked, "no Observation names a Key Event that has a record"
+
+
+def test_a_key_event_page_does_not_show_its_level_screening():
+    """The screening is working notes on the record; conf/site.yaml hides it."""
+    pages = render.build()
+    screened = [p for p in KEY_EVENTS if load(p).get("level_screening")]
+    assert screened
+    for path in screened:
+        assert 'id="level_screening"' not in pages[PAGES_DIR / "key-events" / f"{path.stem}.html"]

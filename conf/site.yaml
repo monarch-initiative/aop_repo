@@ -94,6 +94,7 @@ kind_columns:
 hidden_sections:
   - curation_history
   - mapping_extraction
+  - level_screening
 
 # Footer text on every browser page; empty for none.
 footer: ""

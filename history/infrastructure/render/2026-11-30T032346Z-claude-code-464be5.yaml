@@ -1,0 +1,30 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: render
+  path: src/enviromech/render.py
+session:
+  id: 2026-11-30T032346Z-claude-code-464be5
+  timestamp: '2026-11-30T03:23:46Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - ker_page
+  - hidden_sections
+  summary: 'Record browser: KER page opens with its Key Events; level screening hidden'
+  details: 'A KER page no longer opens with the overview box (kind, provenance, the two event CURIEs),
+    which repeated the navigation, the provenance badge and the Key Events. It opens with ke_relationship.how_it_works
+    as the description, then the upstream and downstream Key Events by title, linked, under no heading;
+    the ''Ke relationship'' section and its schema help text are gone. The response relationships are
+    shown as ''Response-response relationship'' under a ''Quantitative understanding'' heading, after
+    ke_relationship.quantitative_understanding, following the AOP Developers'' Handbook''s KER sections.
+    A mirrored KER''s AOP-Wiki link and snapshot date close the page. level_screening is added to hidden_sections
+    in conf/site.yaml, so Key Event pages do not show it; the Key Events list keeps its level screening
+    column. Not done: the NRF2->SRXN1 quantitative_understanding text still begins ''See response_relationship.'',
+    a field name.'
