@@ -1,4 +1,4 @@
-"""A list view per record kind; the first is the landing page (issue #53)."""
+"""A list view per record kind, in the kind's folder; the first is the landing page (issue #53)."""
 
 import re
 from functools import cache
@@ -30,8 +30,13 @@ HELD = {
 SHOWN = [kind for kind in render.KINDS if HELD[kind]]
 
 
+def view_path(slug):
+    """Where a view is written: the landing page, or the index of its kind's folder."""
+    return "index.html" if slug == "index" else f"{slug}/index.html"
+
+
 def view_page(slug):
-    return pages()[PAGES_DIR / f"{slug}.html"]
+    return pages()[PAGES_DIR / view_path(slug)]
 
 
 def kind_page(kind):
@@ -59,12 +64,12 @@ def test_every_kind_with_records_gets_a_view_of_its_own():
     for kind in SHOWN:
         assert kind_page(kind), kind
     for kind in set(render.KINDS) - set(SHOWN):
-        assert PAGES_DIR / f"{render.kind_slug(kind)}.html" not in pages(), kind
+        assert PAGES_DIR / render.kind_slug(kind) / "index.html" not in pages(), kind
 
 
 def test_the_landing_page_lists_only_aops_and_no_view_mixes_kinds():
     assert len(rows(view_page("index"))) == HELD["AOP"]
-    assert PAGES_DIR / "aops.html" not in pages()
+    assert PAGES_DIR / "aops" / "index.html" not in pages()
     assert "All records" not in view_page("index")
 
 
@@ -93,15 +98,24 @@ def test_every_page_links_to_every_view_and_marks_the_one_shown():
     slugs = ["index", *(render.kind_slug(k) for k in SHOWN[1:])]
     for slug in slugs:
         page = view_page(slug)
+        root = "" if slug == "index" else "../"  # a kind's view is one folder down
         for other in slugs:
-            assert f'href="{other}.html"' in page
-        assert f'href="{slug}.html" aria-current="page"' in page
+            assert f'href="{root}{view_path(other)}"' in page
+        assert f'href="{root}{view_path(slug)}" aria-current="page"' in page
 
 
 def test_a_record_page_links_back_to_its_own_kind():
-    page = pages()[PAGES_DIR / "records" / "KE-396.html"]
-    assert 'href="../key-events.html" aria-current="page"' in page
-    assert 'href="../index.html"' in page and 'href="../aops.html"' not in page
+    page = pages()[PAGES_DIR / "key-events" / "KE-396.html"]
+    assert 'href="../key-events/index.html" aria-current="page"' in page
+    assert 'href="../index.html"' in page and 'href="../aops/index.html"' not in page
+
+
+def test_a_record_page_is_in_its_kinds_folder_and_nowhere_else():
+    built = pages()
+    assert PAGES_DIR / "kers" / "KER-nrf2-srxn1.html" in built
+    assert PAGES_DIR / "aops" / "AOP-40.html" in built
+    # A link between records of different kinds crosses folders.
+    assert 'href="../key-events/' in built[PAGES_DIR / "aops" / "AOP-40.html"]
 
 
 def test_a_kind_with_no_records_gets_no_view():
@@ -212,3 +226,20 @@ def test_a_column_heading_names_the_last_step_of_a_dotted_path():
     assert render.column_label("aop.short_name") == "Short name"
     assert render.column_label("aop_wiki_id") == "AOP-Wiki id"
     assert render.column_label("ke_relationships") == "Key Event Relationships"
+
+
+def test_the_old_addresses_send_their_reader_to_the_new_ones():
+    built = pages()
+    # records/<stem>.html was every record's page, whatever its kind.
+    old = built[PAGES_DIR / "records" / "AOP-40.html"]
+    assert 'http-equiv="refresh" content="0; url=../aops/AOP-40.html"' in old
+    assert "<h1>" not in old  # only a way on, never a second copy of the page
+    assert "url=../kers/KER-nrf2-srxn1.html" in built[PAGES_DIR / "records" / "KER-nrf2-srxn1.html"]
+    # <kind>s.html was a kind's list view.
+    assert "url=kers/index.html" in built[PAGES_DIR / "kers.html"]
+    # Every record has one, and each leads to a page that exists.
+    moved = {path for path in built if path.parent == PAGES_DIR / "records"}
+    assert len(moved) == sum(HELD.values())
+    for path in moved:
+        target = re.search(r"url=\.\./([^\"]+)", built[path]).group(1)
+        assert PAGES_DIR / target in built

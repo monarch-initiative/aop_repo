@@ -27,6 +27,8 @@ record lists them.
 
 from __future__ import annotations
 
+from .links import record_href
+
 ROLE_ORDER = {"MolecularInitiatingEvent": 0, "KeyEvent": 1, "AdverseOutcome": 2}
 ROLE_TEXT = {"MolecularInitiatingEvent": "MIE", "KeyEvent": "KE", "AdverseOutcome": "AO"}
 SECTION_TEXT = {
@@ -66,7 +68,7 @@ def aop_graph(aop_record: dict, key_events: dict[int, tuple[str, dict]]) -> dict
             "label": _text(event.get("title")) or f"KE {event_id}",
             "role": ROLE_TEXT.get(member.get("type"), ""),
             "level": level or "",
-            "href": f"{stem}.html" if stem else "",
+            "href": record_href("Key Event", stem) if stem else "",
             "relation": aggregation.get("aggregation_relation") or "",
             "rationale": _text(aggregation.get("rationale")),
             "has_record": stem is not None,
@@ -127,7 +129,7 @@ def add_assays(graph: dict, key_events: dict[int, tuple[str, dict]], assays: dic
                 seen[assay_id] = {
                     "id": assay_id,
                     "number": number,
-                    "href": f"{assay_record['_stem']}.html" if assay_record.get("_stem") else "",
+                    "href": record_href("Method", assay_record["_stem"]) if assay_record.get("_stem") else "",
                     "label": _text(assay.get("title")) or f"Assay {number}",
                     "description": _text(assay.get("description")),
                     "guidelines": [guidelines.get(g, str(g)) for g in assay.get("test_guidelines") or []],

@@ -47,6 +47,7 @@ from markupsafe import Markup, escape
 
 from . import site
 from .aop_graph import graphs
+from .links import kind_slug, record_href
 from .paths import (
     AOPS_DIR,
     ASSAYS_DIR,
@@ -861,9 +862,25 @@ def key_events_by_event_id(records: list[dict]) -> dict:
 # ---------------------------------------------------------------- list views
 
 
-def kind_slug(kind: str) -> str:
-    """The page name of a kind's list view: "Key Event" -> "key-events"."""
-    return kind.lower().replace(" ", "-") + "s"
+def redirect_page(target: str) -> str:
+    """A page that sends its reader on to `target`, a relative link.
+
+    The site is static files, so a moved page cannot answer with a redirect of
+    its own; a page at the old address that refreshes to the new one is the
+    nearest thing, and the plain link covers a browser that does not follow it.
+    """
+    return str(Markup(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta http-equiv="refresh" content="0; url={0}">\n'
+        '<meta name="robots" content="noindex">\n<link rel="canonical" href="{0}">\n'
+        '<title>Moved</title>\n</head>\n<body>\n'
+        '<p>This page has moved to <a href="{0}">{0}</a>.</p>\n</body>\n</html>\n'
+    ).format(target))
+
+
+def page_of(record: dict) -> str:
+    """The link to a record's page, from the page of any other record."""
+    return record_href(record["data"]["kind"], record["stem"])
 
 
 def plural(noun: str, count: int) -> str:
@@ -997,7 +1014,11 @@ def views(records: list[dict], settings: dict) -> list[dict]:
             continue
         # The first view is the landing page. Records of different kinds are never
         # listed together: their columns differ, and the mix is confusing.
-        out.append({"slug": "index" if not out else kind_slug(kind), "kind": kind, "heading": f"{kind}s",
+        # Each kind has a folder for its records. A list view is the folder's
+        # index.html, except the first, which is the browser's.
+        folder = kind_slug(kind)
+        out.append({"slug": "index" if not out else folder, "kind": kind, "heading": f"{kind}s",
+                    "folder": folder, "path": f"{folder}/index.html" if out else "index.html",
                     "columns": settings["kind_columns"].get(kind) or settings["index_columns"],
                     "records": held})
     for view in out:
@@ -1034,9 +1055,9 @@ def cross_link(records: list[dict]) -> None:
             if target is None:
                 linked.append(event_id)
                 continue
-            linked.append(link(f"{target['stem']}.html", f"KE {event_id}: {target['data']['name']}"))
+            linked.append(link(page_of(target), f"KE {event_id}: {target['data']['name']}"))
             bearing.setdefault(target["stem"], []).append(
-                link(f"{r['stem']}.html", str(r["data"].get("name", r["stem"])))
+                link(page_of(r), str(r["data"].get("name", r["stem"])))
             )
         if linked:
             r["data"] = {**r["data"], "observation": {**observation, "events": linked}}
@@ -1071,10 +1092,10 @@ def cross_link_aops(records: list[dict]) -> None:
                 linked.append(member)
                 continue
             text = f"KE {member['event_id']}: {target['data']['name']}"
-            linked.append({**member, "event_id": link(f"{target['stem']}.html", text)})
+            linked.append({**member, "event_id": link(page_of(target), text)})
             role = enum_text(member.get("type") or "")
             name = str(r["data"]["name"])
-            back = link(f"{r['stem']}.html", f"{name} ({role})" if role else name)
+            back = link(page_of(r), f"{name} ({role})" if role else name)
             member_of.setdefault(target["stem"], []).append(back)
         relationships = []
         for rel in aop.get("ke_relationships") or []:
@@ -1082,7 +1103,7 @@ def cross_link_aops(records: list[dict]) -> None:
             if rel.get("relationship_id") in kers:
                 directness = (rel.get("directness_id") or {}).get("term")
                 name = str(r["data"]["name"])
-                back = link(f"{r['stem']}.html", f"{name} ({directness})" if directness else name)
+                back = link(page_of(r), f"{name} ({directness})" if directness else name)
                 member_of.setdefault(kers[rel["relationship_id"]]["stem"], []).append(back)
         # One card each, below the events, as the events are.
         relationships = [{"line": x} if isinstance(x, Markup) else x for x in relationships]
@@ -1105,7 +1126,7 @@ def ker_line(rel: dict, kers: dict, by_event_id: dict) -> Markup | dict:
     directness = (rel.get("directness_id") or {}).get("term")
     tail = Markup(" ({})").format(directness) if directness else Markup("")
     return Markup("{}: {} leads to {}{}").format(
-        link(f"{ker['stem']}.html", rel["relationship_id"]),
+        link(page_of(ker), rel["relationship_id"]),
         event_link(ker["ker"]["upstream"], by_event_id),
         event_link(ker["ker"]["downstream"], by_event_id), tail)
 
@@ -1115,7 +1136,7 @@ def event_link(event_id, by_event_id: dict) -> Markup:
     target = by_event_id.get(event_id)
     if target is None:
         return Markup("KE {}").format(event_id)
-    return link(f"{target['stem']}.html", target["data"]["name"])
+    return link(page_of(target), target["data"]["name"])
 
 
 def cross_link_evidence(records: list[dict]) -> None:
@@ -1145,23 +1166,23 @@ def cross_link_evidence(records: list[dict]) -> None:
         def side(obs, fallback):
             if obs is None:
                 return {"label": str(fallback or ""), "href": None}
-            return {"label": str(obs["data"]["name"]), "href": f"{obs['stem']}.html"}
+            return {"label": str(obs["data"]["name"]), "href": page_of(obs)}
 
         r["evidence_graph"] = {
             "upstream": side(up, data.get("upstream_observation")),
             "downstream": side(down, data.get("downstream_observation")),
-            "ker": ({"label": str(ker["data"]["name"]), "href": f"{ker['stem']}.html"}
+            "ker": ({"label": str(ker["data"]["name"]), "href": page_of(ker)}
                     if ker else {"label": str(data.get("relationship") or ""), "href": None}),
         }
         shown = dict(data)
         if up:
-            shown["upstream_observation"] = link(f"{up['stem']}.html", str(up["data"]["name"]))
+            shown["upstream_observation"] = link(page_of(up), str(up["data"]["name"]))
         if down:
-            shown["downstream_observation"] = link(f"{down['stem']}.html", str(down["data"]["name"]))
+            shown["downstream_observation"] = link(page_of(down), str(down["data"]["name"]))
         if ker:
-            shown["relationship"] = link(f"{ker['stem']}.html", str(ker["data"]["name"]))
+            shown["relationship"] = link(page_of(ker), str(ker["data"]["name"]))
         r["data"] = shown
-        back = link(f"{r['stem']}.html", str(data["name"]))
+        back = link(page_of(r), str(data["name"]))
         if ker:
             supporting.setdefault(ker["stem"], []).append(back)
         for obs in (up, down):
@@ -1193,7 +1214,7 @@ def name_assays(records: list[dict]) -> None:
         named = [guidelines.get(g, str(g)) for g in assay.get("test_guidelines") or []]
         title = assay.get("title") or str(assay.get("id"))
         text = f"{title} ({', '.join(named)})" if named else title
-        assays[assay.get("id")] = link(f"{path.stem}.html", text)
+        assays[assay.get("id")] = link(record_href("Method", path.stem), text)
     for r in records:
         event = r["data"].get("event")
         if r["data"]["kind"] != "Key Event" or not isinstance(event, dict):
@@ -1249,7 +1270,7 @@ def ker_and_method_records(records: list[dict]) -> list[dict]:
         assay = dict(raw)
         if assay.get("events"):
             assay["events"] = [
-                link(f"{by_event_id[e]['stem']}.html", f"KE {e}: {by_event_id[e]['data']['name']}")
+                link(page_of(by_event_id[e]), f"KE {e}: {by_event_id[e]['data']['name']}")
                 if e in by_event_id else e for e in assay["events"]]
         names = [guidelines.get(g, str(g)) for g in raw.get("test_guidelines") or []]
         if names:
@@ -1338,11 +1359,24 @@ def build() -> dict[Path, str]:
     out = {}
     listing = env.get_template("list.html")
     for view in all_views:
-        out[PAGES_DIR / f"{view['slug']}.html"] = listing.render(view=view, **ctx)
+        out[PAGES_DIR / view["path"]] = listing.render(view=view, **ctx)
     tmpl = env.get_template("record.html")
     for r in records:
         body = r.get("body") or record_body(r["data"], settings["hidden_sections"])
-        out[PAGES_DIR / "records" / f"{r['stem']}.html"] = tmpl.render(record=r, body=body, **ctx)
+        if r["stem"] == "index":
+            raise SystemExit(f"a {r['data']['kind']} record is named 'index', which is its list view's page")
+        page = PAGES_DIR / kind_slug(r["data"]["kind"]) / (r["stem"] + ".html")
+        out[page] = tmpl.render(record=r, body=body, **ctx)
+    # Until each kind had a folder, a record page was records/<stem>.html and a
+    # list view <kind>s.html. Those addresses are in bookmarks and links, so
+    # each still holds a page that sends its reader on. A stem two kinds share
+    # had one old address, which cannot say which record was meant, so it has none.
+    stems = [r["stem"] for r in records]
+    for r in records:
+        if stems.count(r["stem"]) == 1:
+            out[PAGES_DIR / "records" / (r["stem"] + ".html")] = redirect_page(page_of(r))
+    for view in all_views[1:]:
+        out[PAGES_DIR / f"{view['slug']}.html"] = redirect_page(view["path"])
     css = env.get_template("style.css").render(theme=settings["theme"], **site.colors(settings))
     out[PAGES_DIR / "style.css"] = css
     return out
@@ -1355,6 +1389,8 @@ def main(argv: list[str] | None = None) -> int:
     existing = set(PAGES_DIR.rglob("*.html")) | set(PAGES_DIR.rglob("*.css")) if PAGES_DIR.exists() else set()
     for p in existing - set(wanted):
         p.unlink()
+        if not any(p.parent.iterdir()):  # a folder no page is written to any more
+            p.parent.rmdir()
     for p, text in wanted.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")

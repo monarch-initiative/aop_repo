@@ -23,9 +23,9 @@ def test_browser_has_a_page_for_every_aop():
     assert f"{len(AOPS)} AOP" in index
     for path in AOPS:
         title = load(path)["aop"]["title"].strip()
-        page = pages[PAGES_DIR / "records" / f"{path.stem}.html"]
+        page = pages[PAGES_DIR / "aops" / f"{path.stem}.html"]
         assert f"<h1>{title}" in page.replace("&#39;", "'")
-        assert f'href="records/{path.stem}.html"' in index
+        assert f'href="aops/{path.stem}.html"' in index
 
 
 def test_aops_and_key_events_link_to_each_other():
@@ -39,9 +39,9 @@ def test_aops_and_key_events_link_to_each_other():
             stem = by_event_id.get(member["event_id"])
             if stem is None:
                 continue
-            assert f'href="{stem}.html"' in pages[PAGES_DIR / "records" / f"{path.stem}.html"]
-            back = pages[PAGES_DIR / "records" / f"{stem}.html"]
-            assert f'href="{path.stem}.html"' in back
+            assert f'href="../key-events/{stem}.html"' in pages[PAGES_DIR / "aops" / f"{path.stem}.html"]
+            back = pages[PAGES_DIR / "key-events" / f"{stem}.html"]
+            assert f'href="../aops/{path.stem}.html"' in back
             assert f"({render.enum_text(member['type'])})" in back
             linked += 1
     assert linked, "no AOP names a Key Event that has a record"
@@ -119,22 +119,22 @@ def test_an_aop_with_no_aggregations_draws_its_key_events_alone():
 def test_aop_pages_embed_the_graph_and_its_script():
     pages = render.build()
     for path in AOPS:
-        page = pages[PAGES_DIR / "records" / f"{path.stem}.html"]
+        page = pages[PAGES_DIR / "aops" / f"{path.stem}.html"]
         found = re.search(r'<script type="application/json" id="pathway-data">(.*?)</script>', page, re.S)
         assert found, f"{path.stem} has no pathway data"
         assert json.loads(found.group(1)) == FULL[path.stem]
         assert 'id="pathway-figure"' in page and "createElementNS" in page
     for stem in KEY_EVENTS:
-        assert 'id="pathway-data"' not in pages[PAGES_DIR / "records" / f"{stem}.html"]
+        assert 'id="pathway-data"' not in pages[PAGES_DIR / "key-events" / f"{stem}.html"]
 
 
 def test_key_event_pages_name_their_assays_and_guidelines():
     """event.assays and event.test_guidelines hold ids; the page shows names (issue #45)."""
     pages = render.build()
-    page = pages[PAGES_DIR / "records" / "KE-398.html"]
+    page = pages[PAGES_DIR / "key-events" / "KE-398.html"]
     assert "GARDskin (OECD TG 442E)" in page
     assert "human Cell Line Activation Test (h-CLAT) (OECD TG 442E)" in page
-    page = pages[PAGES_DIR / "records" / "KE-827.html"]
+    page = pages[PAGES_DIR / "key-events" / "KE-827.html"]
     assert "Human repeat insult patch test (HRIPT)" in page
 
 

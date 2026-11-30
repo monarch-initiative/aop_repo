@@ -25,7 +25,7 @@ def test_no_curve_without_transcribed_values():
 
 def test_the_committed_record_shows_faithful_model_figures_not_a_dose_response():
     pages = render.build()
-    ker = pages[PAGES_DIR / "records" / "KER-nrf2-srxn1.html"]
+    ker = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
     # The NRF2->SRXN1 model is a semi-mechanistic ODE, not a dose-response. Its
     # parameters are transcribed from Table S3, so the page shows the faithful
     # model figures (f(t) and the Hill arms) and the parameter table, never a

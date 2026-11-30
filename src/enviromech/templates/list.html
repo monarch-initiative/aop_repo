@@ -1,18 +1,19 @@
 {#- One list view: every record, or one record kind. Rendered once per view by
-    render.py, to index.html and to <kind>s.html. The columns come from
+    render.py, to index.html and to <kind>s/index.html. The columns come from
     conf/site.yaml (index_columns, kind_columns); a value the record does not
     hold directly is derived in render.list_cells. -#}
+{%- set root = "" if view.slug == "index" else "../" %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if view.kind %}{{ view.heading }} | {% endif %}{{ site.title }}</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{{ root }}style.css">
 </head>
 <body>
 <header>
-<nav><a href="../index.html">Documentation</a> · <a href="{{ repo_url }}">Repository</a></nav>
+<nav><a href="{{ root }}../index.html">Documentation</a> · <a href="{{ repo_url }}">Repository</a></nav>
 <h1>{{ site.title }}</h1>
 <p class="meta">{{ view.count }} {{ view.noun }}
 {%- for k, n in view.kinds %}{{ ": " if loop.first else ", " }}{{ n }} {{ k }}{{ "" if n == 1 else "s" }}{% endfor %}
@@ -21,7 +22,7 @@
 <main>
 <nav class="views" aria-label="Record kinds">
 {%- for v in views %}
-<a href="{{ v.slug }}.html"{% if v.slug == view.slug %} aria-current="page"{% endif %}>{{ v.heading }} <span class="count">{{ v.count }}</span></a>
+<a href="{{ root }}{{ v.path }}"{% if v.slug == view.slug %} aria-current="page"{% endif %}>{{ v.heading }} <span class="count">{{ v.count }}</span></a>
 {%- endfor %}
 </nav>
 <input id="filter" type="search" placeholder="Filter {{ view.noun }}" aria-label="Filter">
@@ -33,7 +34,7 @@
 <tbody>
 {%- for r in view.records %}
 <tr>{% for col in view.columns %}<td data-label="{{ col | column_label }}">
-{%- if loop.first %}<a href="records/{{ r.stem }}.html">{{ column_value(r, col) or r.stem }}</a>
+{%- if loop.first %}<a href="{{ root }}{{ view.folder }}/{{ r.stem }}.html">{{ column_value(r, col) or r.stem }}</a>
 {%- elif col == "status" and r.data.get(col) %}{{ r.data.get(col) | badge("status") }}
 {%- elif col == "provenance" and column_value(r, col) %}{{ column_value(r, col) | badge("provenance") }}
 {%- else %}{{ column_value(r, col) }}{% endif %}</td>{% endfor %}</tr>

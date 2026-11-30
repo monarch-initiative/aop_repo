@@ -23,17 +23,17 @@ def test_browser_has_a_page_for_every_key_event():
     pages = render.build()
     for path in KEY_EVENTS:
         title = load(path)["event"]["title"]
-        page = pages[PAGES_DIR / "records" / f"{path.stem}.html"]
+        page = pages[PAGES_DIR / "key-events" / f"{path.stem}.html"]
         assert f"<h1>{title}</h1>" in page.replace("&#39;", "'")
 
 
 def test_each_kind_lists_its_records():
     pages = render.build()
-    listing = pages[PAGES_DIR / "key-events.html"]
+    listing = pages[PAGES_DIR / "key-events" / "index.html"]
     assert f"{len(KEY_EVENTS)} Key Event" in listing
     for path in KEY_EVENTS:
-        assert f'href="records/{path.stem}.html"' in listing
-    assert f"{len(iter_records())} Observation" in pages[PAGES_DIR / "observations.html"]
+        assert f'href="../key-events/{path.stem}.html"' in listing
+    assert f"{len(iter_records())} Observation" in pages[PAGES_DIR / "observations" / "index.html"]
 
 
 def test_observations_and_key_events_link_to_each_other():
@@ -48,7 +48,9 @@ def test_observations_and_key_events_link_to_each_other():
             if event_id not in by_event_id:
                 continue
             stem = by_event_id[event_id]
-            assert f'href="{stem}.html"' in pages[PAGES_DIR / "records" / f"{path.stem}.html"]
-            assert f'href="{path.stem}.html"' in pages[PAGES_DIR / "records" / f"{stem}.html"]
+            observation = pages[PAGES_DIR / "observations" / f"{path.stem}.html"]
+            key_event = pages[PAGES_DIR / "key-events" / f"{stem}.html"]
+            assert f'href="../key-events/{stem}.html"' in observation
+            assert f'href="../observations/{path.stem}.html"' in key_event
             linked += 1
     assert linked, "no Observation names a Key Event that has a record"

@@ -53,7 +53,7 @@ def test_fraction_starts_at_the_initial_fraction():
 
 def test_the_record_draws_observed_vs_simulated():
     pages = render.build()
-    ker = pages[PAGES_DIR / "records" / "KER-nrf2-srxn1.html"]
+    ker = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
     assert "Observed vs simulated SRXN1" in ker
     assert "pooled R" in ker and "0.9823" in ker
     assert "resp-band" in ker                       # the min/max envelope

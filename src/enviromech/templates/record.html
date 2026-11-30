@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-<nav aria-label="Record kinds">{% for v in views %}{{ " · " if not loop.first }}<a href="../{{ v.slug }}.html"{% if v.kind == record.data.kind %} aria-current="page"{% endif %}>{{ v.heading }}</a>{% endfor %}</nav>
+<nav aria-label="Record kinds">{% for v in views %}{{ " · " if not loop.first }}<a href="../{{ v.path }}"{% if v.kind == record.data.kind %} aria-current="page"{% endif %}>{{ v.heading }}</a>{% endfor %}</nav>
 <h1>{{ record.data.name }}</h1>
 <p class="meta">
 {%- if record.data.id %}<a class="id" href="{{ record.data.id | curie_url }}">{{ record.data.id }}</a>{% endif %}

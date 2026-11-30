@@ -1,0 +1,29 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: render
+  path: src/enviromech/render.py
+session:
+  id: 2026-11-30T030210Z-claude-code-6a4d2a
+  timestamp: '2026-11-30T03:02:10Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - urls
+  summary: 'Record browser: each record kind in a folder of its own'
+  details: 'A record page was written to records/<stem>.html whatever its kind, which the docs site published
+    as /records/records/<stem>.html. It is now <kind>s/<stem>.html (/records/kers/KER-2270.html), and
+    a kind''s list view is <kind>s/index.html (/records/kers/) in place of <kind>s.html. The AOP list
+    is still the landing page, /records/, so aops/ has no index.html. New src/enviromech/links.py holds
+    kind_slug and record_href; render.py and aop_graph.py build every record-to-record link through it,
+    since records of different kinds no longer share a folder. Templates take the path to the browser''s
+    root. Checked: all 661 relative links in the 70 built files resolve. The old addresses still
+    answer: records/<stem>.html and <kind>s.html each hold a small page that refreshes to the new address
+    (the site is static, so there is no server redirect). A stem shared by two kinds gets none. No page
+    under docs/ linked to an old address.'
