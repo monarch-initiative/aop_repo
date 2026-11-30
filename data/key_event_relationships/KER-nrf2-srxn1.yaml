@@ -86,6 +86,6 @@ ke_relationship:
     quantitative strength of coupling depends on an NRF2 cofactor/PTM and on the
     stressor and exposure scenario.
   quantitative_understanding: >-
-    See response_relationship. A semi-mechanistic NLME model captures the joint
-    NRF2/SRXN1 dynamics; the relationship is not a fixed stoichiometry.
+    A semi-mechanistic NLME model captures the joint NRF2/SRXN1 dynamics; the
+    relationship is not a fixed stoichiometry.
   has_tabulated_evidence: true

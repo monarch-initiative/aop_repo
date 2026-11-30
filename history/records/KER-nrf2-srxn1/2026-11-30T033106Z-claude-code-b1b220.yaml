@@ -1,0 +1,23 @@
+history_version: 1
+target:
+  kind: record
+  slug: KER-nrf2-srxn1
+  path: data/key_event_relationships/KER-nrf2-srxn1.yaml
+session:
+  id: 2026-11-30T033106Z-claude-code-b1b220
+  timestamp: '2026-11-30T03:31:06Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - ke_relationship
+  summary: Dropped the field name from quantitative_understanding
+  details: Removed the opening sentence 'See response_relationship.' from ke_relationship.quantitative_understanding,
+    at the user's request. It named a field, and the record browser now shows the text directly above
+    the response relationship. The rest of the sentence is unchanged. just validate-key-event-relationships
+    passes.
