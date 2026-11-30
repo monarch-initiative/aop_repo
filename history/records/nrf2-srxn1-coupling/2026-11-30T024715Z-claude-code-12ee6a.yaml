@@ -1,0 +1,27 @@
+history_version: 1
+target:
+  kind: record
+  slug: nrf2-srxn1-coupling
+  path: data/evidence/nrf2-srxn1-coupling.yaml
+session:
+  id: 2026-11-30T024715Z-claude-code-12ee6a
+  timestamp: '2026-11-30T02:47:15Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: GENERAL
+  outcome: changed
+  summary: Evidence record parked on the branch parked-evidence-record and removed from main
+  details: 'Removed data/evidence/ (its one record, enviromech:ev-nrf2-srxn1-coupling) and tests/test_evidence_graph.py
+    from main. Both are kept unchanged on the branch parked-evidence-record, at commit 5ecd12c. Why: the
+    record held no empirical evidence of its own. It paired two observations, cited one general sentence,
+    and carried a placeholder response relationship, which belongs on the KER (quantitative understanding),
+    not on evidence. The evidence record is to be reshaped around EMOD''s EmpiricalEvidence with dose,
+    temporal and incidence concordance (linkml-aop branch ker-evidence-definitions) before it returns;
+    no concordance has been assessed for PMID:40972999. Left as is: the EvidenceRecord class and the Evidence
+    rendering code stay, with no records and no test; KER-nrf2-srxn1 keeps has_tabulated_evidence: true;
+    observations obs-0005 and obs-0006 disagree on exposure_regimen (SINGLE vs REPEATED). tests/test_list_views.py
+    now walks only the kinds that have records.'

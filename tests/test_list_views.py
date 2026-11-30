@@ -25,6 +25,9 @@ HELD = {
     "Method": len(iter_records(ASSAYS_DIR)),
     "Observation": len(iter_records()),
 }
+# A kind with no records has no view (and no link to one), so the tests below
+# that walk the views walk only these.
+SHOWN = [kind for kind in render.KINDS if HELD[kind]]
 
 
 def view_page(slug):
@@ -53,8 +56,10 @@ def rows(page):
 
 
 def test_every_kind_with_records_gets_a_view_of_its_own():
-    for kind in render.KINDS:
+    for kind in SHOWN:
         assert kind_page(kind), kind
+    for kind in set(render.KINDS) - set(SHOWN):
+        assert PAGES_DIR / f"{render.kind_slug(kind)}.html" not in pages(), kind
 
 
 def test_the_landing_page_lists_only_aops_and_no_view_mixes_kinds():
@@ -64,7 +69,8 @@ def test_the_landing_page_lists_only_aops_and_no_view_mixes_kinds():
 
 
 def test_a_view_holds_only_its_own_kind_and_all_of_it():
-    for kind, n in HELD.items():
+    for kind in SHOWN:
+        n = HELD[kind]
         page = kind_page(kind)
         assert len(rows(page)) == n, kind
         assert f"{n} {kind}" in page
@@ -84,7 +90,7 @@ def test_the_committed_settings_give_every_kind_its_columns():
 
 
 def test_every_page_links_to_every_view_and_marks_the_one_shown():
-    slugs = ["index", *(render.kind_slug(k) for k in render.KINDS[1:])]
+    slugs = ["index", *(render.kind_slug(k) for k in SHOWN[1:])]
     for slug in slugs:
         page = view_page(slug)
         for other in slugs:
