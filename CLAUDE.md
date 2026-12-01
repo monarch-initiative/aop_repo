@@ -216,7 +216,7 @@ Project skills live in `.claude/skills/`. Use them.
 
 | Skill | Use it to |
 |---|---|
-| `curate-record` | create or improve one record end to end |
+| `curate-observation` | create or improve one observation record end to end |
 | `ontology-terms` | choose, bind, check or repair a term |
 | `evidence-references` | find a source, quote it, validate the quote |
 | `review-record` | audit one record without editing it |

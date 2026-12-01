@@ -10,7 +10,7 @@ description: >-
 # Review a record
 
 Read only. The output is a list of findings, each with a location and a
-reason. Fixes belong to `curate-record`, in a separate step, when asked.
+reason. Fixes to an observation belong to `curate-observation`, in a separate step, when asked.
 
 ## Checks, in order
 

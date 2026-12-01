@@ -1,5 +1,5 @@
 ---
-name: curate-record
+name: curate-observation
 description: >-
   Create or improve one AOP Repo observation record end to end:
   scaffold, research, bind terms, quote evidence, validate, record history.
@@ -17,12 +17,15 @@ not this session. It says what counts as a record and what does not.
 
 ```bash
 ls data/observations/ | grep -i <word>
-just new-record --id <CURIE> --name "<name>"            # dry run
-just new-record --id <CURIE> --name "<name>" --model <model-id> --apply
+grep -h "^id:" data/observations/*.yaml | sort | tail -1     # the highest id in use
+just new-record --id aop_repo:obs-<NNNN> --name "<name>"            # dry run
+just new-record --id aop_repo:obs-<NNNN> --name "<name>" --model <model-id> --apply
 ```
 
-The id is minted: `aop_repo:<slug>`, where the slug comes from the
-name.
+The id is `aop_repo:obs-<NNNN>`: the next unused number, four digits. The
+record's `observation.id` is the same number as an integer (`aop_repo:obs-0007`
+has `observation.id: 7`). The file is named after the record's name, not its id.
+`just check-ids` checks all of this.
 
 Check for duplicates by id and by synonym before creating anything.
 
