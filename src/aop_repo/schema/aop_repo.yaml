@@ -104,7 +104,6 @@ classes:
           The relation the source asserts between the Causal Agent and what was
           observed, as a short phrase, for example "exposure correlated with",
           "directly toxic to", "used to treat".
-        required: true
       observation:
         description: >-
           What was observed, as an EMOD Observation: the direction of change
