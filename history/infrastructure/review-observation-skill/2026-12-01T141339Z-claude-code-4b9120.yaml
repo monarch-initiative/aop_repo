@@ -1,0 +1,23 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: review-observation-skill
+  path: .claude/skills/review-observation/SKILL.md
+session:
+  id: 2026-12-01T141339Z-claude-code-4b9120
+  timestamp: '2026-12-01T14:13:39Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: needs_followup
+  summary: Renamed the review-record skill to review-observation
+  details: 'Every check in the skill is for an observation record (just validate on data/observations,
+    the description and evidence rules), so its name, heading and description now say so. Updated the
+    references in the curate-observation skill, the skills table in CLAUDE.md and docs/WORKFLOWS.md. Left
+    undone: the review workflow is off, and the mechmaker template''s review.yaml names the skill review-record,
+    so the workflow file will need the new name if it is turned on. No skill reviews the other record
+    kinds (Key Events, KERs, AOPs, assays, test guidelines, citations, event components).'

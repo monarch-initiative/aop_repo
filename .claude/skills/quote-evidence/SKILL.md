@@ -1,17 +1,23 @@
 ---
-name: evidence-references
+name: quote-evidence
 description: >-
   Find, fetch, quote and validate the evidence behind an AOP Repo claim.
   Use when adding or fixing an `evidence` item, when a snippet fails
   reference validation, when choosing between sources, or when asked whether
-  a claim is supported.
+  a claim is supported. Not for Key Event Relationship evidence records
+  (`EvidenceRecord`) or the EMOD `empirical_support` field.
 ---
 
-# Evidence and references
+# Quoted evidence
 
 Every evidence item is checked by `linkml-reference-validator`. It fetches
 the cited source, caches it under `references_cache/`, and requires the
 snippet to appear in it verbatim.
+
+An evidence item is one quote (`EvidenceItem`). This skill is not for building a
+Key Event Relationship's evidence record (`EvidenceRecord`, which pairs an upstream
+and a downstream observation) or for writing the EMOD `empirical_support` field;
+it applies there only to a quote placed inside such a record.
 
 ## Writing an item
 

@@ -108,7 +108,7 @@ just source-node ENTRY "NODE"   # a dismech node as a source_nodes item (needs a
 just source-models ENTRY "NODE"   # the dismech models linked to a node, as its models list (needs a dismech checkout)
 just check-source-nodes   # aggregated dismech nodes and their models that changed since they were copied (needs a dismech checkout)
 just check-ids         # the Observation, Assay, test guideline, citation and event component ids AOP Repo assigns
-just new-record ...    # scaffold a record (dry-run unless --apply)
+just new-record ...    # scaffold an observation as a DRAFT, not yet valid (dry-run unless --apply)
 just import-schema SRC --record-class C   # start the schema from an existing one (dry-run unless --apply)
 just new-history ...   # scaffold a history record (dry-run unless --apply)
 just add-evidence FILE --at PLACE --ref REF --snippet "..."   # checked evidence (dry-run unless --apply)
@@ -216,10 +216,10 @@ Project skills live in `.claude/skills/`. Use them.
 
 | Skill | Use it to |
 |---|---|
-| `curate-record` | create or improve one record end to end |
+| `curate-observation` | create or improve one observation record end to end |
 | `ontology-terms` | choose, bind, check or repair a term |
-| `evidence-references` | find a source, quote it, validate the quote |
-| `review-record` | audit one record without editing it |
+| `quote-evidence` | find a source, quote it, validate the quote |
+| `review-observation` | audit one observation record without editing it |
 | `extend-schema` | change the data model and migrate records |
 | `source-queue` | triage the sources that feed curation |
 | `github-workflows` | turn on, configure, adapt or debug the GitHub workflows |

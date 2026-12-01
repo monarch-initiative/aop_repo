@@ -212,7 +212,8 @@ term-under curie root:
 # ---------------------------------------------------------------- curation
 
 # Scaffold a record. Dry-run by default; --apply writes it.
-# `just new-record --id {{slug}}:example --name "Example" --apply`
+# `just new-record --id {{slug}}:obs-0007 --name "Example" --apply`
+# The file is a DRAFT and not yet valid: it lists the required fields still to fill.
 new-record *args:
     uv run python -m {{slug}}.records new "$@"
 

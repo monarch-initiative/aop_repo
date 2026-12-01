@@ -1,16 +1,16 @@
 ---
-name: review-record
+name: review-observation
 description: >-
-  Audit one AOP Repo record, or a pull request that changes records,
-  without editing anything. Use when asked to review, check, audit or assess
+  Audit one AOP Repo observation record, or a pull request that changes
+  observation records, without editing anything. Use when asked to review, check, audit or assess
   an observation record or a curation pull request. Produces findings;
   changes nothing.
 ---
 
-# Review a record
+# Review one observation record
 
 Read only. The output is a list of findings, each with a location and a
-reason. Fixes belong to `curate-record`, in a separate step, when asked.
+reason. Fixes belong to `curate-observation`, in a separate step, when asked.
 
 ## Checks, in order
 

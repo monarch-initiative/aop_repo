@@ -1,0 +1,24 @@
+history_version: 1
+target:
+  kind: schema
+  slug: aop_repo
+  path: src/aop_repo/schema/aop_repo.yaml
+session:
+  id: 2026-12-01T144001Z-claude-code-679cfc
+  timestamp: '2026-12-01T14:40:01Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  summary: asserted_relation is no longer required on an observation
+  details: 'ObservationRecord.asserted_relation is a free-text phrase that only the record page reads;
+    no check or code depends on it, so it stays in the schema but is optional. No record became invalid
+    and none was changed: all six observations still fill it, so there is no migration. Reviewed the other
+    required fields at the same time and kept them: id, name, description, causal_agent, observation,
+    and evidence, on the rule that an observation with no quoted source is not recorded. Deferred: remodelling
+    the exposure fields (causal_agent, exposure_concentration, exposure_time, exposure_regimen) after
+    ECTO. A test checks that a record without asserted_relation is valid and one without evidence is not.'

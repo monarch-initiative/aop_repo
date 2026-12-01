@@ -14,7 +14,9 @@ here, and where they go instead (a field on a record, another knowledge base, no
 
 ## Identity
 
-Records mint `aop_repo:<slug>` identifiers. No ontology keys them.
+An Observation's id is `aop_repo:obs-<NNNN>`, the next unused number. No ontology
+keys it. The other record kinds have their own id rules; see the "Ids" section of
+`CLAUDE.md`.
 
 The filename stem is derived from `name`: lowercase, runs of non-alphanumerics
 become one underscore.

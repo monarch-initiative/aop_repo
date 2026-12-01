@@ -1,10 +1,10 @@
 ---
-name: curate-record
+name: curate-observation
 description: >-
   Create or improve one AOP Repo observation record end to end:
   scaffold, research, bind terms, quote evidence, validate, record history.
   Use when asked to add, curate, fill in, expand or fix an observation
-  record in data/observations/. Not for read-only audits (use review-record)
+  record in data/observations/. Not for read-only audits (use review-observation)
   or for schema changes (use extend-schema).
 ---
 
@@ -17,12 +17,20 @@ not this session. It says what counts as a record and what does not.
 
 ```bash
 ls data/observations/ | grep -i <word>
-just new-record --id <CURIE> --name "<name>"            # dry run
-just new-record --id <CURIE> --name "<name>" --model <model-id> --apply
+grep -h "^id:" data/observations/*.yaml | sort | tail -1     # the highest id in use
+just new-record --id aop_repo:obs-<NNNN> --name "<name>"            # dry run
+just new-record --id aop_repo:obs-<NNNN> --name "<name>" --model <model-id> --apply
 ```
 
-The id is minted: `aop_repo:<slug>`, where the slug comes from the
-name.
+The id is `aop_repo:obs-<NNNN>`: the next unused number, four digits. The
+record's `observation.id` is the same number as an integer (`aop_repo:obs-0007`
+has `observation.id: 7`). The file is named after the record's name, not its id.
+`just check-ids` checks all of this.
+
+The scaffold is a `DRAFT` and not yet valid: it holds the id, the name and the
+first history event, and the command lists the required fields still to fill
+(`description`, `evidence`, `causal_agent`, `observation`). `just validate` fails
+the file until the steps below have filled them.
 
 Check for duplicates by id and by synonym before creating anything.
 
@@ -46,7 +54,7 @@ Work section by section. For every descriptor:
 - `term`: the ontology binding, found with the `ontology-terms` skill. Leave
   it out rather than guess.
 - `evidence`: one or more items, added with `just add-evidence` (see the
-  `evidence-references` skill). It fetches the source, checks the quote,
+  `quote-evidence` skill). It fetches the source, checks the quote,
   fills the title and logs the change, so no one hand-writes evidence YAML.
 
 Write the `description` last, from what the sections and sources say: two
