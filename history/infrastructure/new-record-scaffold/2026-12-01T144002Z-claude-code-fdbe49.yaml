@@ -22,6 +22,5 @@ events:
     as a malformed id. It writes no placeholder into a required field. just validate and just qc fail
     the file until it is complete, which keeps an unfinished observation from merging. write_validated_record
     is unchanged for other callers. Added tests/test_new_record.py and updated the command''s description
-    in CLAUDE.md, docs/CURATION.md and the justfile. Left undone: the curate-observation skill''s step
-    1 does not yet mention that the scaffold is not valid; that skill is being renamed in pull request
-    70. The command does not check that the id follows aop_repo:obs-<number>; just check-ids does.'
+    in CLAUDE.md, docs/CURATION.md and the justfile. Step 1 of the curate-observation skill now says the scaffold is
+    not yet valid. The command does not check that the id follows aop_repo:obs-<number>; just check-ids does.'

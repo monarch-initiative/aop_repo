@@ -27,6 +27,11 @@ record's `observation.id` is the same number as an integer (`aop_repo:obs-0007`
 has `observation.id: 7`). The file is named after the record's name, not its id.
 `just check-ids` checks all of this.
 
+The scaffold is a `DRAFT` and not yet valid: it holds the id, the name and the
+first history event, and the command lists the required fields still to fill
+(`description`, `evidence`, `causal_agent`, `observation`). `just validate` fails
+the file until the steps below have filled them.
+
 Check for duplicates by id and by synonym before creating anything.
 
 ## 2. Research
