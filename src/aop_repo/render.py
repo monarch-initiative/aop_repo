@@ -47,12 +47,12 @@ from markupsafe import Markup, escape
 
 from . import site
 from .aop_graph import graphs
-from .links import kind_slug, record_href
+from .links import kind_plural, kind_slug, record_href
 from .paths import (
     AOPS_DIR,
     ASSAYS_DIR,
     CITATIONS_DIR,
-    EVIDENCE_DIR,
+    EMPIRICAL_EVIDENCE_DIR,
     KERS_DIR,
     KEY_EVENTS_DIR,
     MECH_NAME,
@@ -89,7 +89,7 @@ MAX_CELL_TEXT = 90
 # no view either; a Key Event's page names its assays, and an event component is
 # reached from the Key Event that uses it. A Citation is a publication, which
 # the Observations and response relationships that draw on it point to.
-KINDS = ("AOP", "Key Event", "KER", "Evidence", "Method", "Observation", "Citation")
+KINDS = ("AOP", "Key Event", "KER", "Empirical Evidence", "Method", "Observation", "Citation")
 
 
 def curie_url(curie: str) -> str:
@@ -736,7 +736,7 @@ def model_figures(rr: dict) -> list[Markup]:
 
 
 def response_relationships(items: list) -> Markup:
-    """The quantitative response relationships on a KER or Evidence record, each a
+    """The quantitative response relationships on a KER or Empirical Evidence record, each a
     card with its dose-response curve where the parameters are transcribed, or a
     pending panel where they are not."""
     cards = []
@@ -955,7 +955,7 @@ def page_of(record: dict) -> str:
 
 
 def plural(noun: str, count: int) -> str:
-    return noun if count == 1 else f"{noun}s"
+    return noun if count == 1 else kind_plural(noun)
 
 
 def list_cells(records: list[dict]) -> None:
@@ -1035,9 +1035,10 @@ def list_cells(records: list[dict]) -> None:
                 for model in source.get("models") or []
                 if model.get("model_ref")  # an unnamed model is not another model
             }))
-        elif data["kind"] == "Evidence":
-            up = str(data.get("upstream_observation") or "")
-            down = str(data.get("downstream_observation") or "")
+        elif data["kind"] == "Empirical Evidence":
+            inner = data.get("empirical_evidence") or {}
+            pair = (inner.get("upstream_observation_id"), inner.get("downstream_observation_id"))
+            up, down = (f"aop_repo:obs-{n:04d}" if isinstance(n, int) else "" for n in pair)
             cells["observations"] = (f"{up} \u2192 {down}" if up and down else up or down)
         elif data["kind"] == "Observation":
             cells["key_events"] = str(len((data.get("observation") or {}).get("events") or []))
@@ -1090,7 +1091,7 @@ def views(records: list[dict], settings: dict) -> list[dict]:
         # Each kind has a folder for its records. A list view is the folder's
         # index.html, except the first, which is the browser's.
         folder = kind_slug(kind)
-        out.append({"slug": "index" if not out else folder, "kind": kind, "heading": f"{kind}s",
+        out.append({"slug": "index" if not out else folder, "kind": kind, "heading": kind_plural(kind),
                     "folder": folder, "path": f"{folder}/index.html" if out else "index.html",
                     "columns": settings["kind_columns"].get(kind) or settings["index_columns"],
                     "records": held})
@@ -1213,48 +1214,51 @@ def event_link(event_id, by_event_id: dict) -> Markup:
 
 
 def cross_link_evidence(records: list[dict]) -> None:
-    """Link each Evidence record to its two observations and its KER, and back.
+    """Link each Empirical Evidence record to its two observations and its KER, and back.
 
-    An Evidence record names an upstream observation, a downstream observation
-    and the Key Event Relationship they support, each by record id. Those become
-    links; the KER's page gains the Evidence supporting it, and each
-    observation's page the Evidence that pairs it. None of those back-links is
-    in a file; they are derived here. Each Evidence record also gets the small
+    The record's EMOD EmpiricalEvidence names an upstream observation, a
+    downstream observation and the Key Event Relationship they support, each by
+    its EMOD integer id (observation.id, ke_relationship.id). Those become
+    links; the KER's page gains the evidence supporting it, and each
+    observation's page the evidence that pairs it. None of those back-links is
+    in a file; they are derived here. Each record also gets the small
     paired-observation graph its page draws.
     """
-    obs_by_id = {r["data"].get("id"): r for r in records
-                 if r["data"]["kind"] == "Observation" and r["data"].get("id")}
-    ker_by_id = {r["data"].get("id"): r for r in records
-                 if r["data"]["kind"] == "KER" and r["data"].get("id")}
+    # A KER's EMOD id is kept beside its data (r["ker"]), which is reshaped for its page.
+    obs_by_id = {(r["data"].get("observation") or {}).get("id"): r
+                 for r in records if r["data"]["kind"] == "Observation"}
+    ker_by_id = {(r.get("ker") or {}).get("id"): r for r in records if r["data"]["kind"] == "KER"}
+    obs_by_id.pop(None, None)
+    ker_by_id.pop(None, None)
     supporting: dict[str, list[Markup]] = {}
     pairing: dict[str, list[Markup]] = {}
     for r in records:
         data = r["data"]
-        if data["kind"] != "Evidence":
+        if data["kind"] != "Empirical Evidence":
             continue
-        up = obs_by_id.get(data.get("upstream_observation"))
-        down = obs_by_id.get(data.get("downstream_observation"))
-        ker = ker_by_id.get(data.get("relationship"))
+        inner = data.get("empirical_evidence") or {}
+        up = obs_by_id.get(inner.get("upstream_observation_id"))
+        down = obs_by_id.get(inner.get("downstream_observation_id"))
+        ker = ker_by_id.get(inner.get("relationship_id"))
 
-        def side(obs, fallback):
-            if obs is None:
-                return {"label": str(fallback or ""), "href": None}
-            return {"label": str(obs["data"]["name"]), "href": page_of(obs)}
+        def side(found, fallback):
+            if found is None:
+                return {"label": "" if fallback is None else str(fallback), "href": None}
+            return {"label": str(found["data"]["name"]), "href": page_of(found)}
 
         r["evidence_graph"] = {
-            "upstream": side(up, data.get("upstream_observation")),
-            "downstream": side(down, data.get("downstream_observation")),
-            "ker": ({"label": str(ker["data"]["name"]), "href": page_of(ker)}
-                    if ker else {"label": str(data.get("relationship") or ""), "href": None}),
+            "upstream": side(up, inner.get("upstream_observation_id")),
+            "downstream": side(down, inner.get("downstream_observation_id")),
+            "ker": side(ker, inner.get("relationship_id")),
         }
-        shown = dict(data)
+        shown = dict(inner)
         if up:
-            shown["upstream_observation"] = link(page_of(up), str(up["data"]["name"]))
+            shown["upstream_observation_id"] = link(page_of(up), str(up["data"]["name"]))
         if down:
-            shown["downstream_observation"] = link(page_of(down), str(down["data"]["name"]))
+            shown["downstream_observation_id"] = link(page_of(down), str(down["data"]["name"]))
         if ker:
-            shown["relationship"] = link(page_of(ker), str(ker["data"]["name"]))
-        r["data"] = shown
+            shown["relationship_id"] = link(page_of(ker), str(ker["data"]["name"]))
+        r["data"] = {**data, "empirical_evidence": shown}
         back = link(page_of(r), str(data["name"]))
         if ker:
             supporting.setdefault(ker["stem"], []).append(back)
@@ -1467,18 +1471,18 @@ def build() -> dict[Path, str]:
         records.append({"stem": path.stem, "data": {"kind": "AOP", "name": title, **data}})
     # KERs and Methods (assays) are records of their own kinds, with their own views.
     records.extend(ker_and_method_records(records))
-    # Evidence records pair an upstream and a downstream observation onto a KER,
-    # titled by the KER they support so the row reads as evidence for a chain.
-    ker_name = {r["data"].get("id"): r["data"]["name"]
-                for r in records if r["data"]["kind"] == "KER" and r["data"].get("id")}
-    for path in iter_records(EVIDENCE_DIR):
+    # Empirical Evidence records pair an upstream and a downstream observation onto
+    # a KER, titled by the KER they support so the row reads as evidence for a chain.
+    ker_name = {(r.get("ker") or {}).get("id"): r["data"]["name"]
+                for r in records if r["data"]["kind"] == "KER"}
+    for path in iter_records(EMPIRICAL_EVIDENCE_DIR):
         data = load(path) or {}
         if not isinstance(data, dict):
             continue
-        rel = data.get("relationship")
-        chain = ker_name.get(rel)
-        name = f"Evidence for {chain}" if chain else (f"Evidence ({rel})" if rel else path.stem)
-        records.append({"stem": path.stem, "data": {"kind": "Evidence", "name": name, **data}})
+        rel = (data.get("empirical_evidence") or {}).get("relationship_id")
+        chain = ker_name.get(rel) if rel is not None else None
+        name = f"Evidence for {chain}" if chain else (f"Evidence ({rel})" if rel is not None else path.stem)
+        records.append({"stem": path.stem, "data": {"kind": "Empirical Evidence", "name": name, **data}})
     # A Citation is titled by its publication. Like a Method it shows no id: an
     # aop_repo: CURIE resolves nowhere, and the page gives the DOI and PMID.
     for path in iter_records(CITATIONS_DIR):

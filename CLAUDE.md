@@ -65,6 +65,18 @@ The kinds of record, one YAML file each:
   pointed to has a record; `just qc` runs both. The record browser gives each a page
   that lists what cites it.
 
+- **Empirical evidence**, under `data/empirical_evidence/`, class
+  `EmpiricalEvidenceRecord`. One line of evidence for a Key Event Relationship: an
+  upstream and a downstream Observation from one study. The evidence is an EMOD
+  `EmpiricalEvidence`, unchanged, under `empirical_evidence`, with an AOP Repo id
+  (`aop_repo:ev-0001` has `empirical_evidence.id: 1`). It names its Key Event
+  Relationship and its two Observations by their EMOD integer ids; write the record
+  id beside each as a comment. Its quoted sources are in `citations`, which holds
+  quotes and not EMOD Citations; how the two fit together is issue #71.
+  `just validate-empirical-evidence` checks the schema and `just check-ids` the id
+  and that the three records it names exist; `just qc` runs both. There are no
+  records of this kind yet.
+
 All these classes are in `src/aop_repo/schema/aop_repo.yaml`.
 
 The pattern comes from [DisMech](https://github.com/monarch-initiative/dismech). AOP Repo was made with the mechmaker
@@ -102,12 +114,13 @@ just validate-aops     # closed schema, every AOP record
 just check-aops        # one MIE, at the Molecular level; at most one AO per level
 just validate-assays   # closed schema, every assay and test guideline record
 just validate-citations   # closed schema, every citation record
+just validate-empirical-evidence   # closed schema, every empirical evidence record
 just key-event-from-snapshot CACHE KE_ID   # start a Key Event record from an aop_wiki_cli events cache
 just crosswalk AOP_ID ENTRY...   # run dismech's AOP crosswalk for an AOP record (needs a dismech checkout)
 just source-node ENTRY "NODE"   # a dismech node as a source_nodes item (needs a dismech checkout)
 just source-models ENTRY "NODE"   # the dismech models linked to a node, as its models list (needs a dismech checkout)
 just check-source-nodes   # aggregated dismech nodes and their models that changed since they were copied (needs a dismech checkout)
-just check-ids         # the Observation, Assay, test guideline, citation and event component ids AOP Repo assigns
+just check-ids         # the Observation, Assay, test guideline, citation, event component and empirical evidence ids AOP Repo assigns
 just new-record ...    # scaffold an observation as a DRAFT, not yet valid (dry-run unless --apply)
 just import-schema SRC --record-class C   # start the schema from an existing one (dry-run unless --apply)
 just new-history ...   # scaffold a history record (dry-run unless --apply)

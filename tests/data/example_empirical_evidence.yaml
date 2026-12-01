@@ -1,0 +1,16 @@
+# An example empirical evidence record for the tests. It is not a curated record:
+# the observation and relationship ids are those of the NRF2 to SRXN1 records, and
+# the quote is not checked.
+id: aop_repo:ev-9001
+status: DRAFT
+empirical_evidence:
+  id: 9001
+  relationship_id: 990100001  # new_ker:nrf2-srxn1
+  upstream_observation_id: 5  # aop_repo:obs-0005
+  downstream_observation_id: 6  # aop_repo:obs-0006
+  experimental_design: Both Key Events measured in one time course in HepG2 reporter cells.
+  dose_concordance: concordant
+citations:
+  - reference: PMID:40972999
+    supports: SUPPORT
+    snippet: An example snippet.

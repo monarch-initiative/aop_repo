@@ -8,10 +8,18 @@ the landing page, `index.html`, and has no `index.html` in its folder.
 
 from __future__ import annotations
 
+# Kinds whose name does not take a plural: "Empirical Evidence", not "Empirical Evidences".
+UNCOUNTABLE = {"Empirical Evidence"}
+
+
+def kind_plural(kind: str) -> str:
+    """The name of several records of a kind: "Key Event" -> "Key Events"."""
+    return kind if kind in UNCOUNTABLE else f"{kind}s"
+
 
 def kind_slug(kind: str) -> str:
     """The folder of a record kind: "Key Event" -> "key-events"."""
-    return kind.lower().replace(" ", "-") + "s"
+    return kind_plural(kind).lower().replace(" ", "-")
 
 
 def record_href(kind: str, stem: str) -> str:

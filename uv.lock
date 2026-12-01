@@ -99,7 +99,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.12" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "linkml", specifier = ">=1.11.1" },
-    { name = "linkml-aop", git = "https://github.com/EHS-Data-Standards/linkml-aop?rev=11e16e4e283d90e6f445e2ea57a29778900cda8a" },
+    { name = "linkml-aop", git = "https://github.com/EHS-Data-Standards/linkml-aop?rev=ef5e26dc7a5d97364ab696f315420f48354942f6" },
     { name = "linkml-reference-validator", specifier = ">=0.2.1" },
     { name = "linkml-runtime", specifier = ">=1.9.4" },
     { name = "linkml-term-validator", specifier = ">=0.4.5" },
@@ -1327,8 +1327,8 @@ wheels = [
 
 [[package]]
 name = "linkml-aop"
-version = "0.0.0.post48.dev0+11e16e4"
-source = { git = "https://github.com/EHS-Data-Standards/linkml-aop?rev=11e16e4e283d90e6f445e2ea57a29778900cda8a#11e16e4e283d90e6f445e2ea57a29778900cda8a" }
+version = "0.0.0.post55.dev0+ef5e26d"
+source = { git = "https://github.com/EHS-Data-Standards/linkml-aop?rev=ef5e26dc7a5d97364ab696f315420f48354942f6#ef5e26dc7a5d97364ab696f315420f48354942f6" }
 dependencies = [
     { name = "linkml-runtime" },
 ]

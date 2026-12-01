@@ -1,0 +1,35 @@
+history_version: 1
+target:
+  kind: schema
+  slug: aop_repo
+  path: src/aop_repo/schema/aop_repo.yaml
+session:
+  id: 2026-12-01T160654Z-claude-code-a80a61
+  timestamp: '2026-12-01T16:06:54Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+links:
+  issues:
+  - https://github.com/monarch-initiative/aop_repo/issues/71
+events:
+- type: EDIT
+  outcome: changed
+  summary: EvidenceRecord is now EmpiricalEvidenceRecord and holds an EMOD EmpiricalEvidence
+  details: 'Moved the linkml-aop pin from 11e16e4 to ef5e26d (main on 2026-11-30), which renames the EMOD
+    Evidence class to EmpiricalEvidence and adds dose, temporal and incidence concordance; the six other
+    upstream changes broke nothing here. Renamed EvidenceRecord to EmpiricalEvidenceRecord and gave it
+    an empirical_evidence field holding the EMOD object, replacing its own upstream_observation, downstream_observation,
+    relationship and experimental_design. The record id is now aop_repo:ev-<number>, matching empirical_evidence.id;
+    it was a slug. Records go under data/empirical_evidence. There were no records of this kind, so there
+    is no migration. check_ids.py gains check_empirical_evidence (the id, and that the relationship and
+    both observations it names by EMOD integer id have records); just validate-empirical-evidence is a
+    new qc gate, which passes with no records. The record browser reads the nested fields, resolves the
+    integer ids to records, and names the kind Empirical Evidence without a plural s. Tried the whole
+    path with a temporary record (validate, check-ids, render), then removed it. Tests are in tests/test_empirical_evidence.py
+    with an example record under tests/data. Decision 11 in docs/explanation/design-decisions.md. Left
+    as it was: the citations field, which holds quotes while EMOD''s citation_id is a Citation; that is
+    issue 71. Not done: no skill covers curating an empirical evidence record, and the EMOD citation_id
+    is inlined upstream, so how it should point at a CitationRecord is also part of issue 71.'

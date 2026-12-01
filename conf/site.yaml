@@ -70,7 +70,7 @@ kind_columns:
     - relationship_id
     - aops
     - provenance
-  Evidence:
+  Empirical Evidence:
     - name
     - observations
     - status

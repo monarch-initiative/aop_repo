@@ -23,6 +23,7 @@ OFFLINE = [
     ("assays and test guidelines: closed schema", ["just", "validate-assays"]),
     ("citations: closed schema", ["just", "validate-citations"]),
     ("key event relationships: closed schema", ["just", "validate-key-event-relationships"]),
+    ("empirical evidence: closed schema", ["just", "validate-empirical-evidence"]),
     ("aops: closed schema", ["just", "validate-aops"]),
     ("aops: event roles", ["just", "check-aops"]),
     ("assigned ids", ["just", "check-ids"]),

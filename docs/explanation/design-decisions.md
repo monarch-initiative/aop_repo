@@ -282,6 +282,36 @@ to the repository's old address rely on GitHub's redirect.
 
 **Status:** adopted 2026-12-01.
 
+## 11. A line of KER evidence is an EMOD `EmpiricalEvidence`, held by its record
+
+**Decision:** the record for one line of evidence for a Key Event Relationship is
+`EmpiricalEvidenceRecord` (it was `EvidenceRecord`), in `data/empirical_evidence/`. It
+holds an EMOD `EmpiricalEvidence`, unchanged, under `empirical_evidence`, as a Key
+Event record holds its `event` and an Observation record its `observation`. AOP Repo
+assigns the integer id EMOD requires, as for Assays: `aop_repo:ev-0001` has
+`empirical_evidence.id: 1`. Around the EMOD object the record keeps only what EMOD
+lacks: the record id, the status, quoted sources, a fitted response relationship and
+the curation history.
+
+**Rationale:** linkml-aop renamed its `Evidence` class to `EmpiricalEvidence` and put
+dose, temporal and incidence concordance on it. The old record said it wrapped the
+EMOD class but held none of it: it declared its own `upstream_observation`,
+`downstream_observation`, `relationship` and `experimental_design`, and so had no
+taxon, sex, life stage or concordance. Holding the EMOD object follows entry 5 and
+gives the record every EMOD field, now and as linkml-aop adds more. Inheriting from
+the class was rejected: EMOD's `id` is an integer and a record's is a CURIE, so the
+record would have to override an EMOD field.
+
+**Consequence:** the Key Event Relationship and the two Observations are named by
+EMOD integer id (`ke_relationship.id`, `observation.id`), not by record CURIE, so a
+record writes the CURIE beside each as a comment, and `scripts/check_ids.py` checks
+that each has a record. There were no records of this kind, so nothing was migrated.
+The record's `citations` field still holds quotes (`EvidenceItem`) while EMOD's
+`citation_id` on the same object is a Citation; resolving that is
+[#71](https://github.com/monarch-initiative/aop_repo/issues/71).
+
+**Status:** adopted 2026-12-01.
+
 ## Open and deferred decisions
 
 - Which dismech design principles AOP Repo inherits (see entry 2).

@@ -76,6 +76,15 @@ validate-assays:
 validate-citations:
     uv run linkml-validate -s {{schema}} -C CitationRecord data/citations/*.yaml
 
+# Closed-schema validation of every empirical evidence record.
+validate-empirical-evidence:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    files=()
+    while IFS= read -r f; do files+=("$f"); done < <(find data/empirical_evidence -name '*.yaml' 2>/dev/null | sort)
+    if [ ${#files[@]} -eq 0 ]; then echo "No records under data/empirical_evidence."; exit 0; fi
+    uv run linkml-validate -s {{schema}} -C EmpiricalEvidenceRecord "${files[@]}"
+
 # Closed-schema validation of every Key Event Relationship record.
 validate-key-event-relationships:
     uv run linkml-validate -s {{schema}} -C KeyEventRelationshipRecord data/key_event_relationships/*.yaml

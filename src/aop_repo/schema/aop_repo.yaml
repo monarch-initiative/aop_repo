@@ -1005,38 +1005,43 @@ classes:
       system:
         description: The test system, e.g. HepG2.
 
-  EvidenceRecord:
+  EmpiricalEvidenceRecord:
     tree_root: true
     description: >-
-      One piece of Evidence for a Key Event Relationship: an observation of the
-      upstream Event and an observation of the downstream Event, measured
-      together, supporting the KER. Wraps the EMOD Evidence class. An
-      EvidenceItem here is a verified quote from a source; the source itself, as
-      an EMOD Citation, is a CitationRecord.
+      One line of empirical evidence for a Key Event Relationship, in one file
+      under data/empirical_evidence/: an observation of the upstream Key Event
+      and an observation of the downstream Key Event from one study, supporting
+      the relationship. The evidence itself is an EMOD EmpiricalEvidence,
+      unchanged, under empirical_evidence. This class adds what EMOD's does not
+      carry: an identifier that resolves, the curation status, quotes checked
+      against their source, and a fitted response relationship.
+
+      EMOD requires an integer id on every EmpiricalEvidence. AOP Repo assigns
+      it, as for Assays: it is the number in the record id (aop_repo:ev-0001 has
+      empirical_evidence.id 1). The EMOD object names its Key Event Relationship
+      and its two Observations by their EMOD integer ids (ke_relationship.id and
+      observation.id); write the record id beside each as a comment.
+      scripts/check_ids.py checks the id and that each of the three has a record.
     attributes:
       id:
         identifier: true
         range: uriorcurie
-        description: A CURIE minted in the aop_repo namespace, e.g. aop_repo:ev-nrf2-srxn1.
-        pattern: "^aop_repo:[^\\s]+$"
+        description: The record's AOP Repo identifier, for example aop_repo:ev-0001.
+        pattern: "^aop_repo:ev-\\d+$"
         required: true
       status:
         range: CurationStatusEnum
         required: true
-      upstream_observation:
-        description: The upstream-Event observation, by ObservationRecord id.
-        range: uriorcurie
+      empirical_evidence:
+        description: >-
+          The evidence, as an EMOD EmpiricalEvidence: the Key Event Relationship
+          (relationship_id), the upstream and downstream Observations
+          (upstream_observation_id, downstream_observation_id), the taxon, sex
+          and life stage, the experimental design, and whether the pair shows
+          dose, temporal and incidence concordance.
+        range: EmpiricalEvidence
+        inlined: true
         required: true
-      downstream_observation:
-        description: The downstream-Event observation, by ObservationRecord id.
-        range: uriorcurie
-        required: true
-      relationship:
-        description: The KeyEventRelationshipRecord this evidence supports, by id.
-        range: uriorcurie
-        required: true
-      experimental_design:
-        description: How the two observations were jointly produced.
       response_relationship:
         description: The quantitative coupling this evidence establishes, if a fitted model exists.
         range: ResponseRelationship
@@ -1044,7 +1049,10 @@ classes:
         inlined: true
         inlined_as_list: true
       citations:
-        description: Sources, each with an exact verified quote.
+        description: >-
+          Sources, each with an exact verified quote. These are quotes
+          (EvidenceItem), not EMOD Citations; the publication itself is named in
+          empirical_evidence.citation_id. How the two fit together is issue #71.
         range: EvidenceItem
         multivalued: true
         required: true

@@ -1,8 +1,9 @@
-"""Check the ids AOP Repo assigns to Observations, Assays, Citations and event components.
+"""Check the ids AOP Repo assigns to Observations, Assays, Citations, event components and empirical evidence.
 
     python scripts/check_ids.py [DIRECTORY [EVENT_COMPONENT_DIRECTORY [KEY_EVENT_DIRECTORY
                                 [ASSAY_DIRECTORY [TEST_GUIDELINE_DIRECTORY
-                                [CITATION_DIRECTORY [KER_DIRECTORY]]]]]]]
+                                [CITATION_DIRECTORY [KER_DIRECTORY
+                                [EMPIRICAL_EVIDENCE_DIRECTORY]]]]]]]]
 
 AOP Repo assigns these ids itself, for two different reasons:
 
@@ -74,6 +75,7 @@ COMPONENT_ID = re.compile(r"^aop_repo:ec-(\d+)$")
 ASSAY_ID = re.compile(r"^aop_repo:assay-(\d+)$")
 GUIDELINE_ID = re.compile(r"^aop_repo:tg-(\d+)$")
 CITATION_ID = re.compile(r"^aop_repo:cit-(\d+)$")
+EVIDENCE_ID = re.compile(r"^aop_repo:ev-(\d+)$")
 
 
 def check(directory: Path) -> list[str]:
@@ -296,6 +298,41 @@ def check_citations(citations: Path, observations: Path, kers: Path) -> list[str
     return problems
 
 
+def check_empirical_evidence(evidence: Path, observations: Path, kers: Path) -> list[str]:
+    """An empirical evidence record's id, and the records its EMOD object names.
+
+    The id is the number in the record id (aop_repo:ev-0001 has
+    empirical_evidence.id 1). The Key Event Relationship and the two
+    Observations are named by EMOD integer id, and each must have a record.
+    """
+    _, problems = _numbered(evidence, "empirical_evidence", EVIDENCE_ID, "aop_repo:ev-<number>")
+
+    def numbers(directory: Path, field: str) -> set:
+        found = set()
+        for path in sorted(directory.glob("*.yaml")):
+            number = ((yaml.safe_load(path.read_text()) or {}).get(field) or {}).get("id")
+            if number is not None:
+                found.add(number)
+        return found
+
+    observation_ids = numbers(observations, "observation")
+    relationship_ids = numbers(kers, "ke_relationship")
+    for path in sorted(evidence.glob("*.yaml")):
+        inner = (yaml.safe_load(path.read_text()) or {}).get("empirical_evidence") or {}
+        for field, known, where in (
+            ("upstream_observation_id", observation_ids, observations),
+            ("downstream_observation_id", observation_ids, observations),
+            ("relationship_id", relationship_ids, kers),
+        ):
+            number = inner.get(field)
+            if number is None:
+                problems.append(f"{path.name}: empirical_evidence.{field} is not set")
+            elif number not in known:
+                problems.append(f"{path.name}: empirical_evidence.{field} is {number!r}, "
+                                f"which has no record under {where}")
+    return problems
+
+
 def main() -> int:
     directory = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/observations")
     components = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("data/event_components")
@@ -304,9 +341,11 @@ def main() -> int:
     guidelines = Path(sys.argv[5]) if len(sys.argv) > 5 else Path("data/test_guidelines")
     citations = Path(sys.argv[6]) if len(sys.argv) > 6 else Path("data/citations")
     kers = Path(sys.argv[7]) if len(sys.argv) > 7 else Path("data/key_event_relationships")
+    evidence = Path(sys.argv[8]) if len(sys.argv) > 8 else Path("data/empirical_evidence")
     problems = (check(directory) + check_event_components(components, key_events)
                 + check_assays(assays, guidelines, key_events, directory)
-                + check_citations(citations, directory, kers))
+                + check_citations(citations, directory, kers)
+                + check_empirical_evidence(evidence, directory, kers))
     for problem in problems:
         print(f"ERROR {problem}")
     count = len(list(directory.glob("*.yaml")))
@@ -314,10 +353,11 @@ def main() -> int:
     assay_count = len(list(assays.glob("*.yaml")))
     guideline_count = len(list(guidelines.glob("*.yaml")))
     citation_count = len(list(citations.glob("*.yaml")))
+    evidence_count = len(list(evidence.glob("*.yaml")))
     print(
         f"{count} Observation record(s), {component_count} event component record(s), "
-        f"{assay_count} assay record(s), {guideline_count} test guideline record(s) and "
-        f"{citation_count} citation record(s) checked, "
+        f"{assay_count} assay record(s), {guideline_count} test guideline record(s), "
+        f"{citation_count} citation record(s) and {evidence_count} empirical evidence record(s) checked, "
         f"{len(problems)} id problem(s)."
     )
     return 1 if problems else 0
