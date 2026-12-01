@@ -1,0 +1,28 @@
+history_version: 1
+target:
+  kind: record
+  slug: trifluralin_and_mitochondrial_dysfunction_in_ipsc_derived_dopaminergic_neurons
+  path: data/observations/trifluralin_and_mitochondrial_dysfunction_in_ipsc_derived_dopaminergic_neurons.yaml
+session:
+  id: 2026-12-01T135927Z-claude-code-71d6c0
+  timestamp: '2026-12-01T13:59:27Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+links:
+  prs:
+  - https://github.com/monarch-initiative/aop_repo/pull/69
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - id
+  - curation_history
+  summary: 'Record id prefix changed from enviromech: to aop_repo:'
+  details: 'The project was renamed from EnviroMech to AOP Repo (design decision 10), and the record id
+    prefix changed with it, from enviromech:obs- to aop_repo:obs-. The number is unchanged, and so is
+    observation.id. A curation_history event was appended to the record saying so. Nothing else in the
+    record changed: no term, evidence item or quote was touched, so none was re-checked. Earlier curation_history
+    entries were left as written, including any that name an id with the old prefix.'
