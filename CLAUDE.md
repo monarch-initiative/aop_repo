@@ -218,7 +218,7 @@ Project skills live in `.claude/skills/`. Use them.
 |---|---|
 | `curate-observation` | create or improve one observation record end to end |
 | `ontology-terms` | choose, bind, check or repair a term |
-| `evidence-references` | find a source, quote it, validate the quote |
+| `quote-evidence` | find a source, quote it, validate the quote |
 | `review-observation` | audit one observation record without editing it |
 | `extend-schema` | change the data model and migrate records |
 | `source-queue` | triage the sources that feed curation |

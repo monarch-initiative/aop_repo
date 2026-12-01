@@ -1,0 +1,24 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: quote-evidence-skill
+  path: .claude/skills/quote-evidence/SKILL.md
+session:
+  id: 2026-12-01T142128Z-claude-code-75ddab
+  timestamp: '2026-12-01T14:21:28Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  summary: Renamed the evidence-references skill to quote-evidence and stated what it is not for
+  details: 'The skill covers one thing: an EvidenceItem, a verbatim quote checked against its cached source.
+    ''Evidence'' also names the KER EvidenceRecord (the EMOD Evidence class) and the EMOD empirical_support
+    field, so the old name read as covering those. The name and heading now say ''quote'', and the description
+    and opening say the skill is not for KER evidence records or empirical_support, except for a quote
+    placed inside such a record. Updated the references in the curate-observation skill and the skills
+    table in CLAUDE.md. Not checked: whether just add-evidence works on a file other than an observation;
+    there are no EvidenceRecord files yet to try it on.'

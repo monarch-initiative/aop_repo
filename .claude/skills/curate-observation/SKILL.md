@@ -49,7 +49,7 @@ Work section by section. For every descriptor:
 - `term`: the ontology binding, found with the `ontology-terms` skill. Leave
   it out rather than guess.
 - `evidence`: one or more items, added with `just add-evidence` (see the
-  `evidence-references` skill). It fetches the source, checks the quote,
+  `quote-evidence` skill). It fetches the source, checks the quote,
   fills the title and logs the change, so no one hand-writes evidence YAML.
 
 Write the `description` last, from what the sections and sources say: two
