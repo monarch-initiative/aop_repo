@@ -288,7 +288,7 @@ to the repository's old address rely on GitHub's redirect.
 `EmpiricalEvidenceRecord` (it was `EvidenceRecord`), in `data/empirical_evidence/`. It
 holds an EMOD `EmpiricalEvidence`, unchanged, under `empirical_evidence`, as a Key
 Event record holds its `event` and an Observation record its `observation`. AOP Repo
-assigns the integer id EMOD requires, as for Assays: `aop_repo:ev-0001` has
+assigns the integer id EMOD requires, as for Assays: `aop_repo:emp-ev-0001` has
 `empirical_evidence.id: 1`. Around the EMOD object the record keeps only what EMOD
 lacks: the record id, the status, quoted sources, a fitted response relationship and
 the curation history.

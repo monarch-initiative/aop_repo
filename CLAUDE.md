@@ -69,7 +69,7 @@ The kinds of record, one YAML file each:
   `EmpiricalEvidenceRecord`. One line of evidence for a Key Event Relationship: an
   upstream and a downstream Observation from one study. The evidence is an EMOD
   `EmpiricalEvidence`, unchanged, under `empirical_evidence`, with an AOP Repo id
-  (`aop_repo:ev-0001` has `empirical_evidence.id: 1`). It names its Key Event
+  (`aop_repo:emp-ev-0001` has `empirical_evidence.id: 1`). It names its Key Event
   Relationship and its two Observations by their EMOD integer ids; write the record
   id beside each as a comment. Its quoted sources are in `citations`, which holds
   quotes and not EMOD Citations; how the two fit together is issue #71.

@@ -1,7 +1,7 @@
 # An example empirical evidence record for the tests. It is not a curated record:
 # the observation and relationship ids are those of the NRF2 to SRXN1 records, and
 # the quote is not checked.
-id: aop_repo:ev-9001
+id: aop_repo:emp-ev-9001
 status: DRAFT
 empirical_evidence:
   id: 9001

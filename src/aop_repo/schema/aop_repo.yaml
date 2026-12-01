@@ -1017,7 +1017,7 @@ classes:
       against their source, and a fitted response relationship.
 
       EMOD requires an integer id on every EmpiricalEvidence. AOP Repo assigns
-      it, as for Assays: it is the number in the record id (aop_repo:ev-0001 has
+      it, as for Assays: it is the number in the record id (aop_repo:emp-ev-0001 has
       empirical_evidence.id 1). The EMOD object names its Key Event Relationship
       and its two Observations by their EMOD integer ids (ke_relationship.id and
       observation.id); write the record id beside each as a comment.
@@ -1026,8 +1026,8 @@ classes:
       id:
         identifier: true
         range: uriorcurie
-        description: The record's AOP Repo identifier, for example aop_repo:ev-0001.
-        pattern: "^aop_repo:ev-\\d+$"
+        description: The record's AOP Repo identifier, for example aop_repo:emp-ev-0001.
+        pattern: "^aop_repo:emp-ev-\\d+$"
         required: true
       status:
         range: CurationStatusEnum

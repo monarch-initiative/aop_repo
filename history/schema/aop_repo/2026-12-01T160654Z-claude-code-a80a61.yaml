@@ -22,7 +22,7 @@ events:
     Evidence class to EmpiricalEvidence and adds dose, temporal and incidence concordance; the six other
     upstream changes broke nothing here. Renamed EvidenceRecord to EmpiricalEvidenceRecord and gave it
     an empirical_evidence field holding the EMOD object, replacing its own upstream_observation, downstream_observation,
-    relationship and experimental_design. The record id is now aop_repo:ev-<number>, matching empirical_evidence.id;
+    relationship and experimental_design. The record id is now aop_repo:emp-ev-<number>, matching empirical_evidence.id;
     it was a slug. Records go under data/empirical_evidence. There were no records of this kind, so there
     is no migration. check_ids.py gains check_empirical_evidence (the id, and that the relationship and
     both observations it names by EMOD integer id have records); just validate-empirical-evidence is a

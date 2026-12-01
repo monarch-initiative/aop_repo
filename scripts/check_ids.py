@@ -75,7 +75,7 @@ COMPONENT_ID = re.compile(r"^aop_repo:ec-(\d+)$")
 ASSAY_ID = re.compile(r"^aop_repo:assay-(\d+)$")
 GUIDELINE_ID = re.compile(r"^aop_repo:tg-(\d+)$")
 CITATION_ID = re.compile(r"^aop_repo:cit-(\d+)$")
-EVIDENCE_ID = re.compile(r"^aop_repo:ev-(\d+)$")
+EVIDENCE_ID = re.compile(r"^aop_repo:emp-ev-(\d+)$")
 
 
 def check(directory: Path) -> list[str]:
@@ -301,11 +301,11 @@ def check_citations(citations: Path, observations: Path, kers: Path) -> list[str
 def check_empirical_evidence(evidence: Path, observations: Path, kers: Path) -> list[str]:
     """An empirical evidence record's id, and the records its EMOD object names.
 
-    The id is the number in the record id (aop_repo:ev-0001 has
+    The id is the number in the record id (aop_repo:emp-ev-0001 has
     empirical_evidence.id 1). The Key Event Relationship and the two
     Observations are named by EMOD integer id, and each must have a record.
     """
-    _, problems = _numbered(evidence, "empirical_evidence", EVIDENCE_ID, "aop_repo:ev-<number>")
+    _, problems = _numbered(evidence, "empirical_evidence", EVIDENCE_ID, "aop_repo:emp-ev-<number>")
 
     def numbers(directory: Path, field: str) -> set:
         found = set()

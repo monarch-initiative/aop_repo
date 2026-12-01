@@ -46,7 +46,7 @@ def setup(tmp_path: Path, **changes) -> list[str]:
     record["empirical_evidence"].update(changes.pop("inner", {}))
     record.update(changes)
     for directory, name, body in (
-        ("evidence", "EV-9001.yaml", record),
+        ("evidence", "EMP-EV-9001.yaml", record),
         ("observations", "up.yaml", {"id": "aop_repo:obs-0005", "observation": {"id": 5}}),
         ("observations", "down.yaml", {"id": "aop_repo:obs-0006", "observation": {"id": 6}}),
         ("kers", "KER-x.yaml", {"id": "new_ker:x", "ke_relationship": {"id": 990100001}}),
@@ -68,8 +68,8 @@ def test_no_records_is_no_problem(tmp_path):
 def test_an_id_that_is_not_the_record_number_fails(tmp_path):
     assert any("empirical_evidence.id is 2 but the record id" in p
                for p in setup(tmp_path, inner={"id": 2}))
-    assert any("is not aop_repo:ev-<number>" in p
-               for p in setup(tmp_path / "b", id="aop_repo:ev-nrf2-srxn1"))
+    assert any("is not aop_repo:emp-ev-<number>" in p
+               for p in setup(tmp_path / "b", id="aop_repo:ev-0001"))
 
 
 def test_naming_a_record_that_does_not_exist_fails(tmp_path):
@@ -86,7 +86,7 @@ def records() -> list[dict]:
         {"stem": "down", "data": {"kind": "Observation", "name": "SRXN1 rises", "observation": {"id": 6}}},
         # As the browser holds a KER: its EMOD id beside its data, not in it.
         {"stem": "KER-x", "ker": {"id": 990100001}, "data": {"kind": "KER", "name": "NRF2 leads to SRXN1"}},
-        {"stem": "EV-9001",
+        {"stem": "EMP-EV-9001",
          "data": {"kind": "Empirical Evidence", "name": "Evidence for x", **load(EXAMPLE)}},
     ]
 
