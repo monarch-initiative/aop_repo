@@ -3,7 +3,7 @@
 import pytest
 import yaml
 
-from enviromech import terms
+from aop_repo import terms
 
 
 def test_the_rule_comes_from_the_schema():
@@ -29,7 +29,7 @@ def direct_only(monkeypatch, tree):
 
 def test_direct_children_pass_and_deeper_terms_fail(monkeypatch, records, capsys):
     direct_only(monkeypatch, {"X:2": ["X:1"], "X:3": ["X:2"]})
-    assert terms.check_identity(records("X:2", "enviromech:minted")) == 0
+    assert terms.check_identity(records("X:2", "aop_repo:minted")) == 0
     assert terms.check_identity(records("X:3")) == 1
     assert "not a direct child of X:1; its parents: X:2" in capsys.readouterr().out
 

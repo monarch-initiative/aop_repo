@@ -1,7 +1,7 @@
 ---
 name: extend-schema
 description: >-
-  Change the EnviroMech data model in src/enviromech/schema/enviromech.yaml:
+  Change the AOP Repo data model in src/aop_repo/schema/aop_repo.yaml:
   add, narrow, rename or remove a class, slot or enum, and migrate existing
   records. Use when a curation need has no place in the schema, or when
   deciding whether it warrants one. Not for filling existing slots.
@@ -27,7 +27,7 @@ hashes. Changes go upstream to the fleet canon and come back by re-vendoring.
 
 ## Making the change
 
-1. Edit `src/enviromech/schema/enviromech.yaml`. Give every new
+1. Edit `src/aop_repo/schema/aop_repo.yaml`. Give every new
    element a `description`.
 2. For an ontology-bound slot, use the descriptor pattern: a `Descriptor`
    subclass whose `term` binds to a dynamic enum with a verified root. See
@@ -51,7 +51,7 @@ the same pull request:
 
 1. Write the migration as a script under `scripts/migrations/`, named for
    the change. It reads each record, transforms it, and writes through
-   `write_validated_record` in `src/enviromech/records.py`.
+   `write_validated_record` in `src/aop_repo/records.py`.
 2. Run it. Run `just validate-all`. Commit the script and the records.
 3. Add one history record with `--kind schema` describing the change, and
    one with `--kind record` per record changed by hand.

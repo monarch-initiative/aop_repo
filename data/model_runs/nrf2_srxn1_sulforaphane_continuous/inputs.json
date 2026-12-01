@@ -1,5 +1,5 @@
 {
-  "schema": "enviromech.model_run.inputs/1",
+  "schema": "aop_repo.model_run.inputs/1",
   "title": "Sulforaphane continuous exposure: measured NRF2 and SRXN1 time courses (HepG2)",
   "compound": "sulforaphane",
   "regimen": "continuous single exposure",

@@ -1,11 +1,11 @@
 # How `just export` writes KGX (formats kgx and kgx_maximal in
-# conf/export.yaml). See src/enviromech/kgx.py.
+# conf/export.yaml). See src/aop_repo/kgx.py.
 #
 # kgx: one edge per term a record's section binds, from the record to the
 #   term, with the section's predicate. Evidence goes on the edge:
 #   references in `publications`, quotes in `supporting_text`.
-# kgx_maximal: every object in a record is a node (enviromech:<Class>),
-#   every field holding objects an edge (enviromech:<field>); records
+# kgx_maximal: every object in a record is a node (aop_repo:<Class>),
+#   every field holding objects an edge (aop_repo:<field>); records
 #   and term nodes also take the categories below.
 #
 # biolink: true maps the graph onto the Biolink model. Every biolink:
@@ -24,7 +24,7 @@ record_category: biolink:NamedThing
 
 # Provenance on every edge. knowledge_level and agent_type take Biolink's
 # values, which KGX uses with or without the rest of Biolink.
-knowledge_source: infores:enviromech
+knowledge_source: infores:aop_repo
 knowledge_level: knowledge_assertion
 agent_type: manual_validation_of_automated_agent
 

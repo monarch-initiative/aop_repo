@@ -10,22 +10,23 @@ collection: monarch
 copyright_year: '2026'
 data_license: CC-BY-4.0
 deep_research: false
-description: EnviroMech records how exposures to chemicals and other hazards relate
-    to adverse effects, from associations with no known mechanism to mature Adverse
-    Outcome Pathways.
+description: AOP Repo records how exposures to chemicals and other hazards relate
+    to adverse outcomes, from associations with no known mechanism to mature Adverse
+    Outcome Pathways. AOP Repo is designed to highlight alignments between DisMech
+    disease pathographs and AOPs.
 domains:
 - biomedical
 - environment
 extra_ontologies: []
-full_title: Environmental Health Mechanisms Knowledge Base
+full_title: A DisMech-adjacent repository for Adverse Outcome Pathways
 github_org: monarch-initiative
 github_user: gingin77
 identity_prefix: ''
 include_claude_hook: true
 include_site: true
 load_targets: []
-mech_name: EnviroMech
-mech_slug: enviromech
+mech_name: AOP Repo
+mech_slug: aop_repo
 ontologies:
 - GO_BP
 - CL
@@ -46,7 +47,7 @@ python_min: '3.11'
 record_class: ObservationRecord
 record_noun: observation
 records_dir: data/observations
-repo_name: enviromech
+repo_name: aop_repo
 site_accent: indigo
 site_palette: indigo
 site_theme: auto

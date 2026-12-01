@@ -752,7 +752,7 @@ def response_relationships(items: list) -> Markup:
         if head:
             parts.append(Markup('<h3 class="card-title">{}</h3>').format(head))
         # Where the relationship comes from is said straight under its title,
-        # before anything drawn or tabulated from it: none of it is EnviroMech's
+        # before anything drawn or tabulated from it: none of it is AOP Repo's
         # own. The publication first, then the deposited model: they are
         # different things, and a bare DOI for the model reads as the paper's.
         for cited in rr.get("citations") or []:
@@ -1377,7 +1377,7 @@ def ker_and_method_records(records: list[dict]) -> list[dict]:
     Method is an assay record: its page reads the description, then a card of
     its Key Events and test guidelines, then the mapping reference and the
     curator's notes (`body` below replaces the generic layout). Neither shows
-    its id: an enviromech: CURIE resolves nowhere, and a KER's is in its title.
+    its id: an aop_repo: CURIE resolves nowhere, and a KER's is in its title.
     """
     guidelines = {}
     for path in iter_records(TEST_GUIDELINES_DIR):
@@ -1480,7 +1480,7 @@ def build() -> dict[Path, str]:
         name = f"Evidence for {chain}" if chain else (f"Evidence ({rel})" if rel else path.stem)
         records.append({"stem": path.stem, "data": {"kind": "Evidence", "name": name, **data}})
     # A Citation is titled by its publication. Like a Method it shows no id: an
-    # enviromech: CURIE resolves nowhere, and the page gives the DOI and PMID.
+    # aop_repo: CURIE resolves nowhere, and the page gives the DOI and PMID.
     for path in iter_records(CITATIONS_DIR):
         data = load(path) or {}
         if not isinstance(data, dict):

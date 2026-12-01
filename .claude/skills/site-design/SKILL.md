@@ -1,7 +1,7 @@
 ---
 name: site-design
 description: >-
-  Change how the EnviroMech documentation site and record browser look:
+  Change how the AOP Repo documentation site and record browser look:
   colors, light or dark mode, title, footer, the columns of the browser's
   front page, the sections shown on record pages, and deeper changes to the
   page templates. Use when asked to restyle, rebrand, recolor or reorganize
@@ -71,8 +71,8 @@ To look at one without touching your work, make a second checkout and open its
 pages:
 
 ```bash
-git worktree add ../enviromech-theme theme-green-lilac    # or a commit from the table
-cd ../enviromech-theme && just render && open pages/index.html
+git worktree add ../aop_repo-theme theme-green-lilac    # or a commit from the table
+cd ../aop_repo-theme && just render && open pages/index.html
 ```
 
 To bring one back, copy its values from the table into `conf/site.yaml` and the
@@ -91,7 +91,7 @@ that this scheme does not use yet; its green (`#b5d5a7`) and charcoal
 ## Beyond the settings
 
 A record page is laid out from the shape of the data and the schema, by
-`src/enviromech/render.py`. Its docstring lists the rules: an overview
+`src/aop_repo/render.py`. Its docstring lists the rules: an overview
 table for simple values, tables for lists of small uniform objects, cards
 for curated mentions and richer objects, quote cards for evidence.
 
@@ -100,7 +100,7 @@ a `title` in the schema; do not special-case it in a template. Its
 `description` is the help text under the section heading, so a thin page
 is fixed by improving the schema.
 
-The page frames are Jinja templates in `src/enviromech/templates/`:
+The page frames are Jinja templates in `src/aop_repo/templates/`:
 
 | File | Page |
 |---|---|

@@ -1,15 +1,15 @@
-# EnviroMech
+# AOP Repo
 
 An environmental health mechanisms repository built from AI-curated literature sources,
 recording how exposures to chemicals and other hazards relate to adverse outcomes
 represented as phenotypes and diseases, ranging from associations with no known mechanism
 to mature Adverse Outcome Pathways.
 
-[Browse EnviroMech records](https://monarch-initiative.github.io/enviromech/records/)
+[Browse AOP Repo records](https://monarch-initiative.github.io/aop_repo/records/)
 
-EnviroMech has been built to align with [DisMech, the Disorder Mechanisms Knowledge Base](https://github.com/monarch-initiative/dismech).
+AOP Repo has been built to align with [DisMech, the Disorder Mechanisms Knowledge Base](https://github.com/monarch-initiative/dismech).
 
-What EnviroMech holds, and how it differs from dismech, is described on the
+What AOP Repo holds, and how it differs from dismech, is described on the
 documentation site's [home page](docs/index.md).
 
 ## Status
@@ -19,10 +19,10 @@ that bear on them, are under `data/`. None has been reviewed by a person.
 
 ## Schema
 
-EnviroMech's schema, `src/enviromech/schema/enviromech.yaml`, imports the AOP-Wiki EMOD
+AOP Repo's schema, `src/aop_repo/schema/aop_repo.yaml`, imports the AOP-Wiki EMOD
 schema from [EHS-Data-Standards/linkml-aop](https://github.com/EHS-Data-Standards/linkml-aop),
 [`src/linkml_aop/schema/aop_emod_linkml.yaml`](https://github.com/EHS-Data-Standards/linkml-aop/blob/main/src/linkml_aop/schema/aop_emod_linkml.yaml),
-unchanged, and adds only what EnviroMech needs. Changes to the EMOD classes are made in
+unchanged, and adds only what AOP Repo needs. Changes to the EMOD classes are made in
 linkml-aop.
 
 ## Repository structure
@@ -38,9 +38,9 @@ linkml-aop.
 ## Documentation
 
 The documentation site is published at
-**<https://monarch-initiative.github.io/enviromech/>**. It carries the schema
+**<https://monarch-initiative.github.io/aop_repo/>**. It carries the schema
 reference, the domain and curation guides, the corpus counts, and the record browser
-at [`/records/`](https://monarch-initiative.github.io/enviromech/records/), where each
+at [`/records/`](https://monarch-initiative.github.io/aop_repo/records/), where each
 AOP's page draws its pathway and methods graphs.
 
 The site is built with [MkDocs](https://www.mkdocs.org/) and the

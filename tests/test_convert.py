@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from enviromech.convert import Entry, Skip, convert, history_record
-from enviromech.history import HISTORY_SCHEMA_PATH
-from enviromech.validate import load, schema_errors
+from aop_repo.convert import Entry, Skip, convert, history_record
+from aop_repo.history import HISTORY_SCHEMA_PATH
+from aop_repo.validate import load, schema_errors
 
 # Entries start from the Mech's own example record, so the tests keep passing
 # when the schema gains required fields.

@@ -5,11 +5,11 @@ Operational guidance for Claude Code and other agents in this repository.
 
 ## What this is
 
-EnviroMech (Environmental Health Mechanisms Knowledge Base) is a Mech: an AI agent-curated,
-ontology-grounded, evidence-backed knowledge base. EnviroMech records how exposures to chemicals and other hazards relate to adverse outcomes, from associations with no known mechanism to mature Adverse Outcome Pathways.
+AOP Repo (a DisMech-adjacent repository for Adverse Outcome Pathways) is an AI agent-curated,
+ontology-grounded, evidence-backed knowledge base. AOP Repo records how exposures to chemicals and other hazards relate to adverse outcomes, from associations with no known mechanism to mature Adverse Outcome Pathways. AOP Repo is designed to highlight alignments between DisMech disease pathographs and AOPs.
 
-**Naming:** write the project name as **EnviroMech** in anything a person reads (docs,
-prose, titles). Lowercase `enviromech` is only for identifiers: the repository and
+**Naming:** write the project name as **AOP Repo** in anything a person reads (docs,
+prose, titles). Lowercase `aop_repo` is only for identifiers: the repository and
 directory name, paths, and package names.
 
 The kinds of record, one YAML file each:
@@ -22,8 +22,8 @@ The kinds of record, one YAML file each:
   the term checks and the exports do not cover them yet; how they should be validated
   is issue #4.
 - **Event components**, under `data/event_components/`, class `EventComponentRecord`.
-  One combination of biological action, object and process, with an EnviroMech id
-  (`enviromech:ec-0001`). A Key Event record writes its components out in full, each
+  One combination of biological action, object and process, with an AOP Repo id
+  (`aop_repo:ec-0001`). A Key Event record writes its components out in full, each
   with the id of its record here. `just validate-event-components` checks the schema
   and `just check-ids` the ids; `just qc` runs both.
 - **AOPs**, under `data/aops/`, class `AopRecord`. The AOP is an EMOD `Aop`, unchanged:
@@ -37,14 +37,14 @@ The kinds of record, one YAML file each:
   runs both. `just report` counts them and the record browser shows them, each AOP
   linked to its Key Events and each Key Event to the AOPs it is in, with its role.
   An AOP's page also draws its graph, built from the records by
-  `src/enviromech/aop_graph.py`, in two views: "Pathway" (each Key Event, the dismech
+  `src/aop_repo/aop_graph.py`, in two views: "Pathway" (each Key Event, the dismech
   nodes aggregated into it, and the dismech models linked to those nodes) and
-  "Methods" (Key Events; EnviroMech assays only; methods that are both an assay and a
+  "Methods" (Key Events; AOP Repo assays only; methods that are both an assay and a
   dismech model, by `model_matches`; dismech models only; dismech nodes).
 
 - **Assays** and **test guidelines**, under `data/assays/` and `data/test_guidelines/`,
   classes `AssayRecord` and `TestGuidelineRecord`. Each holds an EMOD `Assay` or
-  `TestGuideline` with an EnviroMech id (`enviromech:assay-0005`, `enviromech:tg-0001`).
+  `TestGuideline` with an AOP Repo id (`aop_repo:assay-0005`, `aop_repo:tg-0001`).
   A Key Event names its assays in EMOD's `event.assays` and its guidelines in
   `event.test_guidelines`, by id; an Assay names its Key Events in `assay.events`, and
   says in `mapping_reference` which publication makes the mapping, and in
@@ -54,7 +54,7 @@ The kinds of record, one YAML file each:
   both. Key Event pages show the assays by name.
 
 - **Citations**, under `data/citations/`, class `CitationRecord`. One publication,
-  as an EMOD `Citation`, with an EnviroMech id (`enviromech:cit-0001` has
+  as an EMOD `Citation`, with an AOP Repo id (`aop_repo:cit-0001` has
   `citation.id: 1`) and its PMID. An Observation points to its publications in EMOD's
   `observation.citations`, and a Key Event Relationship's response relationship in its
   `citations`, both by id; write the record id and a short name beside each id as a
@@ -65,17 +65,17 @@ The kinds of record, one YAML file each:
   pointed to has a record; `just qc` runs both. The record browser gives each a page
   that lists what cites it.
 
-All these classes are in `src/enviromech/schema/enviromech.yaml`.
+All these classes are in `src/aop_repo/schema/aop_repo.yaml`.
 
-The pattern comes from [DisMech](https://github.com/monarch-initiative/dismech).
-The registry of Mechs is [MechRegistry](https://github.com/monarch-initiative/mechregistry).
+The pattern comes from [DisMech](https://github.com/monarch-initiative/dismech). AOP Repo was made with the mechmaker
+template and still takes its tooling from it, but is not presented as a Mech.
 
 ## Design decisions
 
 Before making structural, scope, schema, or evidence choices, consult the decision
 register at [`docs/explanation/design-decisions.md`](docs/explanation/design-decisions.md).
 Cite a recorded decision when it is relevant. If one looks wrong or stale, surface it
-rather than silently contradicting it. EnviroMech inherits some of dismech's design
+rather than silently contradicting it. AOP Repo inherits some of dismech's design
 principles but **not** its schema principles, so do not carry a dismech schema
 convention over without checking the register.
 
@@ -107,7 +107,7 @@ just crosswalk AOP_ID ENTRY...   # run dismech's AOP crosswalk for an AOP record
 just source-node ENTRY "NODE"   # a dismech node as a source_nodes item (needs a dismech checkout)
 just source-models ENTRY "NODE"   # the dismech models linked to a node, as its models list (needs a dismech checkout)
 just check-source-nodes   # aggregated dismech nodes and their models that changed since they were copied (needs a dismech checkout)
-just check-ids         # the Observation, Assay, test guideline, citation and event component ids EnviroMech assigns
+just check-ids         # the Observation, Assay, test guideline, citation and event component ids AOP Repo assigns
 just new-record ...    # scaffold a record (dry-run unless --apply)
 just import-schema SRC --record-class C   # start the schema from an existing one (dry-run unless --apply)
 just new-history ...   # scaffold a history record (dry-run unless --apply)
@@ -132,32 +132,32 @@ Quote counts from `just report` or a live command, never from prose.
 
 ## The schema and EMOD
 
-`enviromech.yaml` imports the AOP-Wiki EMOD schema,
+`aop_repo.yaml` imports the AOP-Wiki EMOD schema,
 [`aop_emod_linkml.yaml`](https://github.com/EHS-Data-Standards/linkml-aop/blob/main/src/linkml_aop/schema/aop_emod_linkml.yaml)
 from [EHS-Data-Standards/linkml-aop](https://github.com/EHS-Data-Standards/linkml-aop),
-unchanged, and adds what EnviroMech needs around it. A class that earns a place in EMOD
+unchanged, and adds what AOP Repo needs around it. A class that earns a place in EMOD
 moves to linkml-aop; changes to the EMOD classes are made there, never by overriding
 them here.
 
 linkml-aop is a dependency, pinned to a commit in `pyproject.toml`. `just install`
-copies its `aop_emod_linkml.yaml` to `src/enviromech/schema/`, where the import finds
+copies its `aop_emod_linkml.yaml` to `src/aop_repo/schema/`, where the import finds
 it. That copy is not tracked and is never edited; to take a newer linkml-aop, change
 the commit in `pyproject.toml` and run `just install` again.
 
 A record holds an EMOD `Event` or `Observation` under `event:` or `observation:`, with
-EnviroMech's own fields around it.
+AOP Repo's own fields around it.
 
 **Ids.** Terms and levels of biological organization carry no `id`: linkml-aop makes
 it optional on those classes, and the term itself identifies them. Never invent one.
 An event component keeps a required `id`, so one combination of action, object and
-process can be shared by Key Events. The AOP-Wiki XML gives none, so EnviroMech assigns
+process can be shared by Key Events. The AOP-Wiki XML gives none, so AOP Repo assigns
 it, as for Observations: it is the number in the event component's record id
-(`enviromech:ec-0001` has `id: 1`). Before giving a Key Event's component a new
+(`aop_repo:ec-0001` has `id: 1`). Before giving a Key Event's component a new
 record, look under `data/event_components/` for the same combination and reuse its id. A Key Event's `id` under `event:` is its AOP-Wiki id. Observations
 and Assays keep a required integer `id`, because other EMOD classes refer to them by
-it. EnviroMech creates its own Observations and Assays, so it assigns these ids itself,
+it. AOP Repo creates its own Observations and Assays, so it assigns these ids itself,
 as positive integers: an Observation's is the number in its record id
-(`enviromech:obs-0003` has `observation.id: 3`), and an Assay's is unique among Assays,
+(`aop_repo:obs-0003` has `observation.id: 3`), and an Assay's is unique among Assays,
 shared when two Observations use the same Assay. `just check-ids` enforces all three. The
 AOP-Wiki database ids for levels of biological organization and for biological actions
 are kept for reference in `aop_wiki_cli`, in `src/aop_wiki_cli/database_ids.py`.
@@ -195,11 +195,11 @@ failures in `tests/test_export.py`.
 
 ## Files not to edit here
 
-- `src/enviromech/schema/mech_shared.yaml` and
-  `src/enviromech/schema/history.yaml` are vendored byte-identical from
+- `src/aop_repo/schema/mech_shared.yaml` and
+  `src/aop_repo/schema/history.yaml` are vendored byte-identical from
   the Mech fleet canon. A test checks their hashes. Change them upstream.
 - `pages/` is generated by `just render`, for a local look, and not
-  committed. Edit `src/enviromech/templates/` instead. A Mech made
+  committed. Edit `src/aop_repo/templates/` instead. A Mech made
   from an older template may still track it: `git rm -r --cached pages`.
 - `docs/elements/`, `docs/schema/`, `docs/records/`, `docs/structure.md`,
   `docs/corpus.md` and `.mkdocs.site.yml` are generated by `just docs-build`

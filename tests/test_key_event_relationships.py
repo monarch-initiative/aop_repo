@@ -1,7 +1,7 @@
 """Key Event Relationship records agree with the Key Events and AOPs that name them."""
 
-from enviromech.paths import AOPS_DIR, KERS_DIR, KEY_EVENTS_DIR
-from enviromech.validate import iter_records, load
+from aop_repo.paths import AOPS_DIR, KERS_DIR, KEY_EVENTS_DIR
+from aop_repo.validate import iter_records, load
 
 KERS = {p: load(p) for p in iter_records(KERS_DIR)}
 KEY_EVENT_IDS = {(load(p).get("event") or {}).get("id") for p in iter_records(KEY_EVENTS_DIR)}
@@ -9,9 +9,9 @@ KEY_EVENT_IDS = {(load(p).get("event") or {}).get("id") for p in iter_records(KE
 
 def test_a_ker_file_id_matches_its_relationship_id():
     for path, data in KERS.items():
-        # LOCAL KERs minted in EnviroMech use an enviromech:ker-<slug> id and no
+        # LOCAL KERs minted in AOP Repo use a new_ker:<slug> id and no
         # AOP-Wiki aop.relationships number; this convention is for mirrors only.
-        if str(data["id"]).startswith("enviromech:"):
+        if str(data["id"]).startswith("new_ker:"):
             continue
         number = data["ke_relationship"]["id"]
         assert data["id"] == f"aop.relationships:{number}", path
@@ -33,8 +33,8 @@ def test_every_ker_an_aop_names_has_a_record():
 
 
 def test_a_ker_page_opens_with_its_two_key_events_and_no_overview_box():
-    from enviromech import render
-    from enviromech.paths import PAGES_DIR
+    from aop_repo import render
+    from aop_repo.paths import PAGES_DIR
 
     pages = render.build()
     local = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
@@ -48,7 +48,7 @@ def test_a_ker_page_opens_with_its_two_key_events_and_no_overview_box():
     # Nothing repeats them: no overview box of kind, provenance and CURIEs, and
     # no "Ke relationship" section lower down.
     assert "<th>Kind</th>" not in main
-    assert "enviromech:ke-nrf2-activation" not in main
+    assert "new_ke:nrf2-activation" not in main
     assert 'id="ke_relationship"' not in main
     # The response relationship is the "Response-response relationship" part of
     # "Quantitative understanding", as the AOP Developers' Handbook has it.
@@ -69,8 +69,8 @@ def test_a_ker_page_opens_with_its_two_key_events_and_no_overview_box():
 
 
 def test_a_response_relationship_names_its_publication_apart_from_its_model():
-    from enviromech import render
-    from enviromech.paths import PAGES_DIR
+    from aop_repo import render
+    from aop_repo.paths import PAGES_DIR
 
     pages = render.build()
     ker = pages[PAGES_DIR / "kers" / "KER-nrf2-srxn1.html"]
@@ -94,4 +94,4 @@ def test_a_response_relationship_names_its_publication_apart_from_its_model():
         assert 'href="../citations/CIT-0001.html"' in pages[PAGES_DIR / "observations" / f"{stem}.html"]
         assert f'href="../observations/{stem}.html"' in citation
     assert 'href="../kers/KER-nrf2-srxn1.html"' in citation
-    assert "enviromech:cit-0001" not in citation  # an id that resolves nowhere is not shown
+    assert "aop_repo:cit-0001" not in citation  # an id that resolves nowhere is not shown

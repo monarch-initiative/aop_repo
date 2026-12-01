@@ -1,13 +1,13 @@
-# EnviroMech: Environmental Health Mechanisms Knowledge Base
+# AOP Repo: A DisMech-adjacent repository for Adverse Outcome Pathways
 #
 # These recipes are the repository's real interface. CI calls recipes, not
 # inlined shell. `just qc` is the one executable definition of green.
 
 set positional-arguments := true
 
-slug := "enviromech"
-schema := "src/enviromech/schema/enviromech.yaml"
-history_schema := "src/enviromech/schema/history.yaml"
+slug := "aop_repo"
+schema := "src/aop_repo/schema/aop_repo.yaml"
+history_schema := "src/aop_repo/schema/history.yaml"
 record_class := "ObservationRecord"
 records := "data/observations"
 oak_config := "conf/oak_config.yaml"
@@ -118,7 +118,7 @@ source-models entry node:
 check-source-nodes:
     uv run python scripts/check_source_nodes.py
 
-# Check the ids EnviroMech assigns: each Observation's and event component's
+# Check the ids AOP Repo assigns: each Observation's and event component's
 # matches its record id, each Assay id names one Assay, and each event component
 # in a Key Event record matches its event component record.
 check-ids:

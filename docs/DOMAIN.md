@@ -1,6 +1,6 @@
-# The EnviroMech domain model
+# The AOP Repo domain model
 
-This file is the design record for what EnviroMech knows. mechmaker
+This file is the design record for what AOP Repo knows. mechmaker
 wrote the skeleton. mechmaker's `design-mech-schema` skill fills it in, and every
 later schema change updates it. Sections marked TODO are not done.
 
@@ -10,11 +10,11 @@ One record is one observation.
 
 TODO: Define an observation in two or three sentences. Say what counts
 as one and what does not. Name the nearest things that are *not* records
-here, and where they go instead (a field on a record, another Mech, nowhere).
+here, and where they go instead (a field on a record, another knowledge base, nowhere).
 
 ## Identity
 
-Records mint `enviromech:<slug>` identifiers. No ontology keys them.
+Records mint `aop_repo:<slug>` identifiers. No ontology keys them.
 
 The filename stem is derived from `name`: lowercase, runs of non-alphanumerics
 become one underscore.
@@ -49,9 +49,9 @@ knowledge bases, ontologies. Each source goes in
 
 ## Out of scope
 
-TODO: What this Mech will not record, and why.
+TODO: What AOP Repo will not record, and why.
 
-## Related Mechs
+## Related knowledge bases
 
-TODO: Mechs whose records this one links to or overlaps with. See
-https://monarch-initiative.github.io/mechregistry/.
+TODO: Knowledge bases whose records this one links to or overlaps with, starting
+with DisMech.

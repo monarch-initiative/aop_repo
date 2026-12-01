@@ -5,7 +5,7 @@ NRF2 input that is not a transcribed parameter."""
 
 import re
 
-from enviromech import render
+from aop_repo import render
 
 # The transcribed sulforaphane / single-exposure parameters (Sharma et al.,
 # Table S3), as the committed KER record carries them.

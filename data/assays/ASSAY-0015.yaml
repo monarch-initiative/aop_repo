@@ -1,7 +1,7 @@
 # Human repeat insult patch test (HRIPT), mapped to AOP 40 Key Event 827 by Aleksic et al. 2024
 # (PMID:38385441), as extracted into dismech's skin sensitization models
 # template in monarch-initiative/dismech#15958.
-id: enviromech:assay-0015
+id: aop_repo:assay-0015
 assay:
   id: 15
   title: Human repeat insult patch test (HRIPT)

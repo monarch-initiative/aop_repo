@@ -1,6 +1,6 @@
-# Contributing to EnviroMech
+# Contributing to AOP Repo
 
-Thank you for helping. EnviroMech is curated mostly by AI agents and
+Thank you for helping. AOP Repo is curated mostly by AI agents and
 reviewed by people. Contributions from people are the review, and more.
 
 ## Ways to help

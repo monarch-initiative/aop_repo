@@ -1,9 +1,9 @@
 // Draws an AOP's graph from the JSON aop_graph.py embeds, in two views:
 //   Pathway: Key Events, then the dismech nodes they aggregate, then the dismech
 //            models linked to those nodes.
-//   Methods: EnviroMech assays with no dismech counterpart; Key Events; methods
-//            that are both an EnviroMech assay and a dismech model; the dismech
-//            nodes; then dismech models with no EnviroMech counterpart.
+//   Methods: AOP Repo assays with no dismech counterpart; Key Events; methods
+//            that are both an AOP Repo assay and a dismech model; the dismech
+//            nodes; then dismech models with no AOP Repo counterpart.
 // No dependencies. Text from the records is set with textContent, never as HTML.
 (function () {
   "use strict";
@@ -66,7 +66,7 @@
       });
     });
     cols = [
-      { head: "EnviroMech assays only", w: 180, ids: methods.assays_only },
+      { head: "AOP Repo assays only", w: 180, ids: methods.assays_only },
       { head: "Key Events", w: 180, ids: data.key_events.map(function (d) { return d.id; }) },
       { head: "In both", w: 190, ids: methods.shared.map(function (p) { return sharedOf[p.assay]; }) },
       { head: "dismech nodes", w: 190, ids: data.nodes.map(function (d) { return d.id; }) },
@@ -345,7 +345,7 @@
     if (d.kind === "ke") {
       para(details, "Relation to its dismech nodes", d.relation ? words(d.relation) : "none: no dismech node is aggregated");
       var assays = (data.ke_assay || []).filter(function (l) { return l.source === d.id; }).map(function (l) { return l.target; });
-      para(details, "EnviroMech assays", labelsOf(assays) || "none");
+      para(details, "AOP Repo assays", labelsOf(assays) || "none");
       para(details, "Rationale", d.rationale);
       anchor(details, d.href, "Key Event record");
     } else if (d.kind === "node") {
@@ -374,7 +374,7 @@
       para(details, "Linked to", nodeLinks(d.id));
       var readers = (data.assays || []).filter(function (x) { return x.same_readout.indexOf(d.id) >= 0; })
         .map(function (x) { return x.id; });
-      para(details, "Same readout as EnviroMech assays", labelsOf(readers));
+      para(details, "Same readout as AOP Repo assays", labelsOf(readers));
       para(details, "dismech reference", d.ref);
       anchor(details, d.href, "dismech entry page");
     }

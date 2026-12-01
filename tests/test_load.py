@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from enviromech import load
-from enviromech.paths import RECORD_CLASS
-from enviromech.validate import load as load_yaml
+from aop_repo import load
+from aop_repo.paths import RECORD_CLASS
+from aop_repo.validate import load as load_yaml
 
 EXAMPLE = load_yaml(Path(__file__).parent / "data" / "example_record.yaml")
 

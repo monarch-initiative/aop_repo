@@ -1,12 +1,12 @@
-# LOCAL Key Event Relationship minted in EnviroMech: NRF2 activation -> SRXN1
+# LOCAL Key Event Relationship minted in AOP Repo: NRF2 activation -> SRXN1
 # induction, modelled as a QUANTITATIVE KER. Events named by CURIE in
-# upstream_event/downstream_event (EnviroMech's reference); the nested EMOD
+# upstream_event/downstream_event (AOP Repo's reference); the nested EMOD
 # KeRelationship keeps reserved local integer ids for EMOD fidelity.
-id: enviromech:ker-nrf2-srxn1
+id: new_ker:nrf2-srxn1
 provenance: LOCAL
 status: DRAFT
-upstream_event: enviromech:ke-nrf2-activation
-downstream_event: enviromech:ke-srxn1-induction
+upstream_event: new_ke:nrf2-activation
+downstream_event: new_ke:srxn1-induction
 response_relationship:
 - response_variable: SRXN1 protein
   model_type: ODE_SEMIMECHANISTIC
@@ -15,7 +15,7 @@ response_relationship:
     regimen: SINGLE
     system: HepG2
   citations:
-  - 1  # enviromech:cit-0001, Sharma et al. 2026
+  - 1  # aop_repo:cit-0001, Sharma et al. 2026
   source_model_uri: https://doi.org/10.5281/zenodo.17181465
   simulation_run: data/model_runs/nrf2_srxn1_sulforaphane_continuous
   parameters:

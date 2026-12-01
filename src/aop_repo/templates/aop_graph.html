@@ -3,11 +3,11 @@
     aop_graph.py and embedded as JSON; aop_graph.js draws it. -#}
 <section id="pathway" class="pathway">
 <h2>Key Events, methods and dismech nodes</h2>
-<p class="help"><strong>Pathway</strong>: each Key Event of the AOP, the dismech pathophysiology nodes aggregated into it, and the dismech models linked to those nodes. <strong>Methods</strong>: the methods in the centre. Each Key Event joins the EnviroMech assays mapped to it; the assays that are the same method as a dismech model sit in the middle column; dismech's own models join the nodes they are linked to. Only dismech models on a node that a Key Event aggregates are shown. Hover over or select a box to follow its chain. Every link is read from the records; a dashed box is a gap in them.</p>
+<p class="help"><strong>Pathway</strong>: each Key Event of the AOP, the dismech pathophysiology nodes aggregated into it, and the dismech models linked to those nodes. <strong>Methods</strong>: the methods in the centre. Each Key Event joins the AOP Repo assays mapped to it; the assays that are the same method as a dismech model sit in the middle column; dismech's own models join the nodes they are linked to. Only dismech models on a node that a Key Event aggregates are shown. Hover over or select a box to follow its chain. Every link is read from the records; a dashed box is a gap in them.</p>
 <div class="pathway-controls">
 <span class="pathway-views" role="radiogroup" aria-label="View"><label><input type="radio" name="pathway-view" value="pathway" checked> Pathway</label> <label><input type="radio" name="pathway-view" value="methods"> Methods</label></span>
 <label id="pathway-models-control"><input type="checkbox" id="pathway-models" checked> Show models</label>
-<span class="pathway-legend"><span class="sw sw-ke"></span>Key Event <span class="sw sw-assay"></span>EnviroMech assay <span class="sw sw-shared"></span>in both <span class="sw sw-model"></span>dismech model <span class="sw sw-node"></span>dismech node <span class="sw sw-gap"></span>gap</span>
+<span class="pathway-legend"><span class="sw sw-ke"></span>Key Event <span class="sw sw-assay"></span>AOP Repo assay <span class="sw sw-shared"></span>in both <span class="sw sw-model"></span>dismech model <span class="sw sw-node"></span>dismech node <span class="sw sw-gap"></span>gap</span>
 </div>
 <div class="pathway-figure" id="pathway-figure" role="group" aria-label="Pathway graph"></div>
 <div class="pathway-details card" id="pathway-details" aria-live="polite"><p class="muted">Select a box to see what links it. Right-click a Key Event or assay box for its own page.</p></div>

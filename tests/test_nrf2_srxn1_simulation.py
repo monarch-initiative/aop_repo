@@ -5,8 +5,8 @@ observed-vs-simulated figure the record browser draws from them."""
 import importlib.util
 import json
 
-from enviromech import render
-from enviromech.paths import PAGES_DIR, REPO_ROOT
+from aop_repo import render
+from aop_repo.paths import PAGES_DIR, REPO_ROOT
 
 RUN = REPO_ROOT / "data/model_runs/nrf2_srxn1_sulforaphane_continuous"
 

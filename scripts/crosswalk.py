@@ -1,4 +1,4 @@
-"""Run dismech's AOP crosswalk for one EnviroMech AOP record, and keep its output.
+"""Run dismech's AOP crosswalk for one AOP record of AOP Repo, and keep its output.
 
     python scripts/crosswalk.py AOP_ID ENTRY [ENTRY ...] [--rules FILE] [--output DIRECTORY]
 

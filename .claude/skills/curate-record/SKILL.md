@@ -1,7 +1,7 @@
 ---
 name: curate-record
 description: >-
-  Create or improve one EnviroMech observation record end to end:
+  Create or improve one AOP Repo observation record end to end:
   scaffold, research, bind terms, quote evidence, validate, record history.
   Use when asked to add, curate, fill in, expand or fix an observation
   record in data/observations/. Not for read-only audits (use review-record)
@@ -21,7 +21,7 @@ just new-record --id <CURIE> --name "<name>"            # dry run
 just new-record --id <CURIE> --name "<name>" --model <model-id> --apply
 ```
 
-The id is minted: `enviromech:<slug>`, where the slug comes from the
+The id is minted: `aop_repo:<slug>`, where the slug comes from the
 name.
 
 Check for duplicates by id and by synonym before creating anything.

@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from enviromech import schema_import
-from enviromech.paths import RECORD_CLASS, SCHEMA_DIR, SCHEMA_PATH
-from enviromech.validate import load, schema_errors
+from aop_repo import schema_import
+from aop_repo.paths import RECORD_CLASS, SCHEMA_DIR, SCHEMA_PATH
+from aop_repo.validate import load, schema_errors
 
 SOURCE = Path(__file__).parent / "data" / "source_schema.yaml"
 # Records start from the Mech's own example, so the tests hold whatever the

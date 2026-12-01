@@ -1,6 +1,6 @@
 # The event component of AOP-Wiki KE 396, Covalent Binding, Protein, as recorded in the
 # 2026-10-03 AOP-Wiki XML export.
-id: enviromech:ec-0007
+id: aop_repo:ec-0007
 event_component:
   id: 7
   biological_process_id:

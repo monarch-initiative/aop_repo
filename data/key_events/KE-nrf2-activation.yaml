@@ -1,9 +1,9 @@
-# LOCAL Key Event minted in EnviroMech (not in the production AOP-Wiki).
+# LOCAL Key Event minted in AOP Repo (not in the production AOP-Wiki).
 # NRF2 activation is very likely an existing AOP-Wiki KE; this LOCAL record
 # should be reconciled against it, and promoted, once an AOP-Wiki lookup is
 # possible (provenance AOP_WIKI + aop.events: id). event.id uses a reserved
 # local integer range (>=990000000) so the nested EMOD Event keeps an identifier.
-id: enviromech:ke-nrf2-activation
+id: new_ke:nrf2-activation
 provenance: LOCAL
 status: DRAFT
 event:

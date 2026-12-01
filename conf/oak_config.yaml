@@ -24,4 +24,7 @@ ontology_adapters:
   MONDO: "ols:mondo"
   NCBITaxon: "ols:ncbitaxon"
   UBERON: "ols:uberon"
-  enviromech: ""
+  aop_repo: ""
+  new_ke: ""
+  new_ker: ""
+  new_aop: ""

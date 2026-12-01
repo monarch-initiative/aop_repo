@@ -1,7 +1,7 @@
 """Cross-linking records by AOP-Wiki id: a reference that names no Key Event
 must match no record, not a record that has no id of its own (issue #56)."""
 
-from enviromech import render
+from aop_repo import render
 
 # A Key Event file with no event.id. EMOD makes the id an identifier, so this
 # cannot validate, but the browser renders the working tree, where a

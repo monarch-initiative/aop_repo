@@ -2,7 +2,7 @@
 
 import pytest
 
-from enviromech import site
+from aop_repo import site
 
 
 @pytest.mark.parametrize("palette", sorted(site.PRIMARY))

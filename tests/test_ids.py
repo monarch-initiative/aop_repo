@@ -1,11 +1,11 @@
-"""Event component ids: EnviroMech's own, checked by scripts/check_ids.py."""
+"""Event component ids: AOP Repo's own, checked by scripts/check_ids.py."""
 
 import importlib.util
 from pathlib import Path
 
 import yaml
 
-from enviromech.paths import REPO_ROOT
+from aop_repo.paths import REPO_ROOT
 
 spec = importlib.util.spec_from_file_location("check_ids", REPO_ROOT / "scripts/check_ids.py")
 check_ids = importlib.util.module_from_spec(spec)
@@ -53,26 +53,26 @@ def problems(tmp_path: Path) -> list[str]:
 
 
 def test_matching_ids_pass(tmp_path):
-    component(tmp_path, "enviromech:ec-0001", 1, MITOCHONDRION)
-    component(tmp_path, "enviromech:ec-0002", 2, DECREASED)
+    component(tmp_path, "aop_repo:ec-0001", 1, MITOCHONDRION)
+    component(tmp_path, "aop_repo:ec-0002", 2, DECREASED)
     key_event(tmp_path, 177, [{"id": 1, **MITOCHONDRION}])
     key_event(tmp_path, 178, [{"id": 1, **MITOCHONDRION}, {"id": 2, **DECREASED}])
     assert problems(tmp_path) == []
 
 
 def test_id_not_the_record_number_fails(tmp_path):
-    component(tmp_path, "enviromech:ec-0001", 2, MITOCHONDRION)
+    component(tmp_path, "aop_repo:ec-0001", 2, MITOCHONDRION)
     assert any("gives 1" in p for p in problems(tmp_path))
 
 
 def test_bad_record_id_fails(tmp_path):
-    component(tmp_path, "enviromech:0001", 1, MITOCHONDRION)
-    assert any("is not enviromech:ec-<number>" in p for p in problems(tmp_path))
+    component(tmp_path, "aop_repo:0001", 1, MITOCHONDRION)
+    assert any("is not aop_repo:ec-<number>" in p for p in problems(tmp_path))
 
 
 def test_same_combination_twice_fails(tmp_path):
-    component(tmp_path, "enviromech:ec-0001", 1, MITOCHONDRION)
-    component(tmp_path, "enviromech:ec-0002", 2, MITOCHONDRION)
+    component(tmp_path, "aop_repo:ec-0001", 1, MITOCHONDRION)
+    component(tmp_path, "aop_repo:ec-0002", 2, MITOCHONDRION)
     assert any("already recorded as id 1" in p for p in problems(tmp_path))
 
 
@@ -87,7 +87,7 @@ def test_key_event_component_with_unknown_id_fails(tmp_path):
 
 
 def test_key_event_component_differing_from_its_record_fails(tmp_path):
-    component(tmp_path, "enviromech:ec-0001", 1, MITOCHONDRION)
+    component(tmp_path, "aop_repo:ec-0001", 1, MITOCHONDRION)
     key_event(tmp_path, 177, [{"id": 1, **DECREASED}])
     assert any("differs from" in p for p in problems(tmp_path))
 
@@ -97,7 +97,7 @@ def test_key_event_component_differing_from_its_record_fails(tmp_path):
 
 
 def assay_setup(tmp_path: Path, *, assay_events=(396,), event_assays=(5,), assay_guidelines=(1,),
-                event_guidelines=(1,), assay_record_id="enviromech:assay-0005", assay_number=5,
+                event_guidelines=(1,), assay_record_id="aop_repo:assay-0005", assay_number=5,
                 observation_assay=None) -> list[str]:
     assay = {"id": assay_number, "title": "DPRA", "events": list(assay_events)}
     if assay_guidelines:
@@ -105,7 +105,7 @@ def assay_setup(tmp_path: Path, *, assay_events=(396,), event_assays=(5,), assay
     write(tmp_path / "assays", "ASSAY-0005.yaml",
           {"id": assay_record_id, "assay": assay, "mapping_reference": "PMID:38385441"})
     write(tmp_path / "test_guidelines", "TG-0001.yaml",
-          {"id": "enviromech:tg-0001", "test_guideline": {"id": 1, "short_title": "OECD TG 442C"}})
+          {"id": "aop_repo:tg-0001", "test_guideline": {"id": 1, "short_title": "OECD TG 442C"}})
     event = {"id": 396, "title": "Covalent Binding, Protein", "assays": list(event_assays)}
     if event_guidelines:
         event["test_guidelines"] = list(event_guidelines)
@@ -165,7 +165,7 @@ def test_assay_id_already_an_observations_assay_fails(tmp_path):
 # observation.citations) and by a KER's response relationships.
 
 
-def citation_setup(tmp_path: Path, *, record_id="enviromech:cit-0001", number=1, observation_cites=(1,),
+def citation_setup(tmp_path: Path, *, record_id="aop_repo:cit-0001", number=1, observation_cites=(1,),
                    relationship_cites=(1,), second=None) -> list[str]:
     for name in ("citations", "observations", "kers"):
         (tmp_path / name).mkdir(parents=True, exist_ok=True)
@@ -174,7 +174,7 @@ def citation_setup(tmp_path: Path, *, record_id="enviromech:cit-0001", number=1,
            "citation": {"id": number, "doi": "10.1016/j.tox.2025.154284", "title": "A paper"}})
     if second:
         write(tmp_path / "citations", "CIT-0002.yaml",
-              {"id": "enviromech:cit-0002", **second.get("record", {}),
+              {"id": "aop_repo:cit-0002", **second.get("record", {}),
                "citation": {"id": 2, "title": "Another", **second.get("citation", {})}})
     write(tmp_path / "observations", "obs.yaml",
           {"observation": {"id": 1, "citations": list(observation_cites)}})
@@ -197,8 +197,8 @@ def test_the_real_citations_pass():
 def test_citation_id_not_the_record_number_fails(tmp_path):
     found = citation_setup(tmp_path, number=2, observation_cites=(), relationship_cites=())
     assert any("citation.id is 2 but the record id" in p for p in found)
-    found = citation_setup(tmp_path / "b", record_id="enviromech:citation-1")
-    assert any("is not enviromech:cit-<number>" in p for p in found)
+    found = citation_setup(tmp_path / "b", record_id="aop_repo:citation-1")
+    assert any("is not aop_repo:cit-<number>" in p for p in found)
 
 
 def test_pointing_to_a_citation_with_no_record_fails(tmp_path):

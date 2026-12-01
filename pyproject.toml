@@ -1,7 +1,7 @@
 [project]
-name = "enviromech"
+name = "aop_repo"
 version = "0.1.0"
-description = "EnviroMech records how exposures to chemicals and other hazards relate to adverse outcomes, from associations with no known mechanism to mature Adverse Outcome Pathways."
+description = "AOP Repo records how exposures to chemicals and other hazards relate to adverse outcomes, from associations with no known mechanism to mature Adverse Outcome Pathways. AOP Repo is designed to highlight alignments between DisMech disease pathographs and AOPs."
 authors = [{ name = "Ginnie Hench", email = "ginniehench@gmail.com" }]
 readme = "README.md"
 license = { text = "BSD-3-Clause" }
@@ -25,11 +25,11 @@ dependencies = [
     # Removes the HTML from AOP-Wiki text (scripts/key_event_from_snapshot.py).
     "beautifulsoup4>=4.12",
     "jinja2>=3.1",
-    # The EMOD schema that enviromech.yaml imports. Pinned to a commit; change the
+    # The EMOD schema that aop_repo.yaml imports. Pinned to a commit; change the
     # commit here to take a newer linkml-aop, then run `just install`.
     # 11e16e4 is linkml-aop main after PR #13, which refers to AOPs, Events, KERs
     # and Observations by id. EventComponent keeps a required id (PR #10), which
-    # EnviroMech assigns itself (data/event_components/).
+    # AOP Repo assigns itself (data/event_components/).
     "linkml_aop @ git+https://github.com/EHS-Data-Standards/linkml-aop@11e16e4e283d90e6f445e2ea57a29778900cda8a",
 ]
 
@@ -44,8 +44,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/monarch-initiative/enviromech"
-Repository = "https://github.com/monarch-initiative/enviromech"
+Homepage = "https://github.com/monarch-initiative/aop_repo"
+Repository = "https://github.com/monarch-initiative/aop_repo"
 
 [build-system]
 requires = ["hatchling"]
@@ -56,7 +56,7 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/enviromech"]
+packages = ["src/aop_repo"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

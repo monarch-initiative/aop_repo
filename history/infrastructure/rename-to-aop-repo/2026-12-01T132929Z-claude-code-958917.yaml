@@ -1,0 +1,30 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: rename-to-aop-repo
+  path: pyproject.toml
+session:
+  id: 2026-12-01T132929Z-claude-code-958917
+  timestamp: '2026-12-01T13:29:29Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: needs_followup
+  summary: Renamed the project from EnviroMech to AOP Repo
+  details: 'Renamed the package src/enviromech to src/aop_repo, the schema file to aop_repo.yaml and history/schema/enviromech
+    to history/schema/aop_repo. Replaced the name in prose, configuration, skills, tests and the Copier
+    answers (edited by hand so that later template updates render with the new name). Record ids: observations,
+    assays, test guidelines, citations and event components now use aop_repo: with the same number; local
+    Key Events and the local KER now use new_ke: and new_ker:, and the schema pattern for a local AOP
+    is new_aop: (no such record yet). Declared the three new prefixes in the schema and conf/oak_config.yaml.
+    Deleted the draft MechRegistry entry, and stopped describing the project as a Mech; template-owned
+    comments that say ''the Mech'' were left so template updates do not conflict. Added design decision
+    10. Regenerated uv.lock and the NRF2-SRXN1 simulation output, whose stored inputs checksum changed
+    with the schema tag. History records and the curation_history entries already in records were left
+    as written. just qc passes (15 gates); qc-full (network) was not run. Left undone: renaming the repository
+    on GitHub, after which the Pages address changes; until then the aop_repo URLs in the docs and pyproject.toml
+    do not resolve. Not checked: mentions of the old name in dismech, linkml-aop or MechRegistry.'

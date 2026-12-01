@@ -156,7 +156,7 @@ def build(run_dir: Path) -> dict:
     # the output time grid is shared across concentrations (same STEP/RECORD_EVERY)
     shared_grid, _, _ = simulate(times, inp["series"][next(iter(inp["series"]))]["nrf2_mean"], p)
     return {
-        "schema": "enviromech.model_run.simulation/1",
+        "schema": "aop_repo.model_run.simulation/1",
         "title": "Simulated SRXN1(t) for " + inp["title"],
         "derived": True,
         "generated_by": "scripts/simulate_nrf2_srxn1.py",

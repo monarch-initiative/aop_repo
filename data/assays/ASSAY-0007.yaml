@@ -1,7 +1,7 @@
 # kinetic Direct Peptide Reactivity Assay (kDPRA), mapped to AOP 40 Key Event 396 by Aleksic et al. 2024
 # (PMID:38385441), as extracted into dismech's skin sensitization models
 # template in monarch-initiative/dismech#15958.
-id: enviromech:assay-0007
+id: aop_repo:assay-0007
 assay:
   id: 7
   title: kinetic Direct Peptide Reactivity Assay (kDPRA)

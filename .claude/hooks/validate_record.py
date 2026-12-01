@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 RECORDS_DIR = "data/observations"
-MODULE = "enviromech.validate"
+MODULE = "aop_repo.validate"
 
 
 def after_edit(tool: str, inp: dict, path: Path) -> str | None:

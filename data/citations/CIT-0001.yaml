@@ -1,8 +1,8 @@
 # Sharma et al. 2026, the NRF2 to SRXN1 semi-mechanistic model in HepG2. Cited by
 # the NRF2 and SRXN1 observations and by the response relationship of
-# enviromech:ker-nrf2-srxn1. The fields are from the PubMed record cached in
+# new_ker:nrf2-srxn1. The fields are from the PubMed record cached in
 # references_cache/PMID_40972999.md.
-id: enviromech:cit-0001
+id: aop_repo:cit-0001
 pmid: PMID:40972999
 citation:
   id: 1

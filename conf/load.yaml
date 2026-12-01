@@ -1,5 +1,5 @@
 # Running databases `just load TARGET` can fill with the records, through
-# linkml-store. See src/enviromech/load.py for what each target holds.
+# linkml-store. See src/aop_repo/load.py for what each target holds.
 #
 # ${NAME} is read from the environment when loading, so passwords never sit
 # in this file. A load refuses to overwrite data unless given --replace.

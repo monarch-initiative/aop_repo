@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from enviromech import export, kgx
-from enviromech.paths import RECORD_CLASS, SLUG
+from aop_repo import export, kgx
+from aop_repo.paths import RECORD_CLASS, SLUG
 
 EXAMPLE = Path(__file__).parent / "data" / "example_record.yaml"
 try:
@@ -34,7 +34,7 @@ KGX_READY = HAS_BIOLINK or not kgx.settings()["biolink"]
 INSTALLED = [f for f in export.FORMATS
              if (f != "duckdb" or HAS_DUCKDB) and (not f.startswith("kgx") or KGX_READY)]
 
-# EnviroMech exports YAML and JSON only (conf/export.yaml). Its records inline
+# AOP Repo exports YAML and JSON only (conf/export.yaml). Its records inline
 # EMOD objects, and two families of format cannot write those yet: RDF fails on
 # EMOD's integer identifiers, which do not expand to IRIs, and the SQL-based
 # formats do not find the tables they expect for EMOD's nested classes. The

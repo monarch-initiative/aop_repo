@@ -1,6 +1,6 @@
 # The event component of AOP-Wiki KE 757 as recorded in the 2026-11-01
 # AOP-Wiki XML export.
-id: enviromech:ec-0021
+id: aop_repo:ec-0021
 event_component:
   id: 21
   biological_process_id:

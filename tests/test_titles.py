@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from enviromech import titles, validate
-from enviromech.evidence import _yaml
-from enviromech.validate import load, slugify
+from aop_repo import titles, validate
+from aop_repo.evidence import _yaml
+from aop_repo.validate import load, slugify
 
 EXAMPLE = Path(__file__).parent / "data" / "example_record.yaml"
 EVENT = {"timestamp": "2026-01-02T00:00:00+00:00", "curator": "tester", "llm_assisted": False,

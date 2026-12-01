@@ -1,5 +1,5 @@
-# Event component of the local SRXN1-induction Key Event (enviromech:ke-srxn1-induction).
-id: enviromech:ec-0025
+# Event component of the local SRXN1-induction Key Event (new_ke:srxn1-induction).
+id: aop_repo:ec-0025
 event_component:
   id: 25
   biological_object_id:

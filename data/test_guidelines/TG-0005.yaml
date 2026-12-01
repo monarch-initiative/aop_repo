@@ -1,5 +1,5 @@
 # OECD TG 442A, a test guideline for an assay mapped to AOP 40.
-id: enviromech:tg-0005
+id: aop_repo:tg-0005
 test_guideline:
   id: 5
   short_title: OECD TG 442A

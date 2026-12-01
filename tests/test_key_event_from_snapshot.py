@@ -63,7 +63,7 @@ def event(**extra):
 def write_component(directory: Path, cid: int) -> None:
     directory.mkdir(exist_ok=True)
     (directory / f"EC-{cid:04d}.yaml").write_text(yaml.safe_dump({
-        "id": f"enviromech:ec-{cid:04d}",
+        "id": f"aop_repo:ec-{cid:04d}",
         "event_component": {
             "id": cid,
             "biological_process_id": PROCESS,

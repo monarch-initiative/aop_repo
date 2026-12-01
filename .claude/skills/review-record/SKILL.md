@@ -1,7 +1,7 @@
 ---
 name: review-record
 description: >-
-  Audit one EnviroMech record, or a pull request that changes records,
+  Audit one AOP Repo record, or a pull request that changes records,
   without editing anything. Use when asked to review, check, audit or assess
   an observation record or a curation pull request. Produces findings;
   changes nothing.

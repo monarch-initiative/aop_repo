@@ -1,7 +1,7 @@
 """A response relationship draws a curve only when its parameters are transcribed."""
 
-from enviromech import render
-from enviromech.paths import PAGES_DIR
+from aop_repo import render
+from aop_repo.paths import PAGES_DIR
 
 
 def rr(ec50=None, emax=None, hill=None):

@@ -27,4 +27,4 @@ pages/
 # references_cache/*.md is what quotes are checked against.
 references_cache/files/
 # Copied from the installed linkml_aop package by `just install`.
-src/enviromech/schema/aop_emod_linkml.yaml
+src/aop_repo/schema/aop_emod_linkml.yaml

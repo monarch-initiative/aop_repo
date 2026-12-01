@@ -1,7 +1,7 @@
 ---
 name: github-workflows
 description: >-
-  Turn on, configure, adapt or debug the GitHub workflows of EnviroMech:
+  Turn on, configure, adapt or debug the GitHub workflows of AOP Repo:
   the QC check, the scheduled sweep, and the agent workflows (review, triage,
   dedupe, PR shepherd, curation scanner, literature scan, compliance,
   post-review). Use when asked to set up automation, enable an agent, set
@@ -56,9 +56,9 @@ repository. Ask the person before doing any of them.
 
 - **Prompts and models** come with the first agent workflow: turning one on
   adds `.github/prompts/` and `.github/agent-config.yaml`.
-- **Literature scan** is off for this Mech. Turning on the `literature-scan`
+- **Literature scan** is off for AOP Repo. Turning on the `literature-scan`
   workflow adds its terms file, `conf/literature_scan.yaml`, and its recipe.
-- **Compliance weights** are `WEIGHTS` in `src/enviromech/compliance.py`.
+- **Compliance weights** are `WEIGHTS` in `src/aop_repo/compliance.py`.
 
 Changes to prompts take effect from the default branch, so merge them before
 judging a run.

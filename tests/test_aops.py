@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from enviromech.paths import REPO_ROOT
+from aop_repo.paths import REPO_ROOT
 
 spec = importlib.util.spec_from_file_location("check_aops", REPO_ROOT / "scripts/check_aops.py")
 check_aops = importlib.util.module_from_spec(spec)

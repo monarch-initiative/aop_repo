@@ -11,16 +11,16 @@ Nothing here is curated: every value is read from the records, and a gap in them
 shows as a gap in the graph. A Key Event with no record, or with no aggregation,
 is still drawn, and a node with no models is marked so.
 
-The graph also carries the assays each Key Event names in event.assays (EnviroMech's
+The graph also carries the assays each Key Event names in event.assays (AOP Repo's
 assay records, mapped from the AOP literature), and, for the "methods" view, sorts
 the assays and the dismech models into three groups: assays with no dismech
 counterpart, assays that are the same method as a dismech model on one of the AOP's
 aggregated nodes (model_matches, SAME_METHOD), and dismech models with no
-EnviroMech counterpart. A dismech model on a node no Key Event aggregates is never
-in the graph, so an assay matching only such a model counts as EnviroMech's alone.
+AOP Repo counterpart. A dismech model on a node no Key Event aggregates is never
+in the graph, so an assay matching only such a model counts as AOP Repo's alone.
 
 Key Event Relationships are not drawn yet. The AOP record names them by id only;
-their upstream and downstream Key Events are not in any record until EnviroMech has
+their upstream and downstream Key Events are not in any record until AOP Repo has
 Key Event Relationship records. The Key Events are laid out in the order the AOP
 record lists them.
 """

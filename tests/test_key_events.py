@@ -4,9 +4,9 @@ The tooling mechmaker wrote covers one kind of record, Observations. These
 check the two places extended to read data/key_events/ as well.
 """
 
-from enviromech import render, report
-from enviromech.paths import KEY_EVENTS_DIR, PAGES_DIR
-from enviromech.validate import iter_records, load
+from aop_repo import render, report
+from aop_repo.paths import KEY_EVENTS_DIR, PAGES_DIR
+from aop_repo.validate import iter_records, load
 
 KEY_EVENTS = iter_records(KEY_EVENTS_DIR)
 

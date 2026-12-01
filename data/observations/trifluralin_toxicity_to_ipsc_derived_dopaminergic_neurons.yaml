@@ -1,6 +1,6 @@
 # From the AOP 587 graphic, panel B, the observation associated with KE 2: an
 # iPSC-based toxicity new approach method.
-id: enviromech:obs-0003
+id: aop_repo:obs-0003
 name: Trifluralin toxicity to iPSC-derived dopaminergic neurons
 description: Trifluralin is directly toxic to dopaminergic neurons derived from patient induced pluripotent stem cells.
 status: DRAFT
@@ -57,3 +57,11 @@ curation_history:
   model: claude-fable-5-1
   action: CREATE
   description: Drafted from the AOP 587 graphic and the cited sources; every quote checked against its cached source.
+- timestamp: "2026-12-01T13:29:28Z"
+  curator: claude-code
+  llm_assisted: true
+  model: claude-fable-5-2
+  action: EDIT
+  description: >-
+    Record id prefix changed from enviromech: to aop_repo: when the project was renamed AOP Repo
+    (design decision 10). The number is unchanged, and nothing else in the record changed.

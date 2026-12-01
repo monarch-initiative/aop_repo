@@ -5,8 +5,8 @@ from functools import cache
 
 import pytest
 
-from enviromech import render, site
-from enviromech.paths import (
+from aop_repo import render, site
+from aop_repo.paths import (
     AOPS_DIR,
     ASSAYS_DIR,
     CITATIONS_DIR,
@@ -15,7 +15,7 @@ from enviromech.paths import (
     KEY_EVENTS_DIR,
     PAGES_DIR,
 )
-from enviromech.validate import iter_records
+from aop_repo.validate import iter_records
 
 SETTINGS = site.load()
 

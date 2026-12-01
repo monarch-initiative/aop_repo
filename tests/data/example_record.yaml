@@ -1,7 +1,7 @@
 # A schema-shaped example for the tests. It is not a curated record. Its one
 # evidence item is real, because an Observation must have a source: the quote
 # is in the cached copy of the paper. Real records live under data/observations/.
-id: enviromech:example
+id: aop_repo:example
 name: Example observation
 description: A placeholder that exercises the record structure.
 status: DRAFT

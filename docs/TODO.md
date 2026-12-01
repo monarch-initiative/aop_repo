@@ -13,7 +13,7 @@ edge; record what was not curated. It was written for dismech's case, a Molecula
 Initiating Event with no dismech counterpart, and every step assumes the disease entity
 is already chosen.
 
-EnviroMech runs the same method in the other direction, from an Event to the dismech
+AOP Repo runs the same method in the other direction, from an Event to the dismech
 nodes that constitute it, and needs the steps as separate, reusable pieces. The split as
 it stands:
 
@@ -24,8 +24,8 @@ it stands:
 | Resolve a chosen node reference into a `SourceNode` block, and check a record against dismech | Exists: `just source-node`, `just source-models` and `just check-source-nodes` |
 | Triage KER evidence and let it set priority (skill step 5) | Exists in dismech as the `ker-evidence-triage` skill; not yet referenced from here |
 | Run the KER lookup and read its JSON by role (skill steps 2 to 4) | Exists in `aop_wiki_cli`; the skill's wrapping prose is dismech-specific |
-| Assemble chains and decide where they land; verify edges; record what was not curated (skill steps 6 to 8) | dismech-shaped. What the EnviroMech equivalent is depends on the open decisions in the register about what a pathway record here is |
+| Assemble chains and decide where they land; verify edges; record what was not curated (skill steps 6 to 8) | dismech-shaped. What the AOP Repo equivalent is depends on the open decisions in the register about what a pathway record here is |
 
 Order of work: the node-finding script first, since it is the one piece with no home
-anywhere. Then a short EnviroMech procedure that points at the existing pieces by name
+anywhere. Then a short AOP Repo procedure that points at the existing pieces by name
 rather than restating them.

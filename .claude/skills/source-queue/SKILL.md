@@ -1,7 +1,7 @@
 ---
 name: source-queue
 description: >-
-  Triage the sources that feed EnviroMech curation in
+  Triage the sources that feed AOP Repo curation in
   curation/source_queue.tsv: add candidates, check licenses and access, rank,
   and decide what to adopt next. Use when asked what to curate from, whether
   a database or corpus is usable, or to plan bulk seeding.

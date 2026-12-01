@@ -1,7 +1,7 @@
 ---
 name: ontology-terms
 description: >-
-  Choose, bind, check or repair ontology terms in EnviroMech records and
+  Choose, bind, check or repair ontology terms in AOP Repo records and
   in the schema's dynamic enums. Use when adding a `term`, fixing a label
   mismatch or an enum-root failure, choosing an OAK adapter, or adding a new
   ontology prefix to conf/oak_config.yaml.
@@ -11,7 +11,7 @@ description: >-
 
 ## Where the rules live
 
-- Each descriptor class in `src/enviromech/schema/enviromech.yaml`
+- Each descriptor class in `src/aop_repo/schema/aop_repo.yaml`
   binds `term.id` to a dynamic enum. The enum's `reachable_from` root says
   which terms are allowed.
 - `conf/oak_config.yaml` says which OAK adapter answers for which prefix:
@@ -82,7 +82,7 @@ just validate-terms-offline data/observations/<stem>.yaml   # cache only
    Check the adapter answers before going further: `just term-info <PREFIX> <root>`.
 
    Run term checks through `just`, never `runoak` or `linkml-term-validator`
-   directly. The recipes apply a workaround in `src/enviromech/oak_compat.py`,
+   directly. The recipes apply a workaround in `src/aop_repo/oak_compat.py`,
    without which every BioPortal term fails its enum, and they hide the
    BioPortal key, which a failed request prints inside its URL.
 3. Add a descriptor class and a dynamic enum with a verified root. Check

@@ -1,4 +1,4 @@
-# Curating EnviroMech
+# Curating AOP Repo
 
 ## The loop
 

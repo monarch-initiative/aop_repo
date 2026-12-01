@@ -3,7 +3,7 @@
 Working notes for the `mechmaker` branch, started 2026-10-03. The goal is to bring
 elements of [mechmaker](https://github.com/monarch-initiative/mechmaker) (validation
 gates, evidence and history model, term checks, exports, skills, workflows) into
-EnviroMech while keeping [decision 3](explanation/design-decisions.md#3-base-schema):
+AOP Repo while keeping [decision 3](explanation/design-decisions.md#3-base-schema):
 the EMOD schema is imported unchanged.
 
 Each clash below says what was observed, proposes ways to resolve it, and ends with a
@@ -17,10 +17,10 @@ here. `just qc` passes 10 gates and `just qc-full` 13, on macOS. The sections be
 this one are the earlier investigation; where they disagree with this section, this
 section is current.
 
-**What the template added.** The Python package under `src/enviromech/` (validation,
+**What the template added.** The Python package under `src/aop_repo/` (validation,
 evidence, terms, history, reports, exports, the record browser, the docs build), the
 vendored `mech_shared.yaml` and `history.yaml`, `tests/`, `conf/`, `cache/`,
-`history/`, `curation/`, `registry/`, the curation skills under `.claude/skills/`,
+`history/`, `curation/`, `registry/` (removed since; decision 10), the curation skills under `.claude/skills/`,
 the `.github/` workflows (QC, the weekly sweep, the docs site, the comment guard),
 `AGENTS.md`, `CONTRIBUTING.md`, `LICENSE-data.md` (CC BY 4.0), and `docs/DOMAIN.md`,
 `docs/CURATION.md` and `docs/WORKFLOWS.md`.
@@ -29,26 +29,26 @@ the `.github/` workflows (QC, the weekly sweep, the docs site, the comment guard
 
 | File | Result |
 |---|---|
-| `README.md`, `docs/index.md`, `LICENSE` | EnviroMech's kept |
-| `src/enviromech/schema/enviromech.yaml` | The template's schema, with the EMOD import, EnviroMech's fields on `ObservationRecord`, and the Key Event, Causal Agent and aggregation classes added. The template's `Term`, `EvidenceItem` and status enums replace EnviroMech's copies |
-| `CLAUDE.md` | The template's, with EnviroMech's sections on the decision register, EMOD, ids and documentation added |
+| `README.md`, `docs/index.md`, `LICENSE` | AOP Repo's kept |
+| `src/aop_repo/schema/aop_repo.yaml` | The template's schema, with the EMOD import, AOP Repo's fields on `ObservationRecord`, and the Key Event, Causal Agent and aggregation classes added. The template's `Term`, `EvidenceItem` and status enums replace AOP Repo's copies |
+| `CLAUDE.md` | The template's, with AOP Repo's sections on the decision register, EMOD, ids and documentation added |
 | `justfile` | The template's, plus `emod-schema`, `validate-key-events` and `check-ids` |
 | `pyproject.toml` | The template's, plus the pinned linkml-aop dependency |
-| `mkdocs.yml`, `.gitignore` | The template's, plus EnviroMech's pages and ignore rules |
+| `mkdocs.yml`, `.gitignore` | The template's, plus AOP Repo's pages and ignore rules |
 
 **What changed in the records.** Each Observation has a short `name`, with its sentence
 moved to `description`, a `creation_date` and a `curation_history`. The files are named
 after the name, as the template requires. `evidence` is required: an Observation with no source is not
 recorded.
 
-**Where EnviroMech differs from the template.**
+**Where AOP Repo differs from the template.**
 
 - **Two record kinds.** The tooling covers Observations. Key Events are validated
   against the schema by `just validate-key-events`, added to `just qc`, counted by
   `just report`, and given pages in the record browser, which lists both kinds; these
-  are changes to EnviroMech's copy of `report.py`, `render.py`, `docs.py` and the
+  are changes to AOP Repo's copy of `report.py`, `render.py`, `docs.py` and the
   browser's front-page template. The rest is
-  [issue #4](https://github.com/monarch-initiative/enviromech/issues/4).
+  [issue #4](https://github.com/monarch-initiative/aop_repo/issues/4).
 - **Exports are YAML and JSON only.** RDF fails on EMOD's integer identifiers and the
   SQL-based formats do not find the tables they expect for EMOD's nested classes.
   Three tests in `tests/test_export.py` are marked as expected failures for this.
@@ -60,7 +60,7 @@ recorded.
 checks on macOS: schema pages whose names differ only by case overwrote each other, and
 two recipes used a bash 4 option that macOS's bash 3.2 lacks. Fixed in mechmaker
 ([issue #38](https://github.com/monarch-initiative/mechmaker/issues/38)) and released in
-0.1.2. EnviroMech was updated to mechmaker 0.1.3 on 2026-10-07 with `just
+0.1.2. AOP Repo was updated to mechmaker 0.1.3 on 2026-10-07 with `just
 update-template`; `.copier-answers.yml` records that version.
 
 **The earlier questions.** Q1, Q2 and Q6 are moot: the plain import works and the
@@ -73,11 +73,11 @@ are answered by limiting the exports. Still open:
   rest) are checked, and are on the record but unused.
 - **Q9 to Q11.** The proposals for linkml-aop and the role of SOMA.
 - `docs/DOMAIN.md` and `docs/CURATION.md` are the template's starting text and need
-  writing for EnviroMech.
+  writing for AOP Repo.
 
 ## How the clashes were found
 
-A scratch Mech was generated from mechmaker at `0.1.1-4-g83c34c9` with EnviroMech's
+A scratch Mech was generated from mechmaker at `0.1.1-4-g83c34c9` with AOP Repo's
 names: record class `ExposureOutcomeAssociation` (an assumption, see Q8), ontologies
 GO, CHEBI, HP, MONDO, CL, UBERON and NCBITaxon, and no pathograph classes. The EMOD schema was
 `aop_emod_linkml.yaml` from linkml-aop `main`, fetched 2026-10-03 (SHA-256 beginning
@@ -103,7 +103,7 @@ GO, CHEBI, HP, MONDO, CL, UBERON and NCBITaxon, and no pathograph classes. The E
 | Docs build | Fails on macOS, with or without EMOD (Q5) |
 
 Not tested: the reference (quote) validator against a record with EMOD content, KGX
-export, any agent workflow, and EnviroMech's own `KeyEventAggregation` classes inside
+export, any agent workflow, and AOP Repo's own `KeyEventAggregation` classes inside
 a Mech schema. By name alone those classes do not collide with anything mechmaker
 defines.
 
@@ -123,7 +123,7 @@ problem: an attribute is scoped to its class, and after a plain import
 **Options.**
 
 - **A. Change nothing in EMOD; import by hand.** Add the EMOD file to `imports`
-  as EnviroMech does today, and skip `import-schema`. Works now.
+  as AOP Repo does today, and skip `import-schema`. Works now.
 - **B. Relax mechmaker's importer** so a name that the source defines only as a class
   attribute is not treated as a clash. A change in mechmaker, not in EMOD; it would make
   reference mode usable for EMOD and for any other schema generated from a database.
@@ -142,7 +142,7 @@ might be), or is A plus B enough?
 importer, harmless in LinkML.
 
 **Options.** As Q1. If anything is renamed upstream, `License.label` to
-`license_label` is the smallest change of all; EnviroMech has no use for `License`
+`license_label` is the smallest change of all; AOP Repo has no use for `License`
 records yet.
 
 **Question:** treat with Q1 (no rename), or rename this one upstream since it is cheap?
@@ -160,13 +160,13 @@ passed with "Total checks: 0".
 
 **Options.**
 
-- **A. A check in EnviroMech.** A small script walks every EMOD lookup object in a
+- **A. A check in AOP Repo.** A small script walks every EMOD lookup object in a
   record and checks `source_id` and `term` against the ontology named by `source`,
   using the Mech's cache and `conf/oak_config.yaml`. EMOD stays unchanged.
 - **B. Bindings in linkml-aop.** Give `source_id` the range `uriorcurie` and add
   dynamic-enum bindings per lookup class (GO, HP, CL, UBERON, NCBITaxon and so on), so
   linkml-term-validator checks EMOD records anywhere, not only here.
-- **C. Wrap, do not inline.** EnviroMech records never inline EMOD lookup objects; they
+- **C. Wrap, do not inline.** AOP Repo records never inline EMOD lookup objects; they
   use Mech descriptors, and a conversion writes EMOD objects when exporting to EMOD.
   This moves away from "imports EMOD unchanged and adds only what is needed".
 
@@ -194,10 +194,10 @@ two examples in `src/data/examples/` invent some.
   attribute. This also fixes the open decision, for the classes that have AOP-Wiki ids.
   Lookup tables (`BiologicalProcess` and the like) have no public id; their identity
   would be the ontology CURIE now in `source_id`.
-- **B. Leave EMOD; reference, do not inline.** EnviroMech names an Event by a CURIE in
+- **B. Leave EMOD; reference, do not inline.** AOP Repo names an Event by a CURIE in
   its own slot and stops inlining EMOD objects. Loses the computable comparison
   `KeyEventAggregation` was built for.
-- **C. Leave EMOD; drop RDF exports** (`jsonld`, `ttl`) from EnviroMech until A lands.
+- **C. Leave EMOD; drop RDF exports** (`jsonld`, `ttl`) from AOP Repo until A lands.
   JSON and YAML still export.
 
 **Recommended:** C now, A as the upstream proposal. SOMA already does A: its
@@ -213,7 +213,7 @@ different models. EMOD's `Evidence` links an upstream and a downstream `Observat
 to a `Citation` for a Key Event Relationship. A Mech's `evidence` slot holds
 `EvidenceItem` objects: a reference, an exact quoted snippet, the direction of support
 and the kind of study, with the quote checked against the fetched source. How
-EnviroMech represents evidence is an open decision in the register.
+AOP Repo represents evidence is an open decision in the register.
 
 A side effect: the generated schema pages `Evidence.md` and `evidence.md` differ only
 by case, so one overwrites the other on macOS. The docs build already fails on macOS
@@ -222,7 +222,7 @@ way. It should pass on Linux, where CI runs; that was not tested.
 
 **Options.**
 
-- **A. Both, with separate jobs.** `EvidenceItem` for every claim EnviroMech curates
+- **A. Both, with separate jobs.** `EvidenceItem` for every claim AOP Repo curates
   (quote-checked). EMOD `Evidence` only for content carried over from AOP-Wiki, as the
   source recorded it.
 - **B. Add quoted evidence to EMOD.** Propose an `EvidenceItem`-shaped class and an
@@ -261,14 +261,14 @@ their own foreign keys (`EventComponent.event_id`).
 - **A.** Export YAML and JSON only for now.
 - **B.** Investigate and fix in mechmaker's `export.py`.
 
-**Question:** does EnviroMech need SQL, SQLite or CSV exports early? If not, A, and B
+**Question:** does AOP Repo need SQL, SQLite or CSV exports early? If not, A, and B
 waits.
 
 ### Q8. What the records are
 
 **Answered 2026-10-03.** mechmaker's template generates tooling for one record class,
 but the pattern allows several kinds, each in its own directory, as dismech has.
-EnviroMech will have six entities. Against EMOD as it stands:
+AOP Repo will have six entities. Against EMOD as it stands:
 
 | Entity | EMOD today | Gap |
 |---|---|---|
@@ -312,8 +312,8 @@ the two is tested from the start.
   molecular level by definition, and an AOP has one. Both rules need a check script:
   one MIE per AOP, at the molecular level; at most one AO per level. Written as
   `scripts/check_aops.py`, run by `just check-aops` (issue #11).
-- **Q8c. The new classes start in EnviroMech.** Typed concordance evidence (temporal,
-  dose, incidence) and biological plausibility are defined in `enviromech.yaml`, tried
+- **Q8c. The new classes start in AOP Repo.** Typed concordance evidence (temporal,
+  dose, incidence) and biological plausibility are defined in `aop_repo.yaml`, tried
   on real records, and proposed to linkml-aop once settled, as decision 3 says.
 - **Q8d. Exposure-outcome associations are Observations.** An association with no
   known mechanism is recorded as an Observation that is not yet linked to a Key Event.
@@ -334,7 +334,7 @@ class or slot declares a URI or a mapping. Every EMOD element therefore exports 
 `example.org`.
 
 **Options.** Propose a stable namespace in linkml-aop (a w3id.org path), and later
-`class_uri` or `exact_mappings` for the main classes. No EnviroMech change.
+`class_uri` or `exact_mappings` for the main classes. No AOP Repo change.
 
 **Question:** raise this in linkml-aop now, together with Q4, or leave it until RDF
 exports matter?
@@ -360,14 +360,14 @@ data and dopaminergic iPSC studies,
 [parkinsons_aop_587_use_case_graphic](assets/aop587_graphic.jpeg). "The graphic" below
 means this image.
 
-**Schema.** `enviromech.yaml` imports the EMOD schema from linkml-aop, which is a
+**Schema.** `aop_repo.yaml` imports the EMOD schema from linkml-aop, which is a
 dependency pinned to a commit in `pyproject.toml`. `just install` copies the schema out
 of the installed package to where the import finds it. It was first a sibling checkout,
 then for a few hours a vendored copy; neither is used now. The pin is a commit on
 linkml-aop `main` after PR #13. `id` is optional on the term lookup classes (PR #10)
-and required on `EventComponent`; EnviroMech assigns event component ids itself, in
+and required on `EventComponent`; AOP Repo assigns event component ids itself, in
 records under `data/event_components/`
-([issue #5](https://github.com/monarch-initiative/enviromech/issues/5)). It adds
+([issue #5](https://github.com/monarch-initiative/aop_repo/issues/5)). It adds
 `KeyEventRecord`, `KeyEventScreening`, `ObservationRecord`, `CausalAgent`, `Term` and
 `EvidenceItem`. `Term` and `EvidenceItem` have the same shape as mechmaker's, so
 adopting mechmaker later replaces them without changing records.
@@ -405,8 +405,8 @@ linkml-reference-validator against the cached source.
 - **Q12. Placeholder ids. Answered 2026-10-03, then superseded the same day:** negative
   integers were used at first. linkml-aop PR #10 then made `id` optional on the term
   and event component classes, and records leave it out there. Observations and Assays
-  keep a required id; EnviroMech assigns those itself, as positive integers. Revised
-  2026-10-31: event components have a required id again, which EnviroMech assigns
+  keep a required id; AOP Repo assigns those itself, as positive integers. Revised
+  2026-10-31: event components have a required id again, which AOP Repo assigns
   through records under `data/event_components/`.
 - **Q13. One direction for the link. Answered 2026-10-03:** the link is written on the
   Observation only, in EMOD's own `Observation.events`. The list of Observations for a
@@ -480,12 +480,12 @@ What this shows:
 - **SOMA's `EvidenceSupportEnum` means something else.** In SOMA it is an OECD-style
   strength grade (`strong`, `moderate`, `weak`); in a Mech it is the direction of
   support. Decision 4 declines authored strength grades, so the SOMA enum should not be
-  carried into EnviroMech under either name.
+  carried into AOP Repo under either name.
 - **The two `BiologicalActionEnum`s differ.** EMOD's values include `occurrence`,
   `functional change` and `abnormal`; SOMA's include `impaired`, `activated` and
   `inhibited`. A mapping would be needed before records move between them.
 
-**Question (Q11):** what role should SOMA play for EnviroMech: a precedent to cite
+**Question (Q11):** what role should SOMA play for AOP Repo: a precedent to cite
 when proposing changes to linkml-aop, a second source knowledge base alongside
 dismech (its `kb/publications/` records carry Key Events with quoted evidence), or a
 schema to align with directly? The last would reopen decision 3.

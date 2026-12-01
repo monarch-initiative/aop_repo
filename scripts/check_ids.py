@@ -1,14 +1,14 @@
-"""Check the ids EnviroMech assigns to Observations, Assays, Citations and event components.
+"""Check the ids AOP Repo assigns to Observations, Assays, Citations and event components.
 
     python scripts/check_ids.py [DIRECTORY [EVENT_COMPONENT_DIRECTORY [KEY_EVENT_DIRECTORY
                                 [ASSAY_DIRECTORY [TEST_GUIDELINE_DIRECTORY
                                 [CITATION_DIRECTORY [KER_DIRECTORY]]]]]]]
 
-EnviroMech assigns these ids itself, for two different reasons:
+AOP Repo assigns these ids itself, for two different reasons:
 
 - Observations and Assays exist only in EMOD, not in the production AOP-Wiki,
   so the AOP-Wiki XML does not contain them, and EMOD has no XML export to take
-  them from. EnviroMech creates its own, and gives them ids.
+  them from. AOP Repo creates its own, and gives them ids.
 - Event components are in the AOP-Wiki XML, but the XML does not give their ids.
 
 Because no outside source assigns these ids, this script is the only check that
@@ -18,7 +18,7 @@ Observations and Assays. Every Observation record under DIRECTORY (default
 data/observations) is checked:
 
 - an Observation's id is a positive integer and is the number in its record id
-  (enviromech:obs-0003 has observation.id 3), so no two Observations share one;
+  (aop_repo:obs-0003 has observation.id 3), so no two Observations share one;
 - an Assay's id is a positive integer;
 - one Assay id names one Assay: two records that give the same id describe the
   Assay identically;
@@ -29,7 +29,7 @@ Event components. Every event component record under EVENT_COMPONENT_DIRECTORY
 (default data/event_components) is checked, with the Key Event records under
 KEY_EVENT_DIRECTORY (default data/key_events) that use them:
 
-- an event component's id is the number in its record id (enviromech:ec-0001
+- an event component's id is the number in its record id (aop_repo:ec-0001
   has event_component.id 1), so no two share one;
 - one combination of action, object and process has one record;
 - every event component in a Key Event record has an id, that id has a record,
@@ -39,8 +39,8 @@ Assays and test guidelines. Every assay record under ASSAY_DIRECTORY (default
 data/assays) and test guideline record under TEST_GUIDELINE_DIRECTORY (default
 data/test_guidelines) is checked, with the Key Event and Observation records:
 
-- an assay's id is the number in its record id (enviromech:assay-0005 has
-  assay.id 5), and a test guideline's likewise (enviromech:tg-0001 has
+- an assay's id is the number in its record id (aop_repo:assay-0005 has
+  assay.id 5), and a test guideline's likewise (aop_repo:tg-0001 has
   test_guideline.id 1), so no two share one;
 - an assay record's id is not already an Observation's Assay, so one id names
   one Assay across both;
@@ -54,7 +54,7 @@ Citations. Every citation record under CITATION_DIRECTORY (default
 data/citations) is checked, with the Observation records and the Key Event
 Relationship records under KER_DIRECTORY (default data/key_event_relationships):
 
-- a citation's id is the number in its record id (enviromech:cit-0001 has
+- a citation's id is the number in its record id (aop_repo:cit-0001 has
   citation.id 1), so no two share one;
 - one publication has one record: no two give the same PMID or the same DOI;
 - every id in an Observation's observation.citations, and in the citations of a
@@ -69,11 +69,11 @@ from pathlib import Path
 
 import yaml
 
-RECORD_ID = re.compile(r"^enviromech:obs-(\d+)$")
-COMPONENT_ID = re.compile(r"^enviromech:ec-(\d+)$")
-ASSAY_ID = re.compile(r"^enviromech:assay-(\d+)$")
-GUIDELINE_ID = re.compile(r"^enviromech:tg-(\d+)$")
-CITATION_ID = re.compile(r"^enviromech:cit-(\d+)$")
+RECORD_ID = re.compile(r"^aop_repo:obs-(\d+)$")
+COMPONENT_ID = re.compile(r"^aop_repo:ec-(\d+)$")
+ASSAY_ID = re.compile(r"^aop_repo:assay-(\d+)$")
+GUIDELINE_ID = re.compile(r"^aop_repo:tg-(\d+)$")
+CITATION_ID = re.compile(r"^aop_repo:cit-(\d+)$")
 
 
 def check(directory: Path) -> list[str]:
@@ -93,7 +93,7 @@ def check(directory: Path) -> list[str]:
             problems.append(f"{name}: observation.id must be a positive integer, found {obs_id!r}")
         else:
             if not match:
-                problems.append(f"{name}: record id {record.get('id')!r} is not enviromech:obs-<number>")
+                problems.append(f"{name}: record id {record.get('id')!r} is not aop_repo:obs-<number>")
             elif int(match.group(1)) != obs_id:
                 problems.append(
                     f"{name}: observation.id is {obs_id} but the record id {record['id']} "
@@ -144,7 +144,7 @@ def check_event_components(directory: Path, key_events: Path) -> list[str]:
         component_id = component.get("id")
         match = COMPONENT_ID.match(str(record.get("id", "")))
         if not match:
-            problems.append(f"{name}: record id {record.get('id')!r} is not enviromech:ec-<number>")
+            problems.append(f"{name}: record id {record.get('id')!r} is not aop_repo:ec-<number>")
             continue
         if component_id != int(match.group(1)) or isinstance(component_id, bool):
             problems.append(
@@ -211,9 +211,9 @@ def _numbered(directory: Path, field: str, pattern: re.Pattern, form: str) -> tu
 
 
 def check_assays(assays: Path, guidelines: Path, key_events: Path, observations: Path) -> list[str]:
-    assay_records, problems = _numbered(assays, "assay", ASSAY_ID, "enviromech:assay-<number>")
+    assay_records, problems = _numbered(assays, "assay", ASSAY_ID, "aop_repo:assay-<number>")
     guideline_records, more = _numbered(
-        guidelines, "test_guideline", GUIDELINE_ID, "enviromech:tg-<number>")
+        guidelines, "test_guideline", GUIDELINE_ID, "aop_repo:tg-<number>")
     problems += more
 
     for path in sorted(observations.glob("*.yaml")):
@@ -264,7 +264,7 @@ def check_assays(assays: Path, guidelines: Path, key_events: Path, observations:
 
 
 def check_citations(citations: Path, observations: Path, kers: Path) -> list[str]:
-    citation_records, problems = _numbered(citations, "citation", CITATION_ID, "enviromech:cit-<number>")
+    citation_records, problems = _numbered(citations, "citation", CITATION_ID, "aop_repo:cit-<number>")
 
     # One publication, one record: the same PMID or DOI twice is the same paper twice.
     seen: dict[tuple[str, str], str] = {}

@@ -1,6 +1,6 @@
 # What `just export` writes into build/export/ and checks, and what releases
 # attach. `just qc` runs the export, so a format that stops working fails QC.
-# The formats and their files are listed in src/enviromech/export.py.
+# The formats and their files are listed in src/aop_repo/export.py.
 #
 # formats: yaml, json, jsonld, ttl, sqlite, duckdb, sql, csv, tsv
 #   jsonld and ttl are RDF. Every CURIE in the records becomes an IRI through

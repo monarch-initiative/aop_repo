@@ -1,7 +1,7 @@
 # LuSens, mapped to AOP 40 Key Event 826 by Aleksic et al. 2024
 # (PMID:38385441), as extracted into dismech's skin sensitization models
 # template in monarch-initiative/dismech#15958.
-id: enviromech:assay-0009
+id: aop_repo:assay-0009
 assay:
   id: 9
   title: LuSens

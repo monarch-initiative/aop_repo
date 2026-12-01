@@ -1,6 +1,6 @@
 # EpiSensA, an OECD TG 442D method that dismech curates as measuring the node AOP 40
 # Key Event 826 aggregates. Added on 2026-11-17 from dismech main at 16d89f0.
-id: enviromech:assay-0018
+id: aop_repo:assay-0018
 assay:
   id: 18
   title: "EpiSensA"

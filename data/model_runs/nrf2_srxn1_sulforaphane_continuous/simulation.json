@@ -1,5 +1,5 @@
 {
-  "schema": "enviromech.model_run.simulation/1",
+  "schema": "aop_repo.model_run.simulation/1",
   "title": "Simulated SRXN1(t) for Sulforaphane continuous exposure: measured NRF2 and SRXN1 time courses (HepG2)",
   "derived": true,
   "generated_by": "scripts/simulate_nrf2_srxn1.py",
@@ -22,7 +22,7 @@
       "decay_Sul": 0.15
     }
   },
-  "inputs_sha256": "3e14000c801bab6b6df356d1463e9972b6eb8d58511adfa9e39a0bd6b6cfc835",
+  "inputs_sha256": "29b8d529d00cdb95821ba3c40a2ab79003a1e76e85510fad8b08c6289f4549df",
   "time_unit": "h",
   "value_unit": "au",
   "concentrations_uM": [

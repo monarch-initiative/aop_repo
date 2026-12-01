@@ -4,7 +4,7 @@ import io
 
 import pytest
 
-from enviromech import oak_compat, termcheck
+from aop_repo import oak_compat, termcheck
 
 base = pytest.importorskip("oaklib.implementations.ontoportal.ontoportal_implementation_base")
 

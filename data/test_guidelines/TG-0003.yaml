@@ -1,5 +1,5 @@
 # OECD TG 442E, a test guideline for an assay mapped to AOP 40.
-id: enviromech:tg-0003
+id: aop_repo:tg-0003
 test_guideline:
   id: 3
   short_title: OECD TG 442E

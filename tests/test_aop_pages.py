@@ -3,10 +3,10 @@
 import json
 import re
 
-from enviromech import render, report
-from enviromech.aop_graph import aop_graph, graphs
-from enviromech.paths import AOPS_DIR, ASSAYS_DIR, KEY_EVENTS_DIR, PAGES_DIR, TEST_GUIDELINES_DIR
-from enviromech.validate import iter_records, load
+from aop_repo import render, report
+from aop_repo.aop_graph import aop_graph, graphs
+from aop_repo.paths import AOPS_DIR, ASSAYS_DIR, KEY_EVENTS_DIR, PAGES_DIR, TEST_GUIDELINES_DIR
+from aop_repo.validate import iter_records, load
 
 AOPS = iter_records(AOPS_DIR)
 
@@ -138,7 +138,7 @@ def test_key_event_pages_name_their_assays_and_guidelines():
     assert "Human repeat insult patch test (HRIPT)" in page
 
 
-# The methods view (issue #47): EnviroMech assays only, methods in both, dismech
+# The methods view (issue #47): AOP Repo assays only, methods in both, dismech
 # models only. A dismech model counts only if it is on a node a Key Event aggregates.
 
 FULL = graphs({p.stem: load(p) for p in AOPS}, KEY_EVENTS,
@@ -171,7 +171,7 @@ def test_shared_methods_are_same_method_matches_on_mapped_nodes():
         "human Cell Line Activation Test (h-CLAT)", "α-Sens®"]
 
 
-def test_a_match_to_a_model_on_an_unmapped_node_stays_enviromech_only():
+def test_a_match_to_a_model_on_an_unmapped_node_stays_aop_repo_only():
     """GPMT matches a dismech model linked only to a node no AOP 40 Key Event aggregates."""
     graph = FULL["AOP-40"]
     gpmt = next(a for a in graph["assays"] if a["label"].startswith("Guinea pig maximization"))

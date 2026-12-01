@@ -1,11 +1,11 @@
-# Using dismech's AOP crosswalk script from EnviroMech
+# Using dismech's AOP crosswalk script from AOP Repo
 
 **Date:** 2026-10-31
 **Status:** steps 1, 2, 3 and the drift check in step 5 are built; step 4 holds the decisions
 still open, and one item in step 5 is left for later.
 **Depends on:** [dismech#16232](https://github.com/monarch-initiative/dismech/pull/16232),
 which adds `scripts/aop_dismech_crosswalk.py`. Merged on 2026-11-01 as `aef740d7b8a`.
-**For:** [#14](https://github.com/monarch-initiative/enviromech/issues/14), the AOP 40
+**For:** [#14](https://github.com/monarch-initiative/aop_repo/issues/14), the AOP 40
 crosswalk, and every AOP after it.
 
 ## What the dismech script gives us
@@ -23,7 +23,7 @@ crosswalk, and every AOP after it.
 A match is a candidate, not a mapping. Choosing the node, the relation and the
 rationale stays a curator's judgement, recorded in a `KeyEventRecord`'s `aggregation`.
 
-The script stays in dismech, and EnviroMech runs it from a dismech checkout, the same
+The script stays in dismech, and AOP Repo runs it from a dismech checkout, the same
 way it uses dismech's `aop-wiki` skill. Nothing is copied here.
 
 ## Checked already
@@ -93,8 +93,8 @@ output for its case. Against dismech today it reproduces four of the five existi
 `.claude/skills/crosswalk-key-event/SKILL.md`.
 
 
-A `crosswalk-key-event` skill, for the judgement part. It is EnviroMech's own, because
-it ends in an EnviroMech record; it points at dismech's `aop-wiki` skill for the data
+A `crosswalk-key-event` skill, for the judgement part. It is AOP Repo's own, because
+it ends in an AOP Repo record; it points at dismech's `aop-wiki` skill for the data
 rather than copying it. Its steps:
 
 1. Screen the Event's level first (`screen-aop-key-event`). Where the screen disputes
@@ -146,7 +146,7 @@ rather than copying it. Its steps:
 ## Not planned
 
 - A copy of `aop_dismech_crosswalk.py`, or of its parkinsonism rules, in this
-  repository. There is one script, in dismech, and EnviroMech runs it there; a second
+  repository. There is one script, in dismech, and AOP Repo runs it there; a second
   copy here would drift from it.
 - Writing aggregations automatically from the script's output. The output is a list of
   candidates, and the AOP 40 run shows why: its one `direct` KER, 834, rests on a

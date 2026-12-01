@@ -1,7 +1,7 @@
 # Data license
 
 The records under `data/observations/`, the curation history under `history/`
-and the schema under `src/enviromech/schema/` are released under
+and the schema under `src/aop_repo/schema/` are released under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The vendored modules `mech_shared.yaml` (CC0 1.0) and `history.yaml`

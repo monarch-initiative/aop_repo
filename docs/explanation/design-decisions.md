@@ -1,6 +1,6 @@
-# EnviroMech design decisions
+# AOP Repo design decisions
 
-This is the **decision register** for EnviroMech. It records the deliberate design and
+This is the **decision register** for AOP Repo. It records the deliberate design and
 scope choices that shape the project, so that people and AI agents can find *why it is
 built this way* in one place instead of re-deriving it.
 
@@ -17,9 +17,9 @@ built this way* in one place instead of re-deriving it.
 The structure follows dismech's
 [design decisions register](https://github.com/monarch-initiative/dismech/blob/main/docs/explanation/design-decisions.md).
 
-## 1. What EnviroMech is
+## 1. What AOP Repo is
 
-**Decision:** EnviroMech is a repository of environmental health mechanisms built from
+**Decision:** AOP Repo is a repository of environmental health mechanisms built from
 AOPs and AI-curated literature sources from DisMech. It records how exposures to
 chemicals and other hazards external to the body relate to adverse outcomes, whatever the
 strength of the evidence behind them:
@@ -38,7 +38,7 @@ regulatory decision and an exploratory hypothesis draw on the same literature. H
 them together lets a hypothesis be read against established pathways, and lets an
 established AOP serve as context for a new association. dismech has shown that
 AI-curated mechanism content can be kept auditable when it is validated against a schema
-and its evidence against its sources; EnviroMech applies that approach to environmental
+and its evidence against its sources; AOP Repo applies that approach to environmental
 health. Its pathways extend principles of the Adverse Outcome Pathway (AOP) framework: a
 real-world exposure event is not a Key Event, and the Molecular Initiating Event it would
 trigger is rarely observable at the time of exposure, so the structure has to separate
@@ -48,7 +48,7 @@ what was observed from what is inferred.
 
 ## 2. Relationship to dismech
 
-**Decision:** EnviroMech inherits some of dismech's design principles, those governing
+**Decision:** AOP Repo inherits some of dismech's design principles, those governing
 how content is curated and validated, but not its schema.
 
 **Rationale:** dismech is organized around disease entries. An exposure is recorded as an
@@ -56,13 +56,13 @@ how content is curated and validated, but not its schema.
 mechanistic story worth modeling". dismech can record an exposure-disease association
 without a mechanism (328 of its 1,194 environmental factors had no mechanism link on
 2026-09-21), but only inside a disease entry that already exists, and the association has
-no identity of its own. EnviroMech makes the association itself the thing recorded: it can
+no identity of its own. AOP Repo makes the association itself the thing recorded: it can
 exist before any curated disease entry or known mechanism, it can be found starting from
 the exposure, and hypothesized and established mechanisms attach to it. That difference in
 what the knowledge base is organized around is why dismech's schema cannot be reused
 as-is.
 
-**Open:** which dismech principles are inherited, and which schema principles EnviroMech
+**Open:** which dismech principles are inherited, and which schema principles AOP Repo
 departs from, are not yet recorded individually. Each should get its own entry here, with
 its reason, as it is decided.
 
@@ -70,10 +70,10 @@ its reason, as it is decided.
 
 ## 3. Base schema
 
-**Decision:** EnviroMech's schema, `src/enviromech/schema/enviromech.yaml`, imports the
+**Decision:** AOP Repo's schema, `src/aop_repo/schema/aop_repo.yaml`, imports the
 AOP-Wiki EMOD schema in [EHS-Data-Standards/linkml-aop](https://github.com/EHS-Data-Standards/linkml-aop),
 [`src/linkml_aop/schema/aop_emod_linkml.yaml`](https://github.com/EHS-Data-Standards/linkml-aop/blob/main/src/linkml_aop/schema/aop_emod_linkml.yaml),
-unchanged, and adds only the classes EnviroMech needs while they are being worked out. A
+unchanged, and adds only the classes AOP Repo needs while they are being worked out. A
 class that earns a place in EMOD moves to linkml-aop; a class specific to deriving
 pathways from external knowledge bases stays here.
 
@@ -105,29 +105,29 @@ typed, source-anchored evidence.
 **Decision:** an AOP record holds its Key Events and Key Event Relationships in EMOD's
 `Aop.events` (`AopToEvent`) and `Aop.ke_relationships` (`AopToKeRelationship`), naming
 each by its AOP-Wiki id, with the Key Event's role in `AopToEvent.type`
-(`KeyEventTypeEnum`). EnviroMech has no AOP classes of its own beyond `AopRecord`, which
+(`KeyEventTypeEnum`). AOP Repo has no AOP classes of its own beyond `AopRecord`, which
 adds the record's identifier and provenance around the `Aop`. More generally, once an
-AOP-framework modelling choice is settled, it is made in linkml-aop first, and EnviroMech
+AOP-framework modelling choice is settled, it is made in linkml-aop first, and AOP Repo
 uses it.
 
 **Rationale:** linkml-aop is meant to be the core model for anyone working with AOPs in
-the EMOD standard, so a choice made only in EnviroMech would leave other users without
+the EMOD standard, so a choice made only in AOP Repo would leave other users without
 it. Until [linkml-aop#13](https://github.com/EHS-Data-Standards/linkml-aop/pull/13)
-(merged 2026-10-31), `Aop.events` held each Event in full, so EnviroMech's first AOP
+(merged 2026-10-31), `Aop.events` held each Event in full, so AOP Repo's first AOP
 records used their own classes, naming Key Events by CURIE (`aop.events:1542`) with a
 `role`. linkml-aop#13 made those links references by id and gave the role an enum, so the
-EnviroMech classes repeated EMOD's with different names, and they were removed.
+AOP Repo classes repeated EMOD's with different names, and they were removed.
 
 **Consequence:** a record names Key Events and relationships by bare AOP-Wiki number
 (`event_id: 1542`), not by CURIE; the record browser builds the link. Rules the schema
-cannot express, such as one Molecular Initiating Event per AOP, stay in EnviroMech's
+cannot express, such as one Molecular Initiating Event per AOP, stay in AOP Repo's
 `scripts/check_aops.py`.
 
 **Status:** adopted 2026-10-31.
 
 ## 6. "Adverse outcome", not "adverse effect"
 
-**Decision:** EnviroMech says "adverse outcome" for what an exposure leads to, never
+**Decision:** AOP Repo says "adverse outcome" for what an exposure leads to, never
 "adverse effect". This covers the project's description and its records, whether or not
 the outcome is part of an AOP. Text quoted from a source keeps its own wording.
 
@@ -166,8 +166,8 @@ relationship, so the list is per link rather than per model.
 **Open:** whether a dismech model that predicts an Event with no dismech node, such as
 the two `Contact_Dermatitis` computational models for AOP 40's adverse outcome, KE 827,
 should be attached to the Key Event record directly. That relationship would be
-EnviroMech's own claim, not a copy of one of dismech's
-([#34](https://github.com/monarch-initiative/enviromech/issues/34)).
+AOP Repo's own claim, not a copy of one of dismech's
+([#34](https://github.com/monarch-initiative/aop_repo/issues/34)).
 
 **Status:** adopted 2026-11-01, for models reached through a node.
 
@@ -184,13 +184,13 @@ Assay record says which publication makes the mapping (`mapping_reference`) and,
 the mapping was not read from that publication directly, where it was extracted
 (`mapping_extraction`).
 
-**Rationale:** EMOD already links an Event to the assays that measure it, so EnviroMech
+**Rationale:** EMOD already links an Event to the assays that measure it, so AOP Repo
 uses that link rather than adding its own (entry 5). This is a direct Key Event to assay
 link, independent of the dismech chain from Key Event to node to model (entry 7). It
 covers what that chain cannot reach: an adverse outcome with no dismech node (KE 827),
 and a node with no linked model (KE 396, where DPRA is). `Event.assays` names Assays by
 id, so the Assay objects need a place to live. They are kept one per file with an
-EnviroMech id, the same file convention event components use, but nothing more is
+AOP Repo id, the same file convention event components use, but nothing more is
 shared with event components.
 
 **The mapping does not depend on event components.** A Key Event is mapped to an assay
@@ -209,18 +209,18 @@ An Assay record also says which dismech models match it (`model_matches`), each
 either `SAME_METHOD` (dismech's model is this assay, such as h-CLAT, GARDskin or the
 LLNA) or `SAME_READOUT_OTHER_SYSTEM` (dismech's model reads the same biology in other
 test systems, as its keratinocyte Keap1-Nrf2-ARE models do for KeratinoSens and
-LuSens). A match is EnviroMech's judgement from the two descriptions, and
+LuSens). A match is AOP Repo's judgement from the two descriptions, and
 `just check-source-nodes` reports a matched model that dismech has renamed or removed.
 An AOP page's "Methods" view groups methods by these matches: assays only in
-EnviroMech, methods in both, and dismech models only in dismech. Only dismech models
+AOP Repo, methods in both, and dismech models only in dismech. Only dismech models
 on a node that a Key Event aggregates are shown.
 
-**Status:** adopted 2026-11-01 ([#45](https://github.com/monarch-initiative/enviromech/issues/45)).
+**Status:** adopted 2026-11-01 ([#45](https://github.com/monarch-initiative/aop_repo/issues/45)).
 
 ## 9. A publication has one citation record, which other records point to
 
 **Decision:** a publication is recorded once, as an EMOD `Citation` in its own file
-under `data/citations/` (`CitationRecord`), with an EnviroMech id and its PMID. Records
+under `data/citations/` (`CitationRecord`), with an AOP Repo id and its PMID. Records
 that draw on the publication point to that record by id: an Observation in EMOD's own
 `observation.citations`, and a Key Event Relationship's response relationship in
 `ResponseRelationship.citations`. `scripts/check_ids.py` checks that every id has a
@@ -230,7 +230,7 @@ record and that no publication has two.
 SRXN1 relationship's only link was to the deposited model, and the paper was reachable
 only through an evidence record. The same paper was also written out, by PMID and
 title, on each record that quoted it. EMOD already has `Citation` and already lets an
-Observation name its Citations, so EnviroMech uses both rather than adding its own
+Observation name its Citations, so AOP Repo uses both rather than adding its own
 (entry 5), and keeps the Citation objects one per file, as it does Assays (entry 8).
 
 **A Citation is not a quote.** An `EvidenceItem` is one verbatim quote, checked against
@@ -243,16 +243,50 @@ title, is deferred: it changes what the quote checker reads.
 that cite it, and a response relationship's card names the publication apart from its
 deposited model. Key Events, AOPs and Assays do not point to Citations yet; an Assay's
 `mapping_reference` is still a PMID. EMOD's `KeRelationship` has no field that names a
-Citation, only free-text `references`, so the pointer from a KER is on EnviroMech's
+Citation, only free-text `references`, so the pointer from a KER is on AOP Repo's
 `ResponseRelationship`.
 
 **Status:** adopted 2026-11-29.
 
+## 10. The project is AOP Repo, and a local Key Event, KER or AOP is marked `new_`
+
+**Decision:** the project is named AOP Repo, in full "AOP Repo: A DisMech-adjacent
+repository for Adverse Outcome Pathways". It was EnviroMech (Environmental Health
+Mechanisms Knowledge Base) until 2026-12-01. The identifier `aop_repo` names the
+package, the schema, the repository and the namespace
+`https://w3id.org/monarch-initiative/aop_repo/`. AOP Repo is not presented as a Mech,
+and has no MechRegistry entry; it still uses the mechmaker template for its tooling.
+
+Identifiers changed with the name, in two ways:
+
+- A Key Event, Key Event Relationship or AOP that is not in AOP-Wiki has its own
+  prefix: `new_ke:`, `new_ker:` or `new_aop:`, followed by a slug
+  (`new_ke:nrf2-activation`). These replace `enviromech:ke-`, `enviromech:ker-` and
+  `enviromech:aop-`.
+- Observations, assays, test guidelines, citations and event components, which have
+  no AOP-Wiki counterpart, take the prefix `aop_repo:` and keep the rest of the id
+  (`aop_repo:assay-0005`).
+
+**Rationale:** the content is organised around AOPs and their alignment with DisMech
+pathographs, which the old name did not say. A local Key Event, KER or AOP sits beside
+AOP-Wiki's own (`aop.events:1417`, `aop.relationships:`, `aop:`), so a prefix of its
+own shows at a glance, wherever the id is used, that the entity was added here and is
+not AOP-Wiki's. `new_` will become less apt as an entity ages; that is accepted, since
+the id has to mark the entity for anyone who reuses the content. A separate prefix
+also avoids `aop_repo:aop-...`, which is easy to misread beside `aop:`.
+
+**Consequence:** the history records under `history/` are left as written, with the
+old name, paths and ids, because they record what was done at the time; only the
+folder `history/schema/enviromech/` was renamed, to `history/schema/aop_repo/`. Links
+to the repository's old address rely on GitHub's redirect.
+
+**Status:** adopted 2026-12-01.
+
 ## Open and deferred decisions
 
-- Which dismech design principles EnviroMech inherits (see entry 2).
-- Which dismech schema principles EnviroMech departs from, and why (see entry 2).
-- Which of the classes sketched in `enviromech.yaml` belong in EMOD, and when the
+- Which dismech design principles AOP Repo inherits (see entry 2).
+- Which dismech schema principles AOP Repo departs from, and why (see entry 2).
+- Which of the classes sketched in `aop_repo.yaml` belong in EMOD, and when the
   linkml-aop import is pinned rather than resolved against a sibling checkout (see entry 3).
 - How evidence, confidence, and provenance are represented, building on dismech's
   evidence model (including its SEPIO export) and ongoing Monarch discussions of the same
@@ -262,15 +296,15 @@ Citation, only free-text `references`, so the pointer from a KER is on EnviroMec
   `LevelOfBiologicalOrganization`, `BiologicalProcess`, `BiologicalObject` and
   `BiologicalAction`, carries the table's integer primary key as a required identifier.
   A hand-written record has to supply those integers, and has no way to know the ones the
-  EMOD database assigned. Settled for EnviroMech's records 2026-10-03: linkml-aop PR #10 makes
+  EMOD database assigned. Settled for AOP Repo's records 2026-10-03: linkml-aop PR #10 makes
   `id` optional on the term lookup and event component classes, and records leave it
   out there. `Observation` and `Assay` keep a required id, because other EMOD classes
-  refer to them by it. EnviroMech creates its own Observations and Assays, so it assigns
-  those ids itself, as positive integers; they are EnviroMech's numbers, not database
+  refer to them by it. AOP Repo creates its own Observations and Assays, so it assigns
+  those ids itself, as positive integers; they are AOP Repo's numbers, not database
   ids. Revised 2026-10-31 for event components: linkml-aop keeps a required id on
   `EventComponent`, so that one combination of action, object and process can be
-  shared by Key Events. EnviroMech assigns it, as for Observations: each combination has
-  a record under `data/event_components/` with an id such as `enviromech:ec-0001`, and
-  the component's `id` is the number in it. These are EnviroMech's numbers, not EMOD
+  shared by Key Events. AOP Repo assigns it, as for Observations: each combination has
+  a record under `data/event_components/` with an id such as `aop_repo:ec-0001`, and
+  the component's `id` is the number in it. These are AOP Repo's numbers, not EMOD
   database ids, and may coincide with them; other users of linkml-aop who need event
   component ids can follow the same rule.

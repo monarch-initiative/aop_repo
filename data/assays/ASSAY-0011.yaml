@@ -1,7 +1,7 @@
 # U-SENS, mapped to AOP 40 Key Event 398 by Aleksic et al. 2024
 # (PMID:38385441), as extracted into dismech's skin sensitization models
 # template in monarch-initiative/dismech#15958.
-id: enviromech:assay-0011
+id: aop_repo:assay-0011
 assay:
   id: 11
   title: U-SENS

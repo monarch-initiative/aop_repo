@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from enviromech import export, kgx
-from enviromech.validate import load
+from aop_repo import export, kgx
+from aop_repo.validate import load
 
 EXAMPLE = load(Path(__file__).parent / "data" / "example_record.yaml")
 try:

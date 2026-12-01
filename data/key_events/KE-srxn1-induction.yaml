@@ -1,7 +1,7 @@
-# LOCAL Key Event minted in EnviroMech. SRXN1 induction is promoted from "a
+# LOCAL Key Event minted in AOP Repo. SRXN1 induction is promoted from "a
 # reporter of NRF2 activity" to its own downstream Key Event so the NRF2->SRXN1
 # relationship can carry paired-observation Evidence as a quantitative KER.
-id: enviromech:ke-srxn1-induction
+id: new_ke:srxn1-induction
 provenance: LOCAL
 status: DRAFT
 event:

@@ -1,5 +1,5 @@
-# Event component of the local NRF2-activation Key Event (enviromech:ke-nrf2-activation).
-id: enviromech:ec-0024
+# Event component of the local NRF2-activation Key Event (new_ke:nrf2-activation).
+id: aop_repo:ec-0024
 event_component:
   id: 24
   biological_object_id:

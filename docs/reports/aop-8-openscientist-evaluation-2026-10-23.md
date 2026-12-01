@@ -3,7 +3,7 @@
 **Date:** 2026-10-23
 **From:** an OpenScientist autonomous run, job `3e130f60-ab89-4321-92d1-409be1844239`,
 commissioned from a Claude Code session working in `monarch-initiative/dismech`
-**For:** whoever adopts AOP 8, and [#13](https://github.com/monarch-initiative/enviromech/issues/13)
+**For:** whoever adopts AOP 8, and [#13](https://github.com/monarch-initiative/aop_repo/issues/13)
 
 ## Read this first
 

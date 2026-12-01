@@ -1,7 +1,7 @@
 # From the AOP 587 graphic, panel B, observation 2: systematic reviews of
 # clinical studies. The graphic does not name the reviews; the two cited here
 # were found by a PubMed search on 2026-10-03.
-id: enviromech:obs-0002
+id: aop_repo:obs-0002
 name: Levodopa and Parkinson disease motor symptoms
 description: Levodopa treatment reduces the motor symptoms of Parkinson disease.
 status: DRAFT
@@ -54,3 +54,11 @@ curation_history:
   model: claude-fable-5-1
   action: CREATE
   description: Drafted from the AOP 587 graphic and the cited sources; every quote checked against its cached source.
+- timestamp: "2026-12-01T13:29:28Z"
+  curator: claude-code
+  llm_assisted: true
+  model: claude-fable-5-2
+  action: EDIT
+  description: >-
+    Record id prefix changed from enviromech: to aop_repo: when the project was renamed AOP Repo
+    (design decision 10). The number is unchanged, and nothing else in the record changed.

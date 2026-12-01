@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 from linkml_runtime import SchemaView
 
-from enviromech.paths import (
+from aop_repo.paths import (
     HISTORY_SCHEMA_PATH,
     RECORD_CLASS,
     SCHEMA_DIR,
     SCHEMA_PATH,
 )
-from enviromech.validate import load, rule_errors, schema_errors
+from aop_repo.validate import load, rule_errors, schema_errors
 
 EXAMPLE = Path(__file__).parent / "data" / "example_record.yaml"
 
@@ -82,7 +82,7 @@ def test_two_records_with_one_stem_are_refused(tmp_path, example):
     # Pages, history and research name a record by its filename stem alone.
     import yaml
 
-    from enviromech.validate import validate_paths
+    from aop_repo.validate import validate_paths
 
     paths = []
     for sub in ("a", "b"):
@@ -106,7 +106,7 @@ def test_malformed_items_are_reported_not_crashed_on(example):
 
 
 def test_a_broken_history_file_is_reported(tmp_path):
-    from enviromech.history import validate_history
+    from aop_repo.history import validate_history
 
     (tmp_path / "dup.yaml").write_text("session: {}\nsession: {}\n", encoding="utf-8")
     (tmp_path / "null.yaml").write_text("session:\n", encoding="utf-8")
