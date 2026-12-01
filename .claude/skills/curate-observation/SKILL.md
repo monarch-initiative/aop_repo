@@ -4,7 +4,7 @@ description: >-
   Create or improve one AOP Repo observation record end to end:
   scaffold, research, bind terms, quote evidence, validate, record history.
   Use when asked to add, curate, fill in, expand or fix an observation
-  record in data/observations/. Not for read-only audits (use review-record)
+  record in data/observations/. Not for read-only audits (use review-observation)
   or for schema changes (use extend-schema).
 ---
 

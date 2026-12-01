@@ -219,7 +219,7 @@ Project skills live in `.claude/skills/`. Use them.
 | `curate-observation` | create or improve one observation record end to end |
 | `ontology-terms` | choose, bind, check or repair a term |
 | `evidence-references` | find a source, quote it, validate the quote |
-| `review-record` | audit one record without editing it |
+| `review-observation` | audit one observation record without editing it |
 | `extend-schema` | change the data model and migrate records |
 | `source-queue` | triage the sources that feed curation |
 | `github-workflows` | turn on, configure, adapt or debug the GitHub workflows |
