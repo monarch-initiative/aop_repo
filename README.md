@@ -1,13 +1,13 @@
 # AOP Repo
 
-An environmental health mechanisms repository built from AI-curated literature sources,
-recording how exposures to chemicals and other hazards relate to adverse outcomes
-represented as phenotypes and diseases, ranging from associations with no known mechanism
-to mature Adverse Outcome Pathways.
+A DisMech-adjacent repository for Adverse Outcome Pathways.
+
+AOP Repo records how exposures to chemicals and other hazards relate to adverse outcomes,
+from associations with no known mechanism to mature Adverse Outcome Pathways. AOP Repo is
+designed to highlight alignments between
+[DisMech](https://github.com/monarch-initiative/dismech) disease pathographs and AOPs.
 
 [Browse AOP Repo records](https://monarch-initiative.github.io/aop_repo/records/)
-
-AOP Repo has been built to align with [DisMech, the Disorder Mechanisms Knowledge Base](https://github.com/monarch-initiative/dismech).
 
 What AOP Repo holds, and how it differs from dismech, is described on the
 documentation site's [home page](docs/index.md).

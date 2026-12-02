@@ -1,8 +1,9 @@
 # AOP Repo
 
-AOP Repo is an environmental health mechanisms repository built from AI-curated
-literature sources. It records how exposures to chemicals and other hazards external to
-the body relate to adverse outcomes, represented as phenotypes and diseases.
+AOP Repo is a DisMech-adjacent repository for Adverse Outcome Pathways. It records how
+exposures to chemicals and other hazards relate to adverse outcomes, from associations
+with no known mechanism to mature Adverse Outcome Pathways. AOP Repo is designed to
+highlight alignments between DisMech disease pathographs and AOPs.
 
 ## What it holds
 
