@@ -1,0 +1,24 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: readme-description
+  path: README.md
+session:
+  id: 2026-12-02T152523Z-claude-code-1781c1
+  timestamp: '2026-12-02T15:25:23Z'
+  actors:
+  - type: ai_agent
+    name: claude
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  summary: Open the README and the documentation home page with the AOP Repo description
+  details: 'README.md and docs/index.md opened with the EnviroMech-era sentence, ''an environmental health
+    mechanisms repository''. Both now open with the title and two-sentence description the schema header
+    has carried since the rename: a DisMech-adjacent repository for Adverse Outcome Pathways. The README''s
+    separate line saying AOP Repo was built to align with DisMech was folded into the description, keeping
+    the link. Decision 1 in the register still uses the old wording and was left as written, because it
+    records what was decided at the time. The README''s Status section was not touched. just qc-full passed
+    on main immediately before this change (19 gates).'
