@@ -384,13 +384,48 @@
     if (pinned && byId[pinned].kind === "model" && !toggle.checked) select(null);
     draw();
   });
-  document.querySelectorAll('input[name="pathway-view"]').forEach(function (input) {
-    input.addEventListener("change", function () {
-      view = input.value;
-      modelsControl.hidden = view !== "pathway";
-      select(null);
-      draw();
+  // The view is in the page's URL, as ?view=methods#pathway, so a link can open it.
+  var VIEWS = ["pathway", "methods"];
+  function viewUrl(name) {
+    var url = new URL(window.location.href);
+    if (name === "pathway") url.searchParams.delete("view"); else url.searchParams.set("view", name);
+    url.hash = "pathway";
+    return url.toString();
+  }
+  function setView(name, fromUrl) {
+    view = name;
+    modelsControl.hidden = view !== "pathway";
+    document.querySelectorAll('input[name="pathway-view"]').forEach(function (input) {
+      input.checked = input.value === view;
     });
+    if (!fromUrl && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", viewUrl(view));
+    }
+    select(null);
+    draw();
+  }
+  document.querySelectorAll('input[name="pathway-view"]').forEach(function (input) {
+    input.addEventListener("change", function () { setView(input.value, false); });
   });
-  draw();
+
+  var share = document.getElementById("pathway-share");
+  var shareStatus = document.getElementById("pathway-share-status");
+  var shareTimer = null;
+  function shareSaid(text) {
+    shareStatus.textContent = text;
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { shareStatus.textContent = ""; }, 4000);
+  }
+  share.addEventListener("click", function () {
+    var link = viewUrl(view);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(link).then(function () { shareSaid("Link copied."); },
+        function () { window.prompt("Copy this link:", link); });
+    } else {
+      window.prompt("Copy this link:", link);
+    }
+  });
+
+  var asked = new URLSearchParams(window.location.search).get("view");
+  setView(VIEWS.indexOf(asked) >= 0 ? asked : "pathway", true);
 })();
