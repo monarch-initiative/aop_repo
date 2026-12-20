@@ -60,7 +60,7 @@ DEFAULTS = {
     "tint": None,
     "hover": None,
     "theme": "auto",
-    "index_columns": ["name", "id", "status"],
+    "index_columns": ["name", "id"],
     "kind_columns": {},
     "hidden_sections": [],
     "footer": (

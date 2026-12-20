@@ -16,8 +16,7 @@
 <nav><a href="{{ root }}../index.html">Documentation</a> · <a href="{{ repo_url }}">Repository</a></nav>
 <h1>{{ site.title }}</h1>
 <p class="meta">{{ view.count }} {{ view.noun }}
-{%- for k, n in view.kinds %}{{ ": " if loop.first else ", " }}{{ n }} {{ k }}{{ "" if n == 1 else "s" }}{% endfor %}
-{%- for s, n in view.statuses %} · {{ s | badge("status") }} {{ n }}{% endfor %}</p>
+{%- for k, n in view.kinds %}{{ ": " if loop.first else ", " }}{{ n }} {{ k }}{{ "" if n == 1 else "s" }}{% endfor %}</p>
 </header>
 <main>
 <nav class="views" aria-label="Record kinds">

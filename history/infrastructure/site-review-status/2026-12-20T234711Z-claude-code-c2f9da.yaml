@@ -1,0 +1,26 @@
+history_version: 1
+target:
+  kind: infrastructure
+  slug: site-review-status
+  path: conf/site.yaml
+session:
+  id: 2026-12-20T234711Z-claude-code-c2f9da
+  timestamp: '2026-12-20T23:47:11Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+links:
+  issues:
+  - https://github.com/monarch-initiative/aop_repo/issues/79
+  prs:
+  - https://github.com/monarch-initiative/aop_repo/pull/78
+events:
+- type: EDIT
+  outcome: changed
+  summary: Take the record review status off the site
+  details: 'Removed the status badge from record pages, the status counts from the list headers and the
+    status column from the list views (templates, conf/site.yaml, the default index columns in site.py).
+    The field, its schema, the completeness score and the REVIEWED check are unchanged. What to keep of
+    the status is issue #79. just qc passes, 16 gates.'
