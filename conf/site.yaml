@@ -39,7 +39,6 @@ index_columns:
   - name
   - kind
   - id
-  - status
 
 # Columns of each record kind's own list view, which the front page's kind
 # links lead to. A kind left out here uses index_columns. A column names a
@@ -75,7 +74,6 @@ kind_columns:
   Empirical Evidence:
     - name
     - observations
-    - status
   Method:
     - name
     - test_guidelines
@@ -86,7 +84,6 @@ kind_columns:
     - causal_agent
     - asserted_relation
     - key_events
-    - status
   Citation:
     - name
     - citation.journal
