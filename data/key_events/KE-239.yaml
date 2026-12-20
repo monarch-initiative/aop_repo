@@ -8,11 +8,10 @@ event:
   id: 239
   title: "Activation, Pregnane-X receptor, NR1I2"
   short_name: "Activation, Pregnane-X receptor, NR1I2"
-  biological_organization_id:
-    term: Molecular
-  cell_term_id:
-    source: CL
-    term: eukaryotic cell
+  level_of_biological_organization: Molecular
+  cell_term:
+    id: CL:0000255
+    label: eukaryotic cell
   event_components:
   - id: 14
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: nuclear receptor subfamily 1 group I member 2
     biological_action_id:
       term: increased
-  definition: >-
+  description: >-
     Pregnane X receptor (PXR), also known as steroid NR subfamily 1, group I, member
     2 (NR1I2), is a nuclear receptor that can be activated by pregnenolone and
     progesterone and many chemicals due to low specificity; once activated it binds
@@ -34,12 +33,12 @@ event:
     rate of lipid intake particularly through activation of cluster of
     differentiation 36, also known as platelet glycoprotein 4 [(CD36) (Zhou et al.
     2006; Gwag et al. 2019)].
-  measured_or_detected: >-
+  measurement_method: >-
     Effects of Pregnane X receptor (PXR) activation on expression of downstream
     genes can be investigating using transcriptomics and/or RT-qPCR approaches. The
     following ToxCast assays measure PXR activation: ATG_PXRE_CIS; ATG_PXR_TRANS;
     TOX21_PXR_agonist; ATG_mPXR_XSP2; NVS_NR_hPXR (U.S. EPA 2024). Indigo
     Biosciences sells a commercial assay for human PXR activation (INDIGO
     Biosciences 2024).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

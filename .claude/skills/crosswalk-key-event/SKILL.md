@@ -42,7 +42,7 @@ on the same term, and `KE-827.yaml` shows what to record when no node fits.
 ## Step 1 - Screen each Key Event's level
 
 Run `screen-aop-key-event` on each Event that has not been screened, and record the
-outcome in `level_screening`. The level decides which nodes can fit, and AOP-Wiki's
+outcome in `event.lobo_screening`. The level decides which nodes can fit, and AOP-Wiki's
 is sometimes wrong (KE 272 is assigned Organ and reads as Cellular).
 
 ## Step 2 - Find the candidates

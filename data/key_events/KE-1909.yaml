@@ -9,8 +9,7 @@ event:
   id: 1909
   title: "Mucociliary Clearance, Decreased"
   short_name: "MCC, Decreased"
-  biological_organization_id:
-    term: Individual
+  level_of_biological_organization: Individual
   event_components:
   - id: 6
     biological_process_id:
@@ -19,7 +18,7 @@ event:
       term: mucociliary clearance trait
     biological_action_id:
       term: decreased
-  definition: >-
+  description: >-
     In healthy adults, tracheal mucus movement varies from 4 to >20 mm/min (Stannard and
     O'Callaghan, 2006), whereas mucociliary clearance (MCC) in the small airways is
     slower due to the lower number of ciliated cells (fewer cilia) and their shorter
@@ -31,7 +30,7 @@ event:
     to noxious substances (e.g. cigarette smoke) lead to decreased mucus clearance from
     the airways. In most instances this is reflected by decreased mucus transport rates
     or velocities.
-  measured_or_detected: >-
+  measurement_method: >-
     In humans, MCC has been assessed traditionally following inhalation of radio-labeled
     particles such as 99Tcm-labeled polystyrene particles, resin particles or serum
     albumin and following their clearance at regular intervals by radioimaging using
@@ -65,8 +64,8 @@ event:
     suitable in vitro test systems for determining mucus transport by tracing inert
     particle movement with a set-up similar to that used for assessing CBF (Benam et
     al., 2018; Fliegauf et al., 2013; Knowles and Boucher, 2002; Sears et al., 2015).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 aggregation:
   aggregation_relation: constitutes
   source_nodes:
@@ -76,8 +75,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Primary_Ciliary_Dyskinesia.html
     node_name: Impaired Mucociliary Clearance
     source_level: TISSUE
-    biological_organization_id:
-      term: Tissue
+    level_of_biological_organization: Tissue
     processes:
     - source: GO
       source_id: GO:0120197
@@ -107,8 +105,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Primary_Ciliary_Dyskinesia.html
     node_name: Central-Apparatus Transport Dysfunction
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0120197

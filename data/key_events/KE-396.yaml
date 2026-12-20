@@ -10,11 +10,10 @@ event:
   id: 396
   title: "Covalent Binding, Protein"
   short_name: "Covalent Binding, Protein"
-  biological_organization_id:
-    term: Molecular
-  cell_term_id:
-    source: CL
-    term: eukaryotic cell
+  level_of_biological_organization: Molecular
+  cell_term:
+    id: CL:0000255
+    label: eukaryotic cell
   event_components:
   - id: 7
     biological_process_id:
@@ -33,7 +32,7 @@ event:
   - 7  # kinetic Direct Peptide Reactivity Assay (kDPRA)
   test_guidelines:
   - 1  # OECD TG 442C
-  definition: >-
+  description: >-
     The molecular initiating event is covalent binding of electrophilic chemical
     species with selected nucleophilic molecular sites of action in proteins
     generating immunogenic neoantigens through a process termed haptenisation [1];
@@ -77,7 +76,7 @@ event:
     residues are more abundant in proteins in the aqueous cytosol than in the non-
     aqueous biomembranes [4]. An ancillary event in identifying protein-binding is
     metabolism and/or abiotic transformation (e.g. autoxidation) [5].
-  measured_or_detected: >-
+  measurement_method: >-
     In silico models, including physiological-based pharmacokinetic models and
     traditional structure activity ones, as well as in vitro and in vivo
     experimental approaches exist.
@@ -145,15 +144,17 @@ event:
     Direct Peptide Reactivity Assay (DPRA); TG 442C; [1]; X; X
 
     DB-ALM; [2]
-level_screening:
-  outcome: LEVEL_FITS
-  method: >-
-    event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no Anthropic credentials were available.
-  screened_on: "2026-10-31"
-  note: >-
-    No finding: the description carries words for the Molecular level. It
-    describes the covalent reaction of an electrophile with nucleophilic sites
-    in amino acid residues, which is a change in a molecule.
+  lobo_screening:
+    outcome: LEVEL_FITS
+    screened_on: "2026-10-31"
+    method: AUTOMATED_SCREEN
+    note: >-
+      No finding: the description carries words for the Molecular level. It describes
+      the covalent reaction of an electrophile with nucleophilic sites in amino acid
+      residues, which is a change in a molecule. Screened with:
+      event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against
+      the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no
+      Anthropic credentials were available.
 term_findings:
 - >-
   The biological object CHEBI:59739 is labelled "electrophilic reagant" in
@@ -180,8 +181,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Covalent hapten-protein adduct formation
     source_level: MOLECULAR
-    biological_organization_id:
-      term: Molecular
+    level_of_biological_organization: Molecular
     notes: >-
       dismech binds no process, chemical or modifier to the node, so no terms
       and no biological action are recorded. Its notes give the reason: GO has

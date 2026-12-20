@@ -121,7 +121,7 @@ and a Key Event are not described by the same ones. A column names a field of
 the record and may reach into a nested one with dots (`event.short_name`); a
 column no field holds is derived in `render.list_cells` — the counts
 (`key_events`, `ke_relationships`, `dismech_nodes`, `dismech_models`), a Key
-Event's `level`, `level_screening` and `aop_wiki_id`, and the `aops` it appears
+Event's `level`, `lobo_screening` and `aop_wiki_id`, and the `aops` it appears
 in with its role in each. To add a column of a kind the records do not hold,
 derive it there and give it a heading in `DERIVED_LABELS`; everything the
 schema does name takes its heading from the schema, as above.

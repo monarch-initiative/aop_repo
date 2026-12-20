@@ -8,11 +8,10 @@ event:
   id: 757
   title: "Hippocampal anatomy, Altered "
   short_name: "Hippocampal anatomy, Altered "
-  biological_organization_id:
-    term: Tissue
-  organ_term_id:
-    source: UBERON
-    term: brain
+  level_of_biological_organization: Tissue
+  organ_term:
+    id: UBERON:0000955
+    label: brain
   event_components:
   - id: 21
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: hippocampal formation
     biological_action_id:
       term: morphological change
-  definition: >-
+  description: >-
     The hippocampus is a brain region located in the medial temporal lobe in humans
     and other mammals (West, 1990). Developmentally it is derived from neuronal and
     glial cells in the neural tube and differentiates in the proencephalon and
@@ -134,7 +133,7 @@ event:
     also important to recognize that in most cases, the protein has been removed for
     the entire lifespan of the animal, in the brain and elsewhere in the body, a
     scenario distinct from a chemical perturbation.
-  measured_or_detected: >-
+  measurement_method: >-
     Data in support of this key event have been collected using a wide variety of
     standard biochemical, molecular, cellular, histological and anatomical methods
     (e.g., morphometrics, protein quantification using different types of cellular
@@ -203,5 +202,5 @@ event:
     hippocampus at different stages development (Sakaguchi et al., 2015). These new
     methods, if assessed as robust, reliable and reproducible, would allow
     measurement of the KE in a human-relevant test system.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

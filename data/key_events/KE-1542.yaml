@@ -8,14 +8,13 @@ event:
   id: 1542
   title: "Inhibition, Mitochondrial complex III"
   short_name: "Inhibition, Mitochondrial complex III"
-  biological_organization_id:
-    term: Molecular
-  cell_term_id:
-    source: CL
-    term: eukaryotic cell
-  organ_term_id:
-    source: UBERON
-    term: organ
+  level_of_biological_organization: Molecular
+  cell_term:
+    id: CL:0000255
+    label: eukaryotic cell
+  organ_term:
+    id: UBERON:0000062
+    label: organ
   event_components:
   - id: 1
     biological_process_id:
@@ -28,7 +27,7 @@ event:
       term: mitochondrial respiratory chain complex III
     biological_action_id:
       term: decreased
-  definition: >-
+  description: >-
     The mitochondrial complex III, also known as cytochrome bc1 complex, is located in
     the inner mitochondrial membrane. It is the third of the five complexes that form
     the mitochondrial respiratory chain. It contains three catalytic subunits,
@@ -60,7 +59,7 @@ event:
     QO site), blocks the motion of the iron-sulfur protein subunit. Binding to this site
     confers to inhibitors selectivity between mammalian vs protozoan (Esser et al, 2023)
     or pests Complex III (Luo et al, 2022).
-  measured_or_detected: >-
+  measurement_method: >-
     Activity of complex III of the respiratory chain can be determined indirectly by the
     detection of oxygen consumption as a readout for the activity of oxidative
     phosphorylation in entire mitochondria. Direct enzymatic activity measurements
@@ -256,8 +255,8 @@ event:
     a contribution of complex IV to the observed inhibition, the selective determination
     of complex IV activity in a separate experiment is mandatory (Illustrative example
     provided by Schildknecht S).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 term_findings:
 - >-
   The biological object GO:0005750 is obsolete in the Gene Ontology

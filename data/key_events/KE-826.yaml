@@ -11,11 +11,10 @@ event:
   id: 826
   title: "Activation, Keratinocytes"
   short_name: "Activation, Keratinocytes"
-  biological_organization_id:
-    term: Cellular
-  cell_term_id:
-    source: CL
-    term: keratinocyte
+  level_of_biological_organization: Cellular
+  cell_term:
+    id: CL:0000312
+    label: keratinocyte
   event_components:
   - id: 8
     biological_process_id:
@@ -39,7 +38,7 @@ event:
   - 20  # α-Sens®
   test_guidelines:
   - 2  # OECD TG 442D
-  definition: >-
+  description: >-
     Keratinocytes are the major cell type of the epidermis of the skin. They are
     known to be the primary site of skin metabolism and play an important role in
     epithelial Dendritic Cells (DC) activation. Uptake of the hapten-protein complex
@@ -62,7 +61,7 @@ event:
     to and activates ARE/EpREdependent pathways, including the cytoprotective genes
     NADPH-quinone oxidoreductase 1 (NQO1) and glutathione S-transferase (GSHST),
     among others ([5]; [6]).
-  measured_or_detected: >-
+  measurement_method: >-
     Methods that have been previously reviewed and approved by a recognized
     authority should be included in the Overview section above. All other methods,
     including those well established in the published literature, should be
@@ -94,15 +93,17 @@ event:
     2544) [11] or IL-8 induction in THP-1 cells [12] have also been developed to
     identify allergens. Other studies have described chemokines (e.g. CCL2, CCL4)
     and receptor (e.g. CCR7) (see [13]).
-level_screening:
-  outcome: LEVEL_FITS
-  method: >-
-    event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no Anthropic credentials were available.
-  screened_on: "2026-10-31"
-  note: >-
-    No finding: the description carries words for the Cellular level. It
-    describes changes within keratinocytes: inflammasome activation, IL-18
-    release and induction of Nrf2-dependent cytoprotective genes.
+  lobo_screening:
+    outcome: LEVEL_FITS
+    screened_on: "2026-10-31"
+    method: AUTOMATED_SCREEN
+    note: >-
+      No finding: the description carries words for the Cellular level. It describes
+      changes within keratinocytes: inflammasome activation, IL-18 release and induction
+      of Nrf2-dependent cytoprotective genes. Screened with:
+      event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against
+      the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no
+      Anthropic credentials were available.
 aggregation:
   aggregation_relation: constitutes
   source_nodes:
@@ -112,8 +113,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Hapten-driven keratinocyte electrophile sensing
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0032980
@@ -166,8 +166,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Keratinocyte inflammasome danger signalling
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0032980

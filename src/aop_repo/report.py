@@ -43,13 +43,13 @@ def key_events() -> dict:
     for p in paths:
         data = load(p) or {}
         status[data.get("status", "UNSET")] += 1
-        screening[(data.get("level_screening") or {}).get("outcome", "UNSET")] += 1
+        screening[((data.get("event") or {}).get("lobo_screening") or {}).get("outcome", "UNSET")] += 1
         aggregated += 1 if data.get("aggregation") else 0
     return {
         "key_events_dir": str(KEY_EVENTS_DIR.relative_to(REPO_ROOT)),
         "key_events": len(paths),
         "key_events_by_status": dict(sorted(status.items())),
-        "key_events_by_level_screening": dict(sorted(screening.items())),
+        "key_events_by_lobo_screening": dict(sorted(screening.items())),
         "key_events_with_aggregation": aggregated,
     }
 

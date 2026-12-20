@@ -8,11 +8,10 @@ event:
   id: 756
   title: "Hippocampal gene expression, Altered "
   short_name: "Hippocampal gene expression, Altered "
-  biological_organization_id:
-    term: Tissue
-  organ_term_id:
-    source: UBERON
-    term: brain
+  level_of_biological_organization: Tissue
+  organ_term:
+    id: UBERON:0000955
+    label: brain
   event_components:
   - id: 20
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: hippocampal formation
     biological_action_id:
       term: abnormal
-  definition: >-
+  description: >-
     Thyroid hormones control genes in the developing brain by classical ligand (T3)
     activation of thyroid receptors which leads to DNA binding and subsequent
     transcription and translation (for a review of TH rols in brain development see,
@@ -72,7 +71,7 @@ event:
     receptors. Efficient energy utilization is essential during this period of
     increased synaptic activity, events mirrored by an upregulation of enzymes
     involved in glucose and oxidative metabolism.
-  measured_or_detected: >-
+  measurement_method: >-
     Measurement of genomic profiles in developing brain use methods that are well
     established and accepted in the published literature. Microarray studies with
     expression profile analyses have been conducted in cortex and hippocampus of
@@ -84,5 +83,5 @@ event:
     RNA-Seq technology was applied to T3-treated primary mouse cortical cells and
     gene targets enriched in astrocytes and neurons to identify TH-responsive genes
     (Gil-Ibanez et al, 2015).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

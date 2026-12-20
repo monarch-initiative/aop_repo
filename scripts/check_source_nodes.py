@@ -48,7 +48,7 @@ _spec = importlib.util.spec_from_file_location("source_models", HERE / "source_m
 source_models = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(source_models)
 
-COMPARED = ("source_level", "biological_organization_id", "processes", "objects",
+COMPARED = ("source_level", "level_of_biological_organization", "processes", "objects",
             "biological_action_id", "source_confidence")
 
 

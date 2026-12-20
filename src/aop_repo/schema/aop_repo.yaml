@@ -188,8 +188,12 @@ classes:
         required: true
       event:
         description: >-
-          The Event, as an EMOD Event.
-        range: Event
+          The Event, in the shape of an EMOD Event. It is held as a
+          CandidateEvent, which requires nothing, so that an Event below
+          linkml-aop's minimal level can be kept. scripts/check_key_event_levels.py
+          holds every Event to the minimal level (MinEvent) unless its validation
+          marker says BELOW_MINIMAL.
+        range: CandidateEvent
         inlined: true
         required: true
       aop_wiki_snapshot:
@@ -201,12 +205,6 @@ classes:
       source_uri:
         description: The Event's page on AOP-Wiki.
         range: uri
-      level_screening:
-        description: >-
-          The outcome of screening the Event's level of biological organization
-          against its own description, with the screen-aop-key-event skill.
-        range: KeyEventScreening
-        inlined: true
       aggregation:
         description: >-
           The nodes of an external knowledge base this Event is aggregated from,
@@ -529,22 +527,6 @@ classes:
         range: uri
       notes:
 
-  KeyEventScreening:
-    description: >-
-      Whether a Key Event's assigned level of biological organization has been
-      checked against its own description, and what was found.
-    attributes:
-      outcome:
-        range: ScreeningOutcomeEnum
-        required: true
-      screened_on:
-        description: The date the screen was run.
-        range: date
-      method:
-        description: Which pass produced the outcome, and against which snapshot.
-      note:
-
-
   CausalAgent:
     description: >-
       What subjects were exposed to or treated with in an Observation: a drug
@@ -722,10 +704,9 @@ classes:
           The level of biological organization as the source records it, verbatim
           (for dismech, the biological_scale value such as CELLULAR). Kept as a
           string because the source's vocabulary is not EMOD's.
-      biological_organization_id:
+      level_of_biological_organization:
         description: The source_level mapped onto EMOD's levels.
-        range: LevelOfBiologicalOrganization
-        inlined: true
+        range: BiologicalOrganizationEnum
       processes:
         description: Biological process terms the source binds to the node.
         range: BiologicalProcess
@@ -1391,18 +1372,6 @@ enums:
           measuring the Event measures any of the nodes, or the reverse. The
           rationale must say, for each node, which part of it falls within the
           Event and which part falls outside.
-
-  ScreeningOutcomeEnum:
-    description: The outcome of screening a Key Event's level of biological organization.
-    permissible_values:
-      NOT_SCREENED:
-        description: No screen has been run. The level is as AOP-Wiki assigns it.
-      LEVEL_FITS:
-        description: The Event's description fits its assigned level.
-      LEVEL_DISPUTED:
-        description: The description reads as another level, or spans levels.
-      LEVEL_UNCONFIRMED:
-        description: The Event has no description, or the screen could not tell.
 
   ModelMatchEnum:
     description: How a dismech model relates to an AOP Repo assay.

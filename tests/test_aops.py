@@ -27,7 +27,7 @@ def corpus(tmp_path: Path, roles: list[tuple[int, str]]) -> list[str]:
             f"KE-{number}.yaml",
             {
                 "id": f"aop.events:{number}",
-                "event": {"id": number, "biological_organization_id": {"term": level}},
+                "event": {"id": number, "level_of_biological_organization": level},
             },
         )
     aops = tmp_path / "aops"
@@ -78,7 +78,7 @@ def test_two_adverse_outcomes_at_one_level_fail(tmp_path):
 
 def test_a_key_event_with_no_record_fails(tmp_path):
     [problem] = corpus(tmp_path, [(1, "MolecularInitiatingEvent"), (99, "AdverseOutcome")])
-    assert "Key Event 99 has no record" in problem
+    assert "Key Event 99 has no Event record" in problem
 
 
 def test_a_key_event_named_twice_fails(tmp_path):

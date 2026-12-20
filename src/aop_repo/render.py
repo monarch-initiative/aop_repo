@@ -805,9 +805,14 @@ def response_relationships(items: list) -> Markup:
 
 
 def record_body(data: dict, hidden: list[str]) -> dict:
-    """The parts of a record page: overview rows, then sections."""
+    """The parts of a record page: overview rows, then sections.
+
+    A hidden name with a dot (event.lobo_screening) hides one field of a section.
+    """
     overview, sections = [], []
     for k, v in data.items():
+        if isinstance(v, dict):
+            v = {f: x for f, x in v.items() if f"{k}.{f}" not in hidden}
         if k in HEADER_KEYS or k in hidden or v in (None, "", [], {}):
             continue
         if is_scalar(v) or is_term(v):
@@ -1026,9 +1031,9 @@ def list_cells(records: list[dict]) -> None:
             sources = (data.get("aggregation") or {}).get("source_nodes") or []
             cells["aop_wiki_id"] = str(event.get("id", ""))
             cells["provenance"] = str(data.get("provenance") or "")
-            cells["level"] = cell((event.get("biological_organization_id") or {}).get("term"))
+            cells["level"] = cell(event.get("level_of_biological_organization"))
             cells["aops"] = ", ".join(in_aops.get(r["stem"], []))
-            cells["level_screening"] = cell((data.get("level_screening") or {}).get("outcome"))
+            cells["lobo_screening"] = cell((event.get("lobo_screening") or {}).get("outcome"))
             cells["dismech_nodes"] = str(len(sources))
             cells["dismech_models"] = str(len({
                 model["model_ref"] for source in sources

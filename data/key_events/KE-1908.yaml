@@ -9,14 +9,13 @@ event:
   id: 1908
   title: "Cilia Beat Frequency, Decreased"
   short_name: "Cilia Beat Frequency, Decreased"
-  biological_organization_id:
-    term: Cellular
-  cell_term_id:
-    source: CL
-    term: multi-ciliated epithelial cell
-  organ_term_id:
-    source: UBERON
-    term: lung epithelium
+  level_of_biological_organization: Cellular
+  cell_term:
+    id: CL:0005012
+    label: multi-ciliated epithelial cell
+  organ_term:
+    id: UBERON:0000115
+    label: lung epithelium
   event_components:
   - id: 5
     biological_process_id:
@@ -29,7 +28,7 @@ event:
       term: motile cilium
     biological_action_id:
       term: occurrence
-  definition: >-
+  description: >-
     Cohesive beating of cilia lining the upper and lower respiratory tract is critical
     for efficient MCC. CBF is influenced by several factors including changes in the
     physical and chemical properties of the ASL (especially the periciliary fluid),
@@ -76,7 +75,7 @@ event:
     ciliostasis at high concentrations (> 1 mM), after 5 min of treatment, and cellular
     necrosis after 3 hr. However, at lower concentrations (from 0.5‒1 mM), acrolein
     transiently reduced the CBF to 4 Hz (Romet et al., 1990).
-  measured_or_detected: >-
+  measurement_method: >-
     There is no standardized method for measuring CBF. Digital high-speed video imaging
     with a manual count of CBF in slow motion video play is the most commonly used
     method for CBF measurement (Kim et al., 2011; Peabody et al., 2018). Photometry and
@@ -95,8 +94,8 @@ event:
     detects micromotion simultaneously (Jing et al., 2017). D-OCT has been used to
     quantitatively measure CBF in ex vivo rabbit tracheal cultures (Lemieux et al.,
     2015).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 aggregation:
   aggregation_relation: constitutes
   source_nodes:
@@ -106,8 +105,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Primary_Ciliary_Dyskinesia.html
     node_name: Ciliary Dysfunction
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0003341
@@ -133,8 +131,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Primary_Ciliary_Dyskinesia.html
     node_name: Ciliary Disorientation
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0003341

@@ -8,8 +8,7 @@ event:
   id: 896
   title: Parkinsonian motor deficits
   short_name: Parkinsonian motor deficits
-  biological_organization_id:
-    term: Individual
+  level_of_biological_organization: Individual
   event_components:
   - id: 4
     biological_object_id:
@@ -18,7 +17,7 @@ event:
       term: Parkinsonian disorders
     biological_action_id:
       term: occurrence
-  definition: >-
+  description: >-
     A large number of neurological disorders are characterized by a clinical syndrome
     with motor symptoms of bradykinesia, tremor, rigidity and postural instability. As
     these clinical features are common to multiple disorders, the clinical syndrome is
@@ -139,7 +138,7 @@ event:
     an alternative way for symptomatic treatment of parkinsonian conditions, deep brain
     stimulation of either the STN or the GPi was shown to relieve from parkinsonian
     motor features (Mazzone 2003, Odekerken 2013).
-  measured_or_detected: >-
+  measurement_method: >-
     For the analysis of striatal dopamine content and its correlation with motor
     control, both biochemical analysis methods on the cellular and tissue level as well
     as behavioral tests are required. Available test models are mice and rats on the one
@@ -261,8 +260,8 @@ event:
     motor symptoms (e.g. 13 of the 42 UPDRS parameters). Of these, not all are equally
     dependent on nigrostriatal dopamine. Examination needs to be done by a trained
     neurologist.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 term_findings:
 - >-
   The event component has no biological process, and its object is a MeSH

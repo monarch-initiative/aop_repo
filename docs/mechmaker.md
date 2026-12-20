@@ -363,18 +363,18 @@ means this image.
 **Schema.** `aop_repo.yaml` imports the EMOD schema from linkml-aop, which is a
 dependency pinned to a commit in `pyproject.toml`. `just install` copies the schema out
 of the installed package to where the import finds it. It was first a sibling checkout,
-then for a few hours a vendored copy; neither is used now. The pin is a commit on
-linkml-aop `main` after PR #13. `id` is optional on the term lookup classes (PR #10)
+then for a few hours a vendored copy; neither is used now. The pin is a linkml-aop release tag
+(`v0.6.0`). `id` is optional on the term lookup classes (PR #10)
 and required on `EventComponent`; AOP Repo assigns event component ids itself, in
 records under `data/event_components/`
 ([issue #5](https://github.com/monarch-initiative/aop_repo/issues/5)). It adds
-`KeyEventRecord`, `KeyEventScreening`, `ObservationRecord`, `CausalAgent`, `Term` and
+`KeyEventRecord`, `ObservationRecord`, `CausalAgent`, `Term` and
 `EvidenceItem`. `Term` and `EvidenceItem` have the same shape as mechmaker's, so
 adopting mechmaker later replaces them without changing records.
 
 **Key Events** (`data/key_events/`), read from the 2026-10-03 AOP-Wiki XML export with
 `aop_wiki_cli`. Each file carries the Event's structured properties plus its description
-(`definition`) and how it is measured (`measured_or_detected`), with the HTML removed;
+(`description`) and how it is measured (`measurement_method`), with the HTML removed;
 tables in the source become running text. AOP-Wiki's "All rights reserved" licence is
 scoped to an AOP's own document record, not to Key Events or Key Event Relationships.
 `KE-1908.yaml` and `KE-1909.yaml` are the two earlier `KeyEventAggregation` examples,

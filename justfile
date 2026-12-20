@@ -62,6 +62,7 @@ validate-all:
 # should be validated beyond the schema is issue #4.
 validate-key-events:
     uv run linkml-validate -s {{schema}} -C KeyEventRecord data/key_events/*.yaml
+    uv run python scripts/check_key_event_levels.py
 
 # Closed-schema validation of every event component record.
 validate-event-components:

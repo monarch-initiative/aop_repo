@@ -16,7 +16,7 @@ def test_report_counts_key_events_apart_from_observations():
     assert stats["key_events"] == len(KEY_EVENTS)
     assert stats["records"] == len(iter_records())
     assert sum(stats["key_events_by_status"].values()) == len(KEY_EVENTS)
-    assert sum(stats["key_events_by_level_screening"].values()) == len(KEY_EVENTS)
+    assert sum(stats["key_events_by_lobo_screening"].values()) == len(KEY_EVENTS)
 
 
 def test_browser_has_a_page_for_every_key_event():
@@ -56,10 +56,10 @@ def test_observations_and_key_events_link_to_each_other():
     assert linked, "no Observation names a Key Event that has a record"
 
 
-def test_a_key_event_page_does_not_show_its_level_screening():
+def test_a_key_event_page_does_not_show_its_lobo_screening():
     """The screening is working notes on the record; conf/site.yaml hides it."""
     pages = render.build()
-    screened = [p for p in KEY_EVENTS if load(p).get("level_screening")]
+    screened = [p for p in KEY_EVENTS if (load(p).get("event") or {}).get("lobo_screening")]
     assert screened
     for path in screened:
-        assert 'id="level_screening"' not in pages[PAGES_DIR / "key-events" / f"{path.stem}.html"]
+        assert "Lobo screening" not in pages[PAGES_DIR / "key-events" / f"{path.stem}.html"]

@@ -8,11 +8,10 @@ event:
   id: 280
   title: "Thyroxine (T4) in neuronal tissue, Decreased "
   short_name: "T4 in neuronal tissue, Decreased"
-  biological_organization_id:
-    term: Organ
-  organ_term_id:
-    source: UBERON
-    term: brain
+  level_of_biological_organization: Organ
+  organ_term:
+    id: UBERON:0000955
+    label: brain
   event_components:
   - id: 19
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: thyroxine
     biological_action_id:
       term: decreased
-  definition: >-
+  description: >-
     Thyroid hormones (TH) are present in brain tissue of most vertebrate species,
     and thyroxine (T4) is converted to triiodothyronine (T3) locally in this tissue.
     The amount of THs in brain is known to vary during development and to differ
@@ -87,7 +86,7 @@ event:
     spatial and temporal patterns of transporter expression and deiodinase activity
     provide exquisite control of brain T3 available for nuclear receptor activation
     and regulated gene expression.
-  measured_or_detected: >-
+  measurement_method: >-
     Radioimmunoassays (RIAs) are commonly used to detect TH in the brain (e.g.,
     Obregon et al., 1982; Calvo et al., 1990; Morse et al., 1996; Bansal et al.,
     2005; Gilbert et al., 2013). The method (and minor variants) is well established
@@ -109,5 +108,5 @@ event:
     3,3′-diiodothyronine (3,3′-T2), and 3,5-diiodothyronine (3,5-T2) in serum and a
     variety of tissues including brain. These analytical methods require expensive
     equipment and technical expertise and as such are not routinely used.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
