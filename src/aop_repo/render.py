@@ -185,6 +185,21 @@ def badge(value: str, kind: str = "") -> Markup:
     return Markup('<span class="{}" title="{}">{}</span>').format(cls, tip, text)
 
 
+# The two validation levels a Key Event shows a badge for. An Event at the
+# minimal level shows none.
+VALIDATION_BADGES = {"EMOD": "validated by EMOD schema", "BELOW_MINIMAL": "below minimal"}
+
+
+def validation_badge(level: str) -> Markup:
+    """The badge for a Key Event's validation level (event.validation.level_reached), or nothing."""
+    text = VALIDATION_BADGES.get(str(level))
+    if not text:
+        return Markup("")
+    tip = schema_info()[1].get(str(level)) or text
+    cls = f"badge validation v-{str(level).lower()}"
+    return Markup('<span class="{}" title="{}">{}</span>').format(cls, tip, text)
+
+
 def scalar(v, key: str = "") -> Markup:
     if v is None:
         return Markup("")
@@ -1033,6 +1048,7 @@ def list_cells(records: list[dict]) -> None:
             cells["provenance"] = str(data.get("provenance") or "")
             cells["level"] = cell(event.get("level_of_biological_organization"))
             cells["aops"] = ", ".join(in_aops.get(r["stem"], []))
+            cells["validation"] = str((event.get("validation") or {}).get("level_reached") or "")
             cells["lobo_screening"] = cell((event.get("lobo_screening") or {}).get("outcome"))
             cells["dismech_nodes"] = str(len(sources))
             cells["dismech_models"] = str(len({
@@ -1451,6 +1467,7 @@ def build() -> dict[Path, str]:
         keep_trailing_newline=True,
     )
     env.filters.update(curie_url=curie_url, cell=cell, label=label, scalar=scalar, badge=badge, term=term,
+                       validation_badge=validation_badge,
                        column_label=column_label)
     env.globals.update(column_value=column_value)
     records = []

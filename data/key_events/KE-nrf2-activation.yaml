@@ -24,6 +24,12 @@ event:
     NRF2 protein by GFP-reporter time-lapse imaging in HepG2.
   lobo_screening:
     outcome: NOT_SCREENED
+  validation:
+    level_reached: MINIMAL
+    unmet_requirements:
+    - "at least one linked Assay"
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1
 notes: >-
   Minted locally so the NRF2 -> SRXN1 relationship can be modelled as a
   quantitative KER before the upstream KE is reconciled with AOP-Wiki.

@@ -1,0 +1,27 @@
+history_version: 1
+target:
+  kind: record
+  slug: key-event-validation-markers
+  path: data/key_events
+session:
+  id: 2026-12-20T233958Z-claude-code-f9e978
+  timestamp: '2026-12-20T23:39:58Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+links:
+  prs:
+  - https://github.com/monarch-initiative/aop_repo/pull/78
+events:
+- type: EDIT
+  outcome: changed
+  summary: Write the validation marker on every Key Event and show it as a badge
+  details: 'scripts/check_key_event_levels.py now works out the level each Key Event reaches in linkml-aop
+    v0.6.1 (EMOD, MINIMAL or BELOW_MINIMAL), writes it as event.validation with just mark-key-event-levels,
+    and as a check fails when a marker is missing or no longer true. Markers written on all 22 records:
+    5 EMOD, 15 MINIMAL, 2 BELOW_MINIMAL (Key Events 295 and 319). The site shows a badge on a Key Event
+    page and in the Key Event list for EMOD (validated by EMOD schema) and BELOW_MINIMAL (below minimal);
+    MINIMAL shows none. just qc passes, 16 gates. Left undone: the level is worked out here and not in
+    linkml-aop; compliance.py is not reconciled with linkml-aop''s quality score.'

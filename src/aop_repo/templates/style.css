@@ -49,9 +49,9 @@ h4 { font-size: .95rem; margin: .8rem 0 .3rem; color: var(--muted); }
 .chip { display: inline-block; padding: .05rem .55rem; margin: .1rem 0; border-radius: 999px; background: var(--tint, var(--plain-bg)); font-size: .9rem; }
 .badge { display: inline-block; padding: .05rem .5rem; border-radius: 4px; font-size: .78rem; font-weight: 600;
   letter-spacing: .02em; background: var(--plain-bg); color: var(--fg); white-space: nowrap; }
-header .badge { background: rgba(255, 255, 255, .85); color: #1d1d1f; }
-.v-support, .v-reviewed, .v-resolved { background: var(--good-bg); color: var(--good); }
-.v-partial, .v-proposed, .v-open, .v-under_discussion, .v-knowledge_gap { background: var(--warn-bg); color: var(--warn); }
+header .badge, header .badge.validation { background: rgba(255, 255, 255, .85); color: #1d1d1f; }
+.v-support, .v-reviewed, .v-resolved, .v-emod { background: var(--good-bg); color: var(--good); }
+.v-partial, .v-proposed, .v-open, .v-under_discussion, .v-knowledge_gap, .v-below_minimal { background: var(--warn-bg); color: var(--warn); }
 .v-refute, .v-wrong_statement, .v-deprecated { background: var(--bad-bg); color: var(--bad); }
 .badge.source { font-weight: 500; }
 .toc { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 .5rem; }
