@@ -37,6 +37,7 @@
 {%- if loop.first %}<a href="{{ root }}{{ view.folder }}/{{ r.stem }}.html">{{ column_value(r, col) or r.stem }}</a>
 {%- elif col == "status" and r.data.get(col) %}{{ r.data.get(col) | badge("status") }}
 {%- elif col == "provenance" and column_value(r, col) %}{{ column_value(r, col) | badge("provenance") }}
+{%- elif col == "validation" %}{{ column_value(r, col) | validation_badge }}
 {%- else %}{{ column_value(r, col) }}{% endif %}</td>{% endfor %}</tr>
 {%- endfor %}
 </tbody>

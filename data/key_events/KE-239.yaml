@@ -42,3 +42,9 @@ event:
     Biosciences 2024).
   lobo_screening:
     outcome: NOT_SCREENED
+  validation:
+    level_reached: MINIMAL
+    unmet_requirements:
+    - "at least one linked Assay"
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1

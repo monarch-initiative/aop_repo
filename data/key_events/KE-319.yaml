@@ -25,6 +25,6 @@ event:
   validation:
     level_reached: BELOW_MINIMAL
     unmet_requirements:
-    - a method of measurement, as measurement_method text or a linked Assay
+    - "a method of measurement: measurement_method text or a linked Assay"
     checked_on: '2026-12-20'
     schema_version: v0.6.1

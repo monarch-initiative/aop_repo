@@ -104,6 +104,10 @@ event:
       event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against
       the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no
       Anthropic credentials were available.
+  validation:
+    level_reached: EMOD
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1
 aggregation:
   aggregation_relation: constitutes
   source_nodes:

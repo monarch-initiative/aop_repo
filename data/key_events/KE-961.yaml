@@ -345,3 +345,9 @@ event:
     chemicals for UGT1A1 and SULT2A1 (Rotroff et al 2010, Sinz et al 2006).
   lobo_screening:
     outcome: NOT_SCREENED
+  validation:
+    level_reached: MINIMAL
+    unmet_requirements:
+    - "at least one linked Assay"
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1

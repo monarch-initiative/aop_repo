@@ -190,9 +190,10 @@ classes:
         description: >-
           The Event, in the shape of an EMOD Event. It is held as a
           CandidateEvent, which requires nothing, so that an Event below
-          linkml-aop's minimal level can be kept. scripts/check_key_event_levels.py
-          holds every Event to the minimal level (MinEvent) unless its validation
-          marker says BELOW_MINIMAL.
+          linkml-aop's minimal level can be kept. Its validation marker
+          (event.validation) says which level it reaches: EMOD, MINIMAL or
+          BELOW_MINIMAL. scripts/check_key_event_levels.py writes the marker and
+          checks that it is still true.
         range: CandidateEvent
         inlined: true
         required: true

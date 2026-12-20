@@ -64,6 +64,11 @@ validate-key-events:
     uv run linkml-validate -s {{schema}} -C KeyEventRecord data/key_events/*.yaml
     uv run python scripts/check_key_event_levels.py
 
+# Write each Key Event's validation marker: the level it reaches in linkml-aop
+# (EMOD, MINIMAL or BELOW_MINIMAL) and what the next level up still needs.
+mark-key-event-levels:
+    uv run python scripts/check_key_event_levels.py --write
+
 # Closed-schema validation of every event component record.
 validate-event-components:
     uv run linkml-validate -s {{schema}} -C EventComponentRecord data/event_components/*.yaml

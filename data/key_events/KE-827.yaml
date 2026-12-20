@@ -61,6 +61,10 @@ event:
       event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against
       the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no
       Anthropic credentials were available.
+  validation:
+    level_reached: EMOD
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1
 notes: >-
   No aggregation. This is the adverse outcome: being sensitised, reached at
   the end of induction. dismech's Contact_Dermatitis pathograph has no node
