@@ -14,28 +14,26 @@ KEY_EVENT_DIRECTORY (default data/key_events):
 - the AOP has at most one Adverse Outcome at each level of biological
   organization.
 
+The first check is AOP Repo's own. The others are linkml-aop's AOP rules
+(linkml_aop.checks.aop_rules), applied to the EMOD Aop inside each record.
+
 Exits 1 and lists every problem if any check fails.
 """
 
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 import yaml
+from linkml_aop.checks.aop_rules import check_aop, event_levels
 
 RECORD_ID = re.compile(r"^aop:(\d+)$")
-MIE = "MolecularInitiatingEvent"
-AO = "AdverseOutcome"
 
 
 def levels(directory: Path) -> dict[int, str | None]:
     """Each Key Event record's AOP-Wiki id (event.id), and its level of biological organization."""
-    found: dict[int, str | None] = {}
-    for path in sorted(directory.glob("*.yaml")):
-        event = (yaml.safe_load(path.read_text()) or {}).get("event") or {}
-        found[event.get("id")] = (event.get("biological_organization_id") or {}).get("term")
-    return found
+    records = (yaml.safe_load(path.read_text()) or {} for path in sorted(directory.glob("*.yaml")))
+    return event_levels(record.get("event") or {} for record in records)
 
 
 def check(directory: Path, key_events: Path) -> list[str]:
@@ -55,36 +53,11 @@ def check(directory: Path, key_events: Path) -> list[str]:
                 f"{name}: aop.id is {aop_id!r} but the record id {record['id']} gives {int(match.group(1))}"
             )
 
-        members = (record.get("aop") or {}).get("events") or []
-        if not members:
+        if not (record.get("aop") or {}).get("events"):
             problems.append(f"{name}: aop.events names no Key Event")
-        for event, count in Counter(m.get("event_id") for m in members).items():
-            if count > 1:
-                problems.append(f"{name}: Key Event {event} is named {count} times")
-        for m in members:
-            if m.get("event_id") not in level_of:
-                problems.append(f"{name}: Key Event {m.get('event_id')} has no record under {key_events}")
 
-        mies = [m.get("event_id") for m in members if m.get("type") == MIE]
-        if len(mies) != 1:
-            problems.append(f"{name}: an AOP has one Molecular Initiating Event, found {len(mies)}: {mies}")
-        for event in mies:
-            level = level_of.get(event)
-            if event in level_of and level != "Molecular":
-                problems.append(
-                    f"{name}: the Molecular Initiating Event {event} is at level {level!r}, not Molecular"
-                )
-
-        aos_by_level: dict[str | None, list[int]] = {}
-        for m in members:
-            if m.get("type") == AO and m.get("event_id") in level_of:
-                aos_by_level.setdefault(level_of[m["event_id"]], []).append(m["event_id"])
-        for level, events in aos_by_level.items():
-            if len(events) > 1:
-                problems.append(
-                    f"{name}: at most one Adverse Outcome per level, "
-                    f"found {len(events)} at {level!r}: {events}"
-                )
+        # The rules themselves are linkml-aop's, applied to the EMOD Aop in the record.
+        problems += [f"{name}: {problem}" for problem in check_aop(record.get("aop") or {}, level_of)]
 
     return problems
 

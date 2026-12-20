@@ -10,8 +10,8 @@ output; redirect it to data/key_events/KE-<id>.yaml:
 - id, status DRAFT, the snapshot date and the Event's AOP-Wiki page;
 - the Event's title, short name, level of biological organization, cell and
   organ terms, and event components, as AOP-Wiki records them;
-- its description as definition, and how it is measured as
-  measured_or_detected, with the HTML removed. Each block element becomes a
+- its description and how it is measured (measurement_method), with the HTML
+  removed. Each block element becomes a
   paragraph and each table row a paragraph of its cells joined by "; ".
   Citation markers such as [1] are kept as text; HTML comments are dropped.
   Every word of the field's text is kept, and none is read twice.
@@ -21,8 +21,17 @@ An event component takes the id of the record under EVENT_COMPONENT_DIRECTORY
 component with no such record is printed without an id, and named on stderr,
 so the record fails validation until one is added.
 
-What a curator adds is not printed: the header comment, level_screening,
-term_findings, aggregation and notes.
+A cell or organ term is written as EMOD writes it, an id and a label; the cache
+has to be one that aop_wiki_cli wrote after it began keeping ontology
+identifiers (source_id), or the term has no id and the record fails validation.
+
+What a curator adds is not printed: the header comment, the Event's
+lobo_screening, term_findings, aggregation and notes.
+
+aop_wiki_cli has its own conversion of a Key Event to an EMOD record
+(convert-prod-key-event-to-emod-yml). This script is kept for what that one does
+not do: the AOP Repo record around the Event, and event components with AOP Repo
+ids.
 """
 
 import json
@@ -148,13 +157,15 @@ def record(event: dict, snapshot: str, ids: dict[str, int]) -> tuple[list[str], 
         f"  id: {ke}",
         f"  title: {json.dumps(event['title'], ensure_ascii=False)}",
         f"  short_name: {json.dumps(event['short_name'], ensure_ascii=False)}",
-        "  biological_organization_id:",
-        f"    term: {event['level_of_biological_organization']}",
+        f"  level_of_biological_organization: {event['level_of_biological_organization']}",
     ]
-    for field, key in (("cell_term_id", "cell_term"), ("organ_term_id", "organ_term")):
-        term = lookup(event.get(key) or {})
+    for field in ("cell_term", "organ_term"):
+        term = lookup(event.get(field) or {})
         if term.get("term"):
-            lines += [f"  {field}:"] + [f"    {f}: {v}" for f, v in term.items()]
+            lines.append(f"  {field}:")
+            if term.get("source_id"):
+                lines.append(f"    id: {term['source_id']}")
+            lines.append(f"    label: {term['term']}")
 
     missing = []
     components = [component(ec) for ec in event.get("ecs") or []]
@@ -170,8 +181,8 @@ def record(event: dict, snapshot: str, ids: dict[str, int]) -> tuple[list[str], 
         ]
         lines += ["  - " + entry[0]] + ["    " + line for line in entry[1:]]
 
-    for key, source in (("definition", "description"), ("measured_or_detected", "measurement_method")):
-        texts = paragraphs(event.get(source))
+    for key in ("description", "measurement_method"):
+        texts = paragraphs(event.get(key))
         if texts:
             lines += folded(key, texts)
     return lines, missing

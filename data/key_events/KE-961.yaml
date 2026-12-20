@@ -8,11 +8,10 @@ event:
   id: 961
   title: "Increased, Clearance of thyroxine from serum"
   short_name: "Increased, Clearance of thyroxine from serum"
-  biological_organization_id:
-    term: Tissue
-  organ_term_id:
-    source: UBERON
-    term: liver
+  level_of_biological_organization: Tissue
+  organ_term:
+    id: UBERON:0002107
+    label: liver
   event_components:
   - id: 17
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: thyroxine
     biological_action_id:
       term: increased
-  definition: >-
+  description: >-
     Thyroxin (T4) and T3 are metabolized and cleared from tissues in a number of
     ways: inner ring or outer ring deiodination via specific enzymes, conjugation
     (glucuronidation or sulfation), oxidative deamination and ether-linked cleavage
@@ -238,7 +237,7 @@ event:
     kinetic studies showed that hydroxylation can occur at low concentrations and
     that CYPT2B6 has high affinity for BDE-47. CYP2C19 and CYP3A4 were also
     suggested to play minor roles in the formation of OH-PBDEs.
-  measured_or_detected: >-
+  measurement_method: >-
     Methods that have been previously reviewed and approved by a recognized
     authority should be included in the Overview section above. All other methods,
     including those well established in the published literature, should be
@@ -344,5 +343,5 @@ event:
     to develop higher-throughput methods. The EPA ToxCast Phase I efforts used
     quantitative nuclease protection assays (qNPA) to screen several hundred
     chemicals for UGT1A1 and SULT2A1 (Rotroff et al 2010, Sinz et al 2006).
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

@@ -11,7 +11,7 @@ $DISMECH_ROOT, else ~/Developer/dismech):
 - source_node_ref in dismech's cross-entry grammar, ENTRY:pathophysiology#NODE;
 - source_entry, source_entry_uri, node_name;
 - source_level, the node's biological_scale verbatim, and
-  biological_organization_id, that scale mapped onto EMOD's levels;
+  level_of_biological_organization, that scale mapped onto EMOD's levels;
 - processes, from biological_processes and molecular_functions;
 - objects, from cell_types, locations, cellular_components and chemical_entities;
 - biological_action_id, when every process modifier maps onto the same EMOD action;
@@ -105,9 +105,9 @@ def source_node(entry: str, node: dict) -> tuple[dict, list[str]]:
     if scale:
         item["source_level"] = scale
         if scale in LEVEL_FOR_SCALE:
-            item["biological_organization_id"] = {"term": LEVEL_FOR_SCALE[scale]}
+            item["level_of_biological_organization"] = LEVEL_FOR_SCALE[scale]
         else:
-            comments.append(f"no biological_organization_id: dismech scale {scale!r} has no EMOD level")
+            comments.append(f"no level_of_biological_organization: dismech scale {scale!r} has no EMOD level")
     else:
         comments.append("dismech records no biological_scale for this node")
     for key, fields in (("processes", PROCESS_FIELDS), ("objects", OBJECT_FIELDS)):

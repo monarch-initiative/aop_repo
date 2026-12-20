@@ -8,11 +8,10 @@ event:
   id: 319
   title: "Loss, Cochlear function"
   short_name: "Loss, Cochlear function"
-  biological_organization_id:
-    term: Organ
-  organ_term_id:
-    source: UBERON
-    term: ear
+  level_of_biological_organization: Organ
+  organ_term:
+    id: UBERON:0001690
+    label: ear
   event_components:
   - id: 23
     biological_process_id:
@@ -21,5 +20,11 @@ event:
       term: cochlear degeneration
     biological_action_id:
       term: increased
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
+  validation:
+    level_reached: BELOW_MINIMAL
+    unmet_requirements:
+    - a method of measurement, as measurement_method text or a linked Assay
+    checked_on: '2026-12-20'
+    schema_version: v0.6.1

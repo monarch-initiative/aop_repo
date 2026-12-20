@@ -45,7 +45,7 @@ index_columns:
 # links lead to. A kind left out here uses index_columns. A column names a
 # field of the record, reaching into a nested one with dots (event.short_name),
 # or one of the values render.py derives: aop_wiki_id, key_events,
-# ke_relationships, dismech_nodes, dismech_models, level, level_screening and,
+# ke_relationships, dismech_nodes, dismech_models, level, lobo_screening and,
 # for a Key Event, aops (the AOPs it appears in, with its role in each) and,
 # for a KER, relationship_id and aops, and for a Method, test_guidelines, and
 # for a Citation, cited_by (how many records point to it).
@@ -92,10 +92,12 @@ kind_columns:
     - cited_by
 
 # Record sections left off the browser's record pages. They stay in the data.
+# A name with a dot (event.lobo_screening) leaves off one field of a section.
 hidden_sections:
   - curation_history
   - mapping_extraction
-  - level_screening
+  - event.lobo_screening
+  - event.validation
 
 # Footer text on every browser page; empty for none.
 footer: ""

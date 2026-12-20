@@ -8,11 +8,10 @@ event:
   id: 281
   title: " Thyroxine (T4) in serum, Decreased"
   short_name: "T4 in serum, Decreased"
-  biological_organization_id:
-    term: Tissue
-  organ_term_id:
-    source: UBERON
-    term: serum
+  level_of_biological_organization: Tissue
+  organ_term:
+    id: UBERON:0001977
+    label: serum
   event_components:
   - id: 18
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: thyroxine
     biological_action_id:
       term: decreased
-  definition: >-
+  description: >-
     All iodothyronines are derived from the modification of tyrosine molecules
     (Taurog, 2000). There are two biologically active thyroid hormones (THs) in
     serum, triiodothyronine (T3) and T4, and a few less active iodothyronines,
@@ -83,7 +82,7 @@ event:
     exposure medium (Nelson et al., 2016). Crane et al. (2006) showed decreased T4
     levels in 28 day old fathead minnows continuously exposed to 32 or 100 µg/L
     methimazole.
-  measured_or_detected: >-
+  measurement_method: >-
     Serum T3 and T4 can be measured as free (unbound) or total (bound + unbound).
     Free hormone concentrations are clinically considered more direct indicators of
     T4 and T3 activities in the body, but in animal studies, total T3 and T4 are
@@ -115,5 +114,5 @@ event:
     associated costs of each method. Both RIA and ELISA measure THs by an indirect
     methodology, whereas analytical determination is the most direct measurement
     available. All these methods, particularly RIA, are repeatable and reproducible.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

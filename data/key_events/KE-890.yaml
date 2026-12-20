@@ -8,11 +8,10 @@ event:
   id: 890
   title: Degeneration of dopaminergic neurons of the nigrostriatal pathway
   short_name: Degeneration of dopaminergic neurons of the nigrostriatal pathway
-  biological_organization_id:
-    term: Organ
-  organ_term_id:
-    source: UBERON
-    term: corpus striatum
+  level_of_biological_organization: Organ
+  organ_term:
+    id: UBERON:0000369
+    label: corpus striatum
   event_components:
   - id: 3
     biological_process_id:
@@ -21,7 +20,7 @@ event:
       term: loss of dopaminergic neurons
     biological_action_id:
       term: increased
-  definition: >-
+  description: >-
     Degeneration of dopaminergic neurons (DA neurons) within the Substantia Nigra pars
     compacta (SNpc) i.e. the nigrostriatal pathway, paralleled by the formation of
     cytoplasmic fibrillar inclusions called Lewy bodies (LB), is regarded as a key event
@@ -103,7 +102,7 @@ event:
     Benshachar et al., 1991). As a consequence, these neurons are particularly sensitive
     to various stressors that can contribute to their vulnerability and preferential
     loss (Fujita et al., 2014).
-  measured_or_detected: >-
+  measurement_method: >-
     The presence of DA cells in the SNpc and DA terminals in the striatum can be
     visualized using different phenotypic histological markers. Changes can be captured
     by measurement of markers specific for dopaminergic neurons such as tyrosine
@@ -188,12 +187,12 @@ event:
     DAT, vescicular monoamine transporter type 2 VAT2) identified by single photon
     emission tomography (SPECT). They permit to visualize the loss of nigrostriatal DA
     neurons in patients(Shapira et al. 2013) .
-level_screening:
-  outcome: NOT_SCREENED
-  note: >-
-    AOP-Wiki assigns Organ. The Event is the loss of a cell population and has
-    no cell term, so the level is worth screening before in vitro Observations
-    on cultured neurons are read as direct evidence for it.
+  lobo_screening:
+    outcome: NOT_SCREENED
+    note: >-
+      AOP-Wiki assigns Organ. The Event is the loss of a cell population and has no cell
+      term, so the level is worth screening before in vitro Observations on cultured
+      neurons are read as direct evidence for it.
 term_findings:
 - >-
   No cell term is recorded, although the Event is about dopaminergic neurons

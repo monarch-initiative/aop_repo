@@ -9,22 +9,21 @@ status: DRAFT
 event:
   id: 990000001
   title: "Activation, NRF2"
-  biological_organization_id:
-    term: Molecular
+  level_of_biological_organization: Molecular
   event_components:
   - id: 24
     biological_object_id:
       term: "NFE2L2 (NRF2)"
     biological_action_id:
       term: increased
-  definition: >-
+  description: >-
     Stabilisation and activation of the transcription factor NRF2 (NFE2L2),
     which binds antioxidant response elements (ARE) to drive cytoprotective gene
     transcription. Induced by soft electrophiles that modify KEAP1 cysteines.
-  measured_or_detected: >-
+  measurement_method: >-
     NRF2 protein by GFP-reporter time-lapse imaging in HepG2.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 notes: >-
   Minted locally so the NRF2 -> SRXN1 relationship can be modelled as a
   quantitative KER before the upstream KE is reconciled with AOP-Wiki.

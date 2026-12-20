@@ -10,11 +10,10 @@ event:
   id: 272
   title: "Activation/Proliferation, T-cells"
   short_name: "Activation/Proliferation, T-cells"
-  biological_organization_id:
-    term: Organ
-  organ_term_id:
-    source: UBERON
-    term: lymph node
+  level_of_biological_organization: Organ
+  organ_term:
+    id: UBERON:0000029
+    label: lymph node
   event_components:
   - id: 12
     biological_process_id:
@@ -44,7 +43,7 @@ event:
   - 4  # OECD TG 429
   - 5  # OECD TG 442A
   - 6  # OECD TG 442B
-  definition: >-
+  description: >-
     T-cells are typically affected by protein-hapten complexes presented by
     dendritic cells on Major Histocompatibility Complex (MHC) molecules. Molecular
     understanding of this process has improved in recent years (see [1]). Briefly,
@@ -57,7 +56,7 @@ event:
     T-cell, which subsequently proliferates. If reactivated upon presentation by
     skin dendritic cells, these memory T-cells will induce allergic contact
     dermatitis [2].
-  measured_or_detected: >-
+  measurement_method: >-
     Methods that have been previously reviewed and approved by a recognized
     authority should be included in the Overview section above. All other methods,
     including those well established in the published literature, should be
@@ -92,21 +91,22 @@ event:
     TG 442A LLNA:DA; [2]
 
     TG 442B LLNA: BrdU-ELISA; [3]
-level_screening:
-  outcome: LEVEL_DISPUTED
-  method: >-
-    event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no Anthropic credentials were available.
-  screened_on: "2026-10-31"
-  note: >-
-    Flagged: AOP-Wiki assigns Organ, and the description has no Organ-level
-    words while it has Cellular-level ones. The description is of a change in
-    T cells: recognition of a hapten-modified peptide on MHC by the T-cell
-    receptor, activation to a memory T cell, and proliferation. Both event
-    components bind a cell-level process to a cell type (T cell activation in
-    T cell; cell proliferation in memory T cell). The lymph node, the organ
-    term, is where the change happens, and is also where the LLNA measures it;
-    the Handbook places an Event at the level where the change happens, which
-    here is the cell. The description reads as Cellular.
+  lobo_screening:
+    outcome: LEVEL_DISPUTED
+    screened_on: "2026-10-31"
+    method: AUTOMATED_SCREEN
+    note: >-
+      Flagged: AOP-Wiki assigns Organ, and the description has no Organ-level words
+      while it has Cellular-level ones. The description is of a change in T cells:
+      recognition of a hapten-modified peptide on MHC by the T-cell receptor, activation
+      to a memory T cell, and proliferation. Both event components bind a cell-level
+      process to a cell type (T cell activation in T cell; cell proliferation in memory
+      T cell). The lymph node, the organ term, is where the change happens, and is also
+      where the LLNA measures it; the Handbook places an Event at the level where the
+      change happens, which here is the cell. The description reads as Cellular.
+      Screened with: event-content-internal-alignment keyword pass, aop_wiki_cli at
+      0bcc052, against the 2026-10-03 snapshot. The model review
+      (event-level-llm-review) was not run: no Anthropic credentials were available.
 term_findings:
 - >-
   The biological process GO:0008283 is labelled "cell proliferation" in
@@ -121,8 +121,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Allergen-specific T-cell priming
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0002468

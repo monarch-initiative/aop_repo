@@ -36,8 +36,8 @@ def test_paragraphs_keep_text_beside_a_block_and_drop_comments():
 
 def test_folded_text_reads_back_as_the_paragraphs():
     texts = ["word " * 40, "second paragraph"]
-    loaded = yaml.safe_load("\n".join(["event:", *kes.folded("definition", texts)]))
-    assert loaded["event"]["definition"] == "\n".join(t.strip() for t in texts)
+    loaded = yaml.safe_load("\n".join(["event:", *kes.folded("description", texts)]))
+    assert loaded["event"]["description"] == "\n".join(t.strip() for t in texts)
 
 
 def event(**extra):
@@ -46,7 +46,7 @@ def event(**extra):
         "title": "Activation, Example cells",
         "short_name": "Activation, Example cells",
         "level_of_biological_organization": "Cellular",
-        "cell_term": {"source": "CL", "term": "keratinocyte"},
+        "cell_term": {"source": "CL", "source_id": "CL:0000312", "term": "keratinocyte"},
         "organ_term": {"source": None, "term": None},
         "ecs": [{
             "biological_process": PROCESS,
@@ -80,10 +80,11 @@ def test_record_reuses_the_id_of_a_matching_component(tmp_path):
     assert loaded["id"] == "aop.events:9001"
     assert loaded["aop_wiki_snapshot"] == "2026-10-03"
     assert loaded["event"]["event_components"][0]["id"] == 8
-    assert loaded["event"]["cell_term_id"] == {"source": "CL", "term": "keratinocyte"}
-    assert "organ_term_id" not in loaded["event"]
-    assert loaded["event"]["definition"] == "A description."
-    assert "measured_or_detected" not in loaded["event"]
+    assert loaded["event"]["level_of_biological_organization"] == "Cellular"
+    assert loaded["event"]["cell_term"] == {"id": "CL:0000312", "label": "keratinocyte"}
+    assert "organ_term" not in loaded["event"]
+    assert loaded["event"]["description"] == "A description."
+    assert "measurement_method" not in loaded["event"]
 
 
 def test_record_names_a_component_with_no_record(tmp_path):

@@ -8,15 +8,14 @@ event:
   id: 827
   title: "sensitisation, skin"
   short_name: "sensitisation, skin"
-  biological_organization_id:
-    term: Organ
+  level_of_biological_organization: Organ
   assays:
   - 15  # Human repeat insult patch test (HRIPT)
   - 16  # Guinea pig maximization test (GPMT)
   - 17  # Buehler test
   test_guidelines:
   - 7  # OECD TG 406
-  definition: >-
+  description: >-
     Skin sensitisation is an immunological process that is described in two phases:
     the induction of sensitisation and the subsequent elicitation of the immune
     reaction. A sensitised subject has the capacity to mount a more accelerated
@@ -34,7 +33,7 @@ event:
     to a substance may develop only a mild dermatitis 2 weeks following the initial
     exposure but typically develops severe dermatitis within 1-2 days of the second
     and subsequent exposures [2].
-  measured_or_detected: >-
+  measurement_method: >-
     [3] Human sensitisation testing is conducted with the Human Repeat Insult Patch
     Test (HRIPT), as described by McNamee et al. [4]; [5]. Skin biopsy may help to
     confirm the diagnosis and exclude other disorders.
@@ -47,20 +46,21 @@ event:
     LLNA data, sensitisers can be grouped into potency groups (e.g. extreme, strong,
     moderate, weak and non-sensitisers). However, as noted by Basketter et al. [14],
     the LLNA is not without limitations.
-level_screening:
-  outcome: LEVEL_DISPUTED
-  method: >-
-    event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no Anthropic credentials were available.
-  screened_on: "2026-10-31"
-  note: >-
-    Flagged: AOP-Wiki assigns Organ, and the description has no Organ-level
-    words while it has Individual-level ones (individual, individuals,
-    subject, clinical). The description defines the Event as a state of the
-    person: "an individual will be said to be sensitised" on reaching a
-    threshold number of hapten-specific T cells, and "a sensitised subject has
-    the capacity to mount a more accelerated secondary response". The skin is
-    where the response is later elicited, not where sensitisation happens. The
-    description reads as Individual.
+  lobo_screening:
+    outcome: LEVEL_DISPUTED
+    screened_on: "2026-10-31"
+    method: AUTOMATED_SCREEN
+    note: >-
+      Flagged: AOP-Wiki assigns Organ, and the description has no Organ-level words
+      while it has Individual-level ones (individual, individuals, subject, clinical).
+      The description defines the Event as a state of the person: "an individual will be
+      said to be sensitised" on reaching a threshold number of hapten-specific T cells,
+      and "a sensitised subject has the capacity to mount a more accelerated secondary
+      response". The skin is where the response is later elicited, not where
+      sensitisation happens. The description reads as Individual. Screened with:
+      event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against
+      the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no
+      Anthropic credentials were available.
 notes: >-
   No aggregation. This is the adverse outcome: being sensitised, reached at
   the end of induction. dismech's Contact_Dermatitis pathograph has no node

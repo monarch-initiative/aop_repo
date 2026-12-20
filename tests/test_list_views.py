@@ -149,8 +149,8 @@ RECORDS = [
          "ke_relationships": [{"relationship_id": 2}]}}},
     {"stem": "KE-9", "data": {
         "kind": "Key Event", "name": "A start",
-        "event": {"id": 9, "biological_organization_id": {"term": "Molecular"}},
-        "level_screening": {"outcome": "LEVEL_FITS"},
+        "event": {"id": 9, "level_of_biological_organization": "Molecular",
+                  "lobo_screening": {"outcome": "LEVEL_FITS"}},
         "aggregation": {"source_nodes": [
             {"source_node_ref": "Entry:pathophysiology#A node",
              "models": [{"model_ref": "one"}, {"model_ref": "one"}]}]}}},
@@ -173,10 +173,10 @@ def test_an_aop_counts_its_key_events_relationships_nodes_and_models(derived):
     assert cells["dismech_nodes"] == "1" and cells["dismech_models"] == "2"
 
 
-def test_a_key_event_names_its_level_screening_aops_and_nodes(derived):
+def test_a_key_event_names_its_lobo_screening_aops_and_nodes(derived):
     cells = derived["KE-9"]["cells"]
     assert cells["aop_wiki_id"] == "9"
-    assert cells["level"] == "molecular" and cells["level_screening"] == "level fits"
+    assert cells["level"] == "molecular" and cells["lobo_screening"] == "level fits"
     # The AOP's short name, with this Key Event's role in it.
     assert cells["aops"] == "Short name (molecular initiating event)"
     # One node, and its two mentions of one model count once.

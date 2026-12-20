@@ -8,11 +8,10 @@ event:
   id: 758
   title: "Hippocampal Physiology, Altered"
   short_name: "Hippocampal Physiology, Altered"
-  biological_organization_id:
-    term: Tissue
-  organ_term_id:
-    source: UBERON
-    term: brain
+  level_of_biological_organization: Tissue
+  organ_term:
+    id: UBERON:0000955
+    label: brain
   event_components:
   - id: 22
     biological_process_id:
@@ -25,7 +24,7 @@ event:
       term: synapse
     biological_action_id:
       term: abnormal
-  definition: >-
+  description: >-
     The hippocampus functions as a highly integrated and organized communication and
     information processing network with millions of interconnections among its
     constitutive neurons. Neurons in the hippocampus and throughout the brain
@@ -60,7 +59,7 @@ event:
     about 1 week. As described in structural development in KE4, a very similar
     pattern of maturation occurs in the human developing hippocampus, but with a
     trajectory that is largely complete before birth.
-  measured_or_detected: >-
+  measurement_method: >-
     In animals, synaptic function in the hippocampus has been examined with imaging
     techniques, but more routinely, electrical field potentials recorded in two
     subregions of the hippocampus, area CA1 and dentate gyrus, have been assessed in
@@ -135,5 +134,5 @@ event:
     Assays of this type are fit for purpose, have been well accepted in the
     literature, and are reproducible across laboratories. The assay directly
     measures the key event of altered neurophysiological function.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

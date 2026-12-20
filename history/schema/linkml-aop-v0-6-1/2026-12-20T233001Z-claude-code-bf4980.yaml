@@ -1,0 +1,27 @@
+history_version: 1
+target:
+  kind: schema
+  slug: linkml-aop-v0-6-1
+  path: src/aop_repo/schema/aop_repo.yaml
+session:
+  id: 2026-12-20T233001Z-claude-code-bf4980
+  timestamp: '2026-12-20T23:30:01Z'
+  actors:
+  - type: ai_agent
+    name: claude-code
+    model: claude-fable-5-2
+    agent_tool: claude-code
+events:
+- type: EDIT
+  outcome: changed
+  summary: Bring AOP Repo up to linkml-aop v0.6.1
+  details: 'Pinned linkml-aop to the v0.6.1 tag. Moved the 22 Key Event records to its field names with
+    scripts/migrations/adopt_linkml_aop_v0_6_0_event_fields.py (level_of_biological_organization, description,
+    measurement_method, cell_term and organ_term as id and label), and moved the record''s level_screening
+    onto the Event as lobo_screening. Removed KeyEventScreening and ScreeningOutcomeEnum from aop_repo.yaml.
+    A Key Event is held as a CandidateEvent; scripts/check_key_event_levels.py holds each to the minimal
+    level (MinEvent) unless its validation marker says BELOW_MINIMAL. Key Events 295 and 319 (both in
+    AOP 8) have no description, measurement method or Assay, and are marked BELOW_MINIMAL by hand, kept
+    as candidates for content from other resources. scripts/check_aops.py takes its rules from linkml_aop.checks.aop_rules.
+    just qc passes, 16 gates. Left undone: no check fills the validation marker on the other 20 records;
+    no badge on the site; compliance.py is not reconciled with linkml-aop''s quality score.'

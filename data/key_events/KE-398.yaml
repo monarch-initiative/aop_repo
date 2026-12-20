@@ -10,11 +10,10 @@ event:
   id: 398
   title: "Activation, Dendritic Cells"
   short_name: "Activation, Dendritic Cells"
-  biological_organization_id:
-    term: Cellular
-  cell_term_id:
-    source: CL
-    term: dendritic cell
+  level_of_biological_organization: Cellular
+  cell_term:
+    id: CL:0000451
+    label: dendritic cell
   event_components:
   - id: 10
     biological_process_id:
@@ -37,7 +36,7 @@ event:
   - 13  # GARDskin
   test_guidelines:
   - 3  # OECD TG 442E
-  definition: >-
+  description: >-
     Immature epidermal dendritic cells, known as Langerhans cells, and dermal
     dendritic cells serve as antigen-presenting cells ([1]; [2]; [3]; [4]). In this
     role, they recognize and internalize the hapten-protein complex formed during
@@ -71,7 +70,7 @@ event:
     biomarkers [9]. Investigations into the possible role of calcium influx as an
     early event in dendritic cell activation suggest that calcium influx is a second
     event following reactive oxygen species induction [10]; [11].
-  measured_or_detected: >-
+  measurement_method: >-
     Omic studies
 
     Genomic and proteomic studies also have the potential to reveal biomarkers in
@@ -156,17 +155,18 @@ event:
     Genomic Allergen Rapid Detection test (GARD); Johansson et al., 2013; [5]; X
 
     VitroSens; Hooyberghs et al., 2008; [6]; X
-level_screening:
-  outcome: LEVEL_FITS
-  method: >-
-    event-content-internal-alignment keyword pass, aop_wiki_cli at 0bcc052, against the 2026-10-03 snapshot. The model review (event-level-llm-review) was not run: no Anthropic credentials were available.
-  screened_on: "2026-10-31"
-  note: >-
-    No finding: the description carries words for the Cellular level. It
-    describes dendritic cell maturation: uptake of the hapten-protein complex,
-    up-regulation of surface markers, changes in cytokine and chemokine
-    secretion, and migration to the lymph node. Migration crosses tissues, but
-    the change described is in the cell.
+  lobo_screening:
+    outcome: LEVEL_FITS
+    screened_on: "2026-10-31"
+    method: AUTOMATED_SCREEN
+    note: >-
+      No finding: the description carries words for the Cellular level. It describes
+      dendritic cell maturation: uptake of the hapten-protein complex, up-regulation of
+      surface markers, changes in cytokine and chemokine secretion, and migration to the
+      lymph node. Migration crosses tissues, but the change described is in the cell.
+      Screened with: event-content-internal-alignment keyword pass, aop_wiki_cli at
+      0bcc052, against the 2026-10-03 snapshot. The model review
+      (event-level-llm-review) was not run: no Anthropic credentials were available.
 term_findings:
 - >-
   The biological process GO:0001775 cell activation names no cell type; the
@@ -182,8 +182,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Skin innate immune activation during sensitization
     source_level: TISSUE
-    biological_organization_id:
-      term: Tissue
+    level_of_biological_organization: Tissue
     objects:
     - source: CL
       source_id: CL:0000453
@@ -235,8 +234,7 @@ aggregation:
     source_entry_uri: https://dismech.monarchinitiative.org/pages/disorders/Contact_Dermatitis.html
     node_name: Allergen-specific T-cell priming
     source_level: CELLULAR
-    biological_organization_id:
-      term: Cellular
+    level_of_biological_organization: Cellular
     processes:
     - source: GO
       source_id: GO:0002468

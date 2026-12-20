@@ -25,13 +25,14 @@ dependencies = [
     # Removes the HTML from AOP-Wiki text (scripts/key_event_from_snapshot.py).
     "beautifulsoup4>=4.12",
     "jinja2>=3.1",
-    # The EMOD schema that aop_repo.yaml imports. Pinned to a commit; change the
-    # commit here to take a newer linkml-aop, then run `just install`.
-    # ef5e26d is linkml-aop main on 2026-11-30. It refers to AOPs, Events, KERs and
-    # Observations by id, and names the KER evidence class EmpiricalEvidence, with
-    # the concordance fields on it. EventComponent keeps a required id, which
-    # AOP Repo assigns itself (data/event_components/).
-    "linkml_aop @ git+https://github.com/EHS-Data-Standards/linkml-aop@ef5e26dc7a5d97364ab696f315420f48354942f6",
+    # The EMOD schema that aop_repo.yaml imports. Pinned to a release tag; change
+    # the tag here to take a newer linkml-aop, then run `just install`.
+    # v0.6.1 has two levels of Event: MinEvent, the minimal level a Key Event
+    # record is held to here, and Event, the EMOD level. An Event carries its own
+    # level screening (lobo_screening) and quality score, and linkml-aop has the
+    # AOP rules that scripts/check_aops.py applies. EventComponent keeps a
+    # required id, which AOP Repo assigns itself (data/event_components/).
+    "linkml_aop @ git+https://github.com/EHS-Data-Standards/linkml-aop@v0.6.1",
 ]
 
 [project.optional-dependencies]

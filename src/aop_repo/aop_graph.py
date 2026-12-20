@@ -61,7 +61,7 @@ def aop_graph(aop_record: dict, key_events: dict[int, tuple[str, dict]]) -> dict
         stem, record = key_events.get(event_id, (None, {}))
         event = record.get("event") or {}
         aggregation = record.get("aggregation") or {}
-        level = (event.get("biological_organization_id") or {}).get("term")
+        level = event.get("level_of_biological_organization")
         graph["key_events"].append({
             "id": f"ke:{event_id}",
             "number": event_id,

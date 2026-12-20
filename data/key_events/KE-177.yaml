@@ -9,14 +9,13 @@ event:
   id: 177
   title: "Increase, Mitochondrial dysfunction"
   short_name: "Increase, Mitochondrial dysfunction"
-  biological_organization_id:
-    term: Cellular
-  cell_term_id:
-    source: CL
-    term: eukaryotic cell
-  organ_term_id:
-    source: UBERON
-    term: organ
+  level_of_biological_organization: Cellular
+  cell_term:
+    id: CL:0000255
+    label: eukaryotic cell
+  organ_term:
+    id: UBERON:0000062
+    label: organ
   event_components:
   - id: 2
     biological_object_id:
@@ -25,7 +24,7 @@ event:
       term: mitochondrion
     biological_action_id:
       term: functional change
-  definition: >-
+  description: >-
     Mitochondrial dysfunction is a consequence of inhibition of the respiratory chain
     leading to oxidative stress.
 
@@ -138,7 +137,7 @@ event:
     to apoptotic, necrotic or autophagic cell death (Wang and Qin, 2010). Due to their
     structural and functional complexity, mitochondria present multiple targets for
     various compounds.
-  measured_or_detected: >-
+  measurement_method: >-
     Mitochondrial dysfunction can be detected using isolated mitochondria, intact cells
     or cells in culture as well as in vivo studies. Such assessment can be performed
     with a large range of methods (revised by Brand and Nicholls, 2011) for which some
@@ -527,8 +526,8 @@ event:
     Short / easy
 
     Medium accurancy
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED
 term_findings:
 - >-
   The event component has no biological process; AOP-Wiki records only the

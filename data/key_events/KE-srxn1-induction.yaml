@@ -7,19 +7,18 @@ status: DRAFT
 event:
   id: 990000002
   title: "Induction, Sulfiredoxin 1 (SRXN1)"
-  biological_organization_id:
-    term: Molecular
+  level_of_biological_organization: Molecular
   event_components:
   - id: 25
     biological_object_id:
       term: "SRXN1 (sulfiredoxin 1)"
     biological_action_id:
       term: increased
-  definition: >-
+  description: >-
     Transcriptional induction of SRXN1 (sulfiredoxin 1), a bona fide NRF2 target
     gene, via NRF2 binding at antioxidant response elements. Commonly used as the
     quantitative reporter of NRF2 transcriptional activity.
-  measured_or_detected: >-
+  measurement_method: >-
     SRXN1 protein by GFP-reporter time-lapse imaging in HepG2.
-level_screening:
-  outcome: NOT_SCREENED
+  lobo_screening:
+    outcome: NOT_SCREENED

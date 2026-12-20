@@ -54,7 +54,7 @@ def test_a_node_with_no_scale_or_terms_says_so():
     node = source_node.find_node(DISMECH, "Contact_Dermatitis", innate)
     item, _ = source_node.source_node("Contact_Dermatitis", node)
     assert item["source_level"] == "TISSUE"
-    assert item["biological_organization_id"] == {"term": "Tissue"}
+    assert item["level_of_biological_organization"] == "Tissue"
     assert "processes" not in item
     item, comments = source_node.source_node("X", {"name": "Bare"})
     assert "source_level" not in item
